@@ -1,5 +1,5 @@
 Datasets
 
-This folder contains datasets used in the practical exercises throughout the Introduction to Python module.
+This folder contains datasets used in the practical exercises.
 
-Datasets are organised centrally so that multiple lessons can access and reuse them.
+
