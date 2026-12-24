@@ -1,0 +1,798 @@
+Year,Month_Number,Month,Reviewer,Enablement_Specialist,Policy_Group,Pre_Existing_Authority,Initial_PIP_Cohort,Monthly_Exam_Score_Percent,AI_Coaching_Active,AI_Coaching_Score_Adjustment,Reason_for_Low_Performance,Certification_Status,Certification_Attempts_To_Date,Certification_Month,Initial_Authority_Achieved,Authority_Attempts_To_Date,Initial_Authority_Month,Authority_Active,Consecutive_Low_Scores,PIP_Trigger,PIP_Pending,PIP_ID,Current_Authority_Active,Authority_Status_Change
+2026,1,January,Reviewer 001,Specialist A,Policy A,False,False,94.4,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 002,Specialist A,Policy A,False,False,91.5,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 003,Specialist A,Policy A,False,False,89.2,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 004,Specialist A,Policy A,False,False,95.8,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 005,Specialist A,Policy A,True,True,85.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 006,Specialist A,Policy A,False,False,89.0,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 007,Specialist A,Policy A,True,False,88.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 008,Specialist A,Policy A,True,False,87.1,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 009,Specialist B,Policy B,True,True,87.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 010,Specialist B,Policy B,False,False,94.0,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 011,Specialist B,Policy B,False,False,91.3,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 012,Specialist B,Policy B,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 013,Specialist B,Policy B,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 014,Specialist B,Policy B,False,False,85.9,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 015,Specialist B,Policy B,True,False,84.1,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 016,Specialist C,Policy C,True,False,100.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 017,Specialist C,Policy C,False,False,88.2,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 018,Specialist C,Policy C,True,False,94.1,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 019,Specialist C,Policy C,False,False,89.1,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 020,Specialist C,Policy C,False,False,83.1,False,0.0,Delayed update,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 021,Specialist C,Policy C,False,False,100.0,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 022,Specialist C,Policy C,True,False,94.3,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 023,Specialist D,Policy D,True,True,86.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 024,Specialist D,Policy D,True,True,87.2,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 025,Specialist D,Policy D,False,False,95.9,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 026,Specialist D,Policy D,True,False,86.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 027,Specialist D,Policy D,False,False,90.8,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 028,Specialist D,Policy D,True,False,100.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 029,Specialist D,Policy D,True,True,86.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 030,Specialist E,Policy E,True,False,87.6,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 031,Specialist E,Policy E,False,False,89.8,False,0.0,Delayed update,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 032,Specialist E,Policy E,False,False,94.7,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 033,Specialist E,Policy E,True,True,86.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 034,Specialist E,Policy E,True,True,86.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 035,Specialist E,Policy E,True,True,84.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 036,Specialist E,Policy E,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 037,Specialist F,Policy F,True,False,88.9,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 038,Specialist F,Policy F,False,False,92.7,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 039,Specialist F,Policy F,True,True,86.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 040,Specialist F,Policy F,True,False,91.7,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 041,Specialist F,Policy F,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 042,Specialist F,Policy F,True,True,85.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 043,Specialist F,Policy F,True,False,93.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 044,Specialist G,Policy G,False,False,96.7,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 045,Specialist G,Policy G,True,True,85.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 046,Specialist G,Policy G,True,False,85.8,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 047,Specialist G,Policy G,False,False,92.0,False,0.0,,Certified,1,January,False,1,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 048,Specialist G,Policy G,True,False,87.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,1,January,Reviewer 049,Specialist G,Policy G,False,False,88.5,False,0.0,Delayed update,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,1,January,Reviewer 050,Specialist G,Policy G,True,False,87.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 001,Specialist A,Policy A,False,False,96.7,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 002,Specialist A,Policy A,False,False,93.9,False,0.0,,Certified,1,January,False,2,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 003,Specialist A,Policy A,False,False,96.0,False,0.0,,Certified,2,February,True,1,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 004,Specialist A,Policy A,False,False,88.5,False,0.0,Policy misunderstanding,Certified,1,January,True,1,January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 005,Specialist A,Policy A,True,True,87.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_002,True,No Change
+2026,2,February,Reviewer 006,Specialist A,Policy A,False,False,93.3,False,0.0,,Certified,2,February,False,1,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 007,Specialist A,Policy A,True,False,87.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_012,True,No Change
+2026,2,February,Reviewer 008,Specialist A,Policy A,True,False,88.3,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_008,True,No Change
+2026,2,February,Reviewer 051,Specialist A,Policy A,False,False,100.0,False,0.0,,Certified,1,February,True,1,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 009,Specialist B,Policy B,True,True,88.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_006,True,No Change
+2026,2,February,Reviewer 010,Specialist B,Policy B,False,False,88.8,False,0.0,Delayed update,Certified,1,January,False,2,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 011,Specialist B,Policy B,False,False,93.1,False,0.0,,Certified,1,January,False,2,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 012,Specialist B,Policy B,True,True,88.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,2,February,Reviewer 013,Specialist B,Policy B,True,True,86.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,2,February,Reviewer 015,Specialist B,Policy B,True,False,85.1,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_001,True,No Change
+2026,2,February,Reviewer 052,Specialist B,Policy B,False,False,87.5,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 053,Specialist B,Policy B,False,False,93.7,False,0.0,,Certified,1,February,False,1,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 054,Specialist B,Policy B,False,False,95.4,False,0.0,,Certified,1,February,True,1,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 016,Specialist C,Policy C,True,False,93.8,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,2,February,Reviewer 017,Specialist C,Policy C,False,False,86.5,False,0.0,Policy misunderstanding,Certified,2,February,True,1,February,True,1,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 018,Specialist C,Policy C,True,False,92.1,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,2,February,Reviewer 019,Specialist C,Policy C,False,False,86.4,False,0.0,Tooling issue,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 020,Specialist C,Policy C,False,False,84.4,False,0.0,Delayed update,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 021,Specialist C,Policy C,False,False,85.2,False,0.0,Policy misunderstanding,Certified,1,January,True,1,January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 022,Specialist C,Policy C,True,False,91.2,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,2,February,Reviewer 055,Specialist C,Policy C,False,False,86.7,False,0.0,Delayed update,Certified,1,February,True,1,February,True,1,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 056,Specialist C,Policy C,False,False,96.1,False,0.0,,Certified,1,February,True,1,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 023,Specialist D,Policy D,True,True,88.3,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,2,February,Reviewer 024,Specialist D,Policy D,True,True,86.8,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_014,True,No Change
+2026,2,February,Reviewer 025,Specialist D,Policy D,False,False,96.3,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,2,February,Reviewer 026,Specialist D,Policy D,True,False,88.4,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 027,Specialist D,Policy D,False,False,99.6,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 028,Specialist D,Policy D,True,False,84.8,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 029,Specialist D,Policy D,True,True,88.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_003,True,No Change
+2026,2,February,Reviewer 057,Specialist D,Policy D,False,False,85.3,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 058,Specialist D,Policy D,False,False,93.1,False,0.0,,Certified,1,February,False,1,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 030,Specialist E,Policy E,True,False,84.8,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_013,True,No Change
+2026,2,February,Reviewer 031,Specialist E,Policy E,False,False,92.4,False,0.0,,Certified,2,February,False,1,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 032,Specialist E,Policy E,False,False,85.3,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,1,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 033,Specialist E,Policy E,True,True,88.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,2,February,Reviewer 034,Specialist E,Policy E,True,True,84.3,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,2,February,Reviewer 035,Specialist E,Policy E,True,True,85.1,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_009,True,No Change
+2026,2,February,Reviewer 036,Specialist E,Policy E,True,True,87.1,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,2,February,Reviewer 059,Specialist E,Policy E,False,False,88.6,False,0.0,Tooling issue,Certified,1,February,True,1,February,True,1,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 037,Specialist F,Policy F,True,False,85.9,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_007,True,No Change
+2026,2,February,Reviewer 038,Specialist F,Policy F,False,False,81.7,False,0.0,Delayed update,Certified,1,January,False,2,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 039,Specialist F,Policy F,True,True,88.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,2,February,Reviewer 040,Specialist F,Policy F,True,False,86.2,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 041,Specialist F,Policy F,True,True,88.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,2,February,Reviewer 042,Specialist F,Policy F,True,True,84.5,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_010,True,No Change
+2026,2,February,Reviewer 043,Specialist F,Policy F,True,False,85.9,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,2,February,Reviewer 060,Specialist F,Policy F,False,False,91.0,False,0.0,,Certified,1,February,False,1,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 044,Specialist G,Policy G,False,False,93.1,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,2,February,Reviewer 045,Specialist G,Policy G,True,True,84.5,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_005,True,No Change
+2026,2,February,Reviewer 046,Specialist G,Policy G,True,False,85.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_011,True,No Change
+2026,2,February,Reviewer 047,Specialist G,Policy G,False,False,95.4,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,Initial Authority Achieved
+2026,2,February,Reviewer 048,Specialist G,Policy G,True,False,85.1,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_015,True,No Change
+2026,2,February,Reviewer 049,Specialist G,Policy G,False,False,89.9,False,0.0,Delayed update,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,2,February,Reviewer 050,Specialist G,Policy G,True,False,85.7,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_004,True,No Change
+2026,2,February,Reviewer 061,Specialist G,Policy G,False,False,93.2,False,0.0,,Certified,1,February,False,1,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 001,Specialist A,Policy A,False,False,96.8,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 002,Specialist A,Policy A,False,False,100.0,False,0.0,,Certified,1,January,True,3,March,True,0,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 003,Specialist A,Policy A,False,False,85.0,False,0.0,Tooling issue,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 004,Specialist A,Policy A,False,False,86.0,False,0.0,Tooling issue,Certified,1,January,True,1,January,True,2,True,False,PIP_017,True,No Change
+2026,3,March,Reviewer 005,Specialist A,Policy A,True,True,96.4,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 006,Specialist A,Policy A,False,False,85.0,False,0.0,Tooling issue,Certified,2,February,True,2,March,True,1,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 007,Specialist A,Policy A,True,False,86.4,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 008,Specialist A,Policy A,True,False,98.6,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 062,Specialist A,Policy A,False,False,89.6,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 063,Specialist A,Policy A,False,False,89.0,False,0.0,Delayed update,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 009,Specialist B,Policy B,True,True,88.8,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 010,Specialist B,Policy B,False,False,94.1,False,0.0,,Certified,1,January,False,3,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 011,Specialist B,Policy B,False,False,86.2,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,1,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 012,Specialist B,Policy B,True,True,83.2,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,3,March,Reviewer 013,Specialist B,Policy B,True,True,84.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_027,True,No Change
+2026,3,March,Reviewer 015,Specialist B,Policy B,True,False,80.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 052,Specialist B,Policy B,False,False,89.1,False,0.0,Delayed update,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 053,Specialist B,Policy B,False,False,94.4,False,0.0,,Certified,1,February,False,2,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 054,Specialist B,Policy B,False,False,85.7,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,1,False,False,,True,No Change
+2026,3,March,Reviewer 064,Specialist B,Policy B,False,False,84.2,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 016,Specialist C,Policy C,True,False,87.8,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 017,Specialist C,Policy C,False,False,84.5,False,0.0,Policy misunderstanding,Certified,2,February,True,1,February,True,2,True,False,PIP_018,True,No Change
+2026,3,March,Reviewer 018,Specialist C,Policy C,True,False,90.4,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 019,Specialist C,Policy C,False,False,90.5,False,0.0,,Certified,3,March,False,1,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 020,Specialist C,Policy C,False,False,88.3,False,0.0,Policy misunderstanding,Not Yet Certified,3,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 021,Specialist C,Policy C,False,False,86.8,False,0.0,Delayed update,Certified,1,January,True,1,January,True,2,True,False,PIP_016,True,No Change
+2026,3,March,Reviewer 022,Specialist C,Policy C,True,False,85.1,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 055,Specialist C,Policy C,False,False,85.3,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,2,True,False,PIP_022,True,No Change
+2026,3,March,Reviewer 056,Specialist C,Policy C,False,False,86.4,False,0.0,Tooling issue,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 065,Specialist C,Policy C,False,False,95.6,False,0.0,,Certified,1,March,True,1,March,True,0,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 023,Specialist D,Policy D,True,True,84.1,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_021,True,No Change
+2026,3,March,Reviewer 024,Specialist D,Policy D,True,True,91.5,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 025,Specialist D,Policy D,False,False,86.0,False,0.0,Tooling issue,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 026,Specialist D,Policy D,True,False,85.5,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_025,True,No Change
+2026,3,March,Reviewer 027,Specialist D,Policy D,False,False,87.6,False,0.0,Tooling issue,Certified,1,January,True,2,February,True,1,False,False,,True,No Change
+2026,3,March,Reviewer 028,Specialist D,Policy D,True,False,87.8,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_026,True,No Change
+2026,3,March,Reviewer 029,Specialist D,Policy D,True,True,85.1,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 057,Specialist D,Policy D,False,False,88.5,False,0.0,Policy misunderstanding,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 058,Specialist D,Policy D,False,False,89.5,False,0.0,Delayed update,Certified,1,February,False,2,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 030,Specialist E,Policy E,True,False,88.1,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 031,Specialist E,Policy E,False,False,86.0,False,0.0,Tooling issue,Certified,2,February,True,2,March,True,1,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 032,Specialist E,Policy E,False,False,86.5,False,0.0,Tooling issue,Certified,1,January,True,2,February,True,2,True,False,PIP_024,True,No Change
+2026,3,March,Reviewer 033,Specialist E,Policy E,True,True,86.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,3,March,Reviewer 034,Specialist E,Policy E,True,True,88.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_029,True,No Change
+2026,3,March,Reviewer 035,Specialist E,Policy E,True,True,100.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 036,Specialist E,Policy E,True,True,88.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_019,True,No Change
+2026,3,March,Reviewer 059,Specialist E,Policy E,False,False,88.4,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,2,True,False,PIP_028,True,No Change
+2026,3,March,Reviewer 066,Specialist E,Policy E,False,False,93.7,False,0.0,,Certified,1,March,False,1,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 037,Specialist F,Policy F,True,False,98.5,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 039,Specialist F,Policy F,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,3,March,Reviewer 040,Specialist F,Policy F,True,False,86.3,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_023,True,No Change
+2026,3,March,Reviewer 041,Specialist F,Policy F,True,True,87.6,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,3,March,Reviewer 042,Specialist F,Policy F,True,True,89.6,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 043,Specialist F,Policy F,True,False,89.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_020,True,No Change
+2026,3,March,Reviewer 060,Specialist F,Policy F,False,False,82.8,False,0.0,Delayed update,Certified,1,February,False,2,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 067,Specialist F,Policy F,False,False,88.5,False,0.0,Tooling issue,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 068,Specialist F,Policy F,False,False,94.8,False,0.0,,Certified,1,March,False,1,,False,0,False,False,,False,No Change
+2026,3,March,Reviewer 044,Specialist G,Policy G,False,False,86.1,False,0.0,Delayed update,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 045,Specialist G,Policy G,True,True,94.9,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 046,Specialist G,Policy G,True,False,84.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 047,Specialist G,Policy G,False,False,84.5,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,3,March,Reviewer 048,Specialist G,Policy G,True,False,84.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 049,Specialist G,Policy G,False,False,86.1,False,0.0,Delayed update,Certified,3,March,True,1,March,True,1,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 050,Specialist G,Policy G,True,False,84.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,Authority Retained or Regained After PIP
+2026,3,March,Reviewer 061,Specialist G,Policy G,False,False,88.3,False,0.0,Policy misunderstanding,Certified,1,February,True,2,March,True,1,False,False,,True,Initial Authority Achieved
+2026,3,March,Reviewer 069,Specialist G,Policy G,False,False,93.9,False,0.0,,Certified,1,March,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 001,Specialist A,Policy A,False,False,86.9,False,0.0,Tooling issue,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 002,Specialist A,Policy A,False,False,84.7,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,1,False,False,,True,No Change
+2026,4,April,Reviewer 003,Specialist A,Policy A,False,False,85.6,False,0.0,Delayed update,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 004,Specialist A,Policy A,False,False,95.6,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 005,Specialist A,Policy A,True,True,88.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 006,Specialist A,Policy A,False,False,85.6,False,0.0,Delayed update,Certified,2,February,True,2,March,True,2,True,False,PIP_031,True,No Change
+2026,4,April,Reviewer 007,Specialist A,Policy A,True,False,87.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_037,True,No Change
+2026,4,April,Reviewer 008,Specialist A,Policy A,True,False,98.4,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 062,Specialist A,Policy A,False,False,85.2,False,0.0,Delayed update,Certified,2,April,True,1,April,True,0,False,False,,True,Initial Authority Achieved
+2026,4,April,Reviewer 063,Specialist A,Policy A,False,False,85.2,False,0.0,Delayed update,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 009,Specialist B,Policy B,True,True,85.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 010,Specialist B,Policy B,False,False,86.1,False,0.0,Policy misunderstanding,Certified,1,January,False,4,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 011,Specialist B,Policy B,False,False,86.6,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,2,True,False,PIP_032,True,No Change
+2026,4,April,Reviewer 012,Specialist B,Policy B,True,True,87.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 013,Specialist B,Policy B,True,True,87.9,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 015,Specialist B,Policy B,True,False,84.6,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 052,Specialist B,Policy B,False,False,90.3,False,0.0,,Certified,3,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 053,Specialist B,Policy B,False,False,88.3,False,0.0,Policy misunderstanding,Certified,1,February,False,3,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 054,Specialist B,Policy B,False,False,86.9,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,2,True,False,PIP_033,True,No Change
+2026,4,April,Reviewer 064,Specialist B,Policy B,False,False,92.1,False,0.0,,Certified,2,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 016,Specialist C,Policy C,True,False,86.9,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 017,Specialist C,Policy C,False,False,85.1,False,0.0,Delayed update,Certified,2,February,True,1,February,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 018,Specialist C,Policy C,True,False,84.1,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,4,April,Reviewer 019,Specialist C,Policy C,False,False,91.1,False,0.0,,Certified,3,March,False,2,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 020,Specialist C,Policy C,False,False,91.6,False,0.0,,Certified,4,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 021,Specialist C,Policy C,False,False,99.5,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,4,April,Reviewer 022,Specialist C,Policy C,True,False,84.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 055,Specialist C,Policy C,False,False,86.0,False,0.0,Tooling issue,Certified,1,February,True,1,February,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 056,Specialist C,Policy C,False,False,87.9,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 070,Specialist C,Policy C,False,False,93.1,False,0.0,,Certified,1,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 023,Specialist D,Policy D,True,True,84.3,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 024,Specialist D,Policy D,True,True,88.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 025,Specialist D,Policy D,False,False,85.6,False,0.0,Policy misunderstanding,Certified,1,January,True,1,January,True,1,False,False,,True,No Change
+2026,4,April,Reviewer 026,Specialist D,Policy D,True,False,90.5,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 027,Specialist D,Policy D,False,False,87.4,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,2,True,False,PIP_039,True,No Change
+2026,4,April,Reviewer 028,Specialist D,Policy D,True,False,92.8,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 029,Specialist D,Policy D,True,True,84.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_036,True,No Change
+2026,4,April,Reviewer 057,Specialist D,Policy D,False,False,94.4,False,0.0,,Certified,3,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 058,Specialist D,Policy D,False,False,94.9,False,0.0,,Certified,1,February,False,3,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 071,Specialist D,Policy D,False,False,84.4,False,0.0,Delayed update,Certified,1,April,True,1,April,True,1,False,False,,True,Initial Authority Achieved
+2026,4,April,Reviewer 030,Specialist E,Policy E,True,False,88.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 031,Specialist E,Policy E,False,False,85.7,False,0.0,Policy misunderstanding,Certified,2,February,True,2,March,True,2,True,False,PIP_040,True,No Change
+2026,4,April,Reviewer 032,Specialist E,Policy E,False,False,100.0,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 033,Specialist E,Policy E,True,True,85.1,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 034,Specialist E,Policy E,True,True,89.9,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 035,Specialist E,Policy E,True,True,93.7,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 036,Specialist E,Policy E,True,True,88.5,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 059,Specialist E,Policy E,False,False,84.5,False,0.0,Delayed update,Certified,1,February,True,1,February,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 066,Specialist E,Policy E,False,False,92.6,False,0.0,,Certified,1,March,False,2,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 072,Specialist E,Policy E,False,False,87.6,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,0,False,False,,True,Initial Authority Achieved
+2026,4,April,Reviewer 037,Specialist F,Policy F,True,False,89.6,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 039,Specialist F,Policy F,True,True,85.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 040,Specialist F,Policy F,True,False,87.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 041,Specialist F,Policy F,True,True,84.8,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 042,Specialist F,Policy F,True,True,86.7,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,4,April,Reviewer 043,Specialist F,Policy F,True,False,95.2,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,4,April,Reviewer 060,Specialist F,Policy F,False,False,85.1,False,0.0,Tooling issue,Certified,1,February,True,3,April,True,0,False,False,,True,Initial Authority Achieved
+2026,4,April,Reviewer 067,Specialist F,Policy F,False,False,89.2,False,0.0,Tooling issue,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 068,Specialist F,Policy F,False,False,86.9,False,0.0,Delayed update,Certified,1,March,True,2,April,True,0,False,False,,True,Initial Authority Achieved
+2026,4,April,Reviewer 073,Specialist F,Policy F,False,False,90.2,False,0.0,,Certified,1,April,False,1,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 044,Specialist G,Policy G,False,False,85.1,False,0.0,Delayed update,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 045,Specialist G,Policy G,True,True,88.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 046,Specialist G,Policy G,True,False,87.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,4,April,Reviewer 047,Specialist G,Policy G,False,False,86.2,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,4,April,Reviewer 048,Specialist G,Policy G,True,False,87.2,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_034,True,No Change
+2026,4,April,Reviewer 049,Specialist G,Policy G,False,False,85.1,False,0.0,Delayed update,Certified,3,March,True,1,March,True,2,True,False,PIP_030,True,No Change
+2026,4,April,Reviewer 050,Specialist G,Policy G,True,False,86.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_038,True,No Change
+2026,4,April,Reviewer 061,Specialist G,Policy G,False,False,84.4,False,0.0,Delayed update,Certified,1,February,True,2,March,True,2,True,False,PIP_035,True,No Change
+2026,4,April,Reviewer 069,Specialist G,Policy G,False,False,95.0,False,0.0,,Certified,1,March,False,2,,False,0,False,False,,False,No Change
+2026,4,April,Reviewer 074,Specialist G,Policy G,False,False,87.6,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,0,False,False,,True,Initial Authority Achieved
+2026,5,May,Reviewer 001,Specialist A,Policy A,False,False,84.7,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,1,False,False,,True,No Change
+2026,5,May,Reviewer 002,Specialist A,Policy A,False,False,87.2,False,0.0,Tooling issue,Certified,1,January,True,3,March,True,2,True,False,PIP_053,True,No Change
+2026,5,May,Reviewer 003,Specialist A,Policy A,False,False,89.8,False,0.0,Policy misunderstanding,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 004,Specialist A,Policy A,False,False,92.6,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 005,Specialist A,Policy A,True,True,86.8,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_050,True,No Change
+2026,5,May,Reviewer 006,Specialist A,Policy A,False,False,85.2,False,0.0,Delayed update,Certified,2,February,True,2,March,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 007,Specialist A,Policy A,True,False,87.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 008,Specialist A,Policy A,True,False,100.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 062,Specialist A,Policy A,False,False,87.2,False,0.0,Policy misunderstanding,Certified,2,April,True,1,April,True,1,False,False,,True,No Change
+2026,5,May,Reviewer 063,Specialist A,Policy A,False,False,89.7,False,0.0,Tooling issue,Not Yet Certified,3,,False,0,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 009,Specialist B,Policy B,True,True,87.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_052,True,No Change
+2026,5,May,Reviewer 010,Specialist B,Policy B,False,False,90.1,False,0.0,,Certified,1,January,False,5,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 011,Specialist B,Policy B,False,False,87.5,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 012,Specialist B,Policy B,True,True,85.2,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 013,Specialist B,Policy B,True,True,85.4,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_044,True,No Change
+2026,5,May,Reviewer 015,Specialist B,Policy B,True,False,88.4,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,5,May,Reviewer 052,Specialist B,Policy B,False,False,93.4,False,0.0,,Certified,3,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 053,Specialist B,Policy B,False,False,88.4,False,0.0,Policy misunderstanding,Certified,1,February,True,4,May,True,1,False,False,,True,Initial Authority Achieved
+2026,5,May,Reviewer 054,Specialist B,Policy B,False,False,88.7,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 064,Specialist B,Policy B,False,False,90.5,False,0.0,,Certified,2,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 016,Specialist C,Policy C,True,False,86.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 017,Specialist C,Policy C,False,False,84.3,False,0.0,Policy misunderstanding,Certified,2,February,True,1,February,True,2,True,True,PIP_046,True,No Change
+2026,5,May,Reviewer 018,Specialist C,Policy C,True,False,84.5,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_041,True,No Change
+2026,5,May,Reviewer 019,Specialist C,Policy C,False,False,90.1,False,0.0,,Certified,3,March,False,3,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 020,Specialist C,Policy C,False,False,88.9,False,0.0,Delayed update,Certified,4,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 021,Specialist C,Policy C,False,False,94.1,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,False,No Change
+2026,5,May,Reviewer 022,Specialist C,Policy C,True,False,92.2,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 055,Specialist C,Policy C,False,False,86.4,False,0.0,Tooling issue,Certified,1,February,True,1,February,True,2,True,False,PIP_042,True,No Change
+2026,5,May,Reviewer 056,Specialist C,Policy C,False,False,86.8,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,1,False,False,,True,No Change
+2026,5,May,Reviewer 070,Specialist C,Policy C,False,False,94.7,False,0.0,,Certified,1,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 023,Specialist D,Policy D,True,True,84.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_049,True,No Change
+2026,5,May,Reviewer 024,Specialist D,Policy D,True,True,85.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 025,Specialist D,Policy D,False,False,84.3,False,0.0,Tooling issue,Certified,1,January,True,1,January,True,2,True,False,PIP_047,True,No Change
+2026,5,May,Reviewer 026,Specialist D,Policy D,True,False,93.8,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 027,Specialist D,Policy D,False,False,88.2,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 028,Specialist D,Policy D,True,False,90.6,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 057,Specialist D,Policy D,False,False,86.8,False,0.0,Policy misunderstanding,Certified,3,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 058,Specialist D,Policy D,False,False,89.4,False,0.0,Policy misunderstanding,Certified,1,February,False,4,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 071,Specialist D,Policy D,False,False,87.3,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,2,True,False,PIP_051,True,No Change
+2026,5,May,Reviewer 075,Specialist D,Policy D,False,False,82.8,False,0.0,Tooling issue,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 030,Specialist E,Policy E,True,False,84.0,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_054,True,No Change
+2026,5,May,Reviewer 031,Specialist E,Policy E,False,False,85.3,False,0.0,Policy misunderstanding,Certified,2,February,True,2,March,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 032,Specialist E,Policy E,False,False,98.9,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 033,Specialist E,Policy E,True,True,86.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 034,Specialist E,Policy E,True,True,92.6,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 035,Specialist E,Policy E,True,True,86.5,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,5,May,Reviewer 036,Specialist E,Policy E,True,True,84.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 059,Specialist E,Policy E,False,False,86.7,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,2,True,False,PIP_055,True,No Change
+2026,5,May,Reviewer 066,Specialist E,Policy E,False,False,90.8,False,0.0,,Certified,1,March,False,3,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 072,Specialist E,Policy E,False,False,85.8,False,0.0,Tooling issue,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 039,Specialist F,Policy F,True,True,84.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_056,True,No Change
+2026,5,May,Reviewer 040,Specialist F,Policy F,True,False,87.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_045,True,No Change
+2026,5,May,Reviewer 041,Specialist F,Policy F,True,True,84.0,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_043,True,No Change
+2026,5,May,Reviewer 042,Specialist F,Policy F,True,True,84.3,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_048,True,No Change
+2026,5,May,Reviewer 043,Specialist F,Policy F,True,False,92.4,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 060,Specialist F,Policy F,False,False,85.3,False,0.0,Tooling issue,Certified,1,February,True,3,April,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 067,Specialist F,Policy F,False,False,86.6,False,0.0,Policy misunderstanding,Not Yet Certified,3,,False,0,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 068,Specialist F,Policy F,False,False,85.1,False,0.0,Delayed update,Certified,1,March,True,2,April,True,1,False,False,,True,No Change
+2026,5,May,Reviewer 073,Specialist F,Policy F,False,False,93.1,False,0.0,,Certified,1,April,False,2,,False,0,False,False,,False,No Change
+2026,5,May,Reviewer 045,Specialist G,Policy G,True,True,85.8,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 046,Specialist G,Policy G,True,False,89.2,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,5,May,Reviewer 047,Specialist G,Policy G,False,False,94.3,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,5,May,Reviewer 048,Specialist G,Policy G,True,False,92.1,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 049,Specialist G,Policy G,False,False,88.3,False,0.0,Policy misunderstanding,Certified,3,March,True,1,March,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 050,Specialist G,Policy G,True,False,88.4,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 061,Specialist G,Policy G,False,False,85.8,False,0.0,Delayed update,Certified,1,February,True,2,March,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,5,May,Reviewer 069,Specialist G,Policy G,False,False,87.5,False,0.0,Policy misunderstanding,Certified,1,March,True,3,May,True,1,False,False,,True,Initial Authority Achieved
+2026,5,May,Reviewer 074,Specialist G,Policy G,False,False,88.7,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,1,False,False,,True,No Change
+2026,6,June,Reviewer 001,Specialist A,Policy A,False,False,88.9,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,2,True,False,PIP_061,True,No Change
+2026,6,June,Reviewer 002,Specialist A,Policy A,False,False,85.5,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 003,Specialist A,Policy A,False,False,88.6,False,0.0,Tooling issue,Certified,2,February,True,1,February,True,1,False,False,,True,No Change
+2026,6,June,Reviewer 004,Specialist A,Policy A,False,False,95.5,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 005,Specialist A,Policy A,True,True,99.4,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 006,Specialist A,Policy A,False,False,84.8,False,0.0,Policy misunderstanding,Certified,2,February,True,2,March,True,2,True,False,PIP_068,True,No Change
+2026,6,June,Reviewer 007,Specialist A,Policy A,True,False,87.3,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_066,True,No Change
+2026,6,June,Reviewer 008,Specialist A,Policy A,True,False,96.5,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 062,Specialist A,Policy A,False,False,88.1,False,0.0,Policy misunderstanding,Certified,2,April,True,1,April,True,2,True,False,PIP_060,True,No Change
+2026,6,June,Reviewer 063,Specialist A,Policy A,False,False,97.6,False,0.0,,Certified,4,June,True,1,June,True,0,False,False,,True,Initial Authority Achieved
+2026,6,June,Reviewer 009,Specialist B,Policy B,True,True,85.2,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 010,Specialist B,Policy B,False,False,98.2,False,0.0,,Certified,1,January,True,6,June,True,0,False,False,,True,Initial Authority Achieved
+2026,6,June,Reviewer 011,Specialist B,Policy B,False,False,84.7,False,0.0,Policy misunderstanding,Certified,1,January,True,3,March,True,2,True,False,PIP_063,True,No Change
+2026,6,June,Reviewer 012,Specialist B,Policy B,True,True,85.0,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,6,June,Reviewer 013,Specialist B,Policy B,True,True,85.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,6,June,Reviewer 015,Specialist B,Policy B,True,False,88.9,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_067,True,No Change
+2026,6,June,Reviewer 052,Specialist B,Policy B,False,False,95.8,False,0.0,,Certified,3,April,True,3,June,True,0,False,False,,True,Initial Authority Achieved
+2026,6,June,Reviewer 053,Specialist B,Policy B,False,False,87.7,False,0.0,Policy misunderstanding,Certified,1,February,True,4,May,True,2,True,False,PIP_057,True,No Change
+2026,6,June,Reviewer 054,Specialist B,Policy B,False,False,86.2,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 064,Specialist B,Policy B,False,False,81.0,False,0.0,Policy misunderstanding,Certified,2,April,False,3,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 016,Specialist C,Policy C,True,False,90.2,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 017,Specialist C,Policy C,False,False,92.8,False,0.0,,Certified,2,February,True,1,February,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 018,Specialist C,Policy C,True,False,86.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 019,Specialist C,Policy C,False,False,90.5,False,0.0,,Certified,3,March,False,4,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 020,Specialist C,Policy C,False,False,85.1,False,0.0,Policy misunderstanding,Certified,4,April,True,3,June,True,1,False,False,,True,Initial Authority Achieved
+2026,6,June,Reviewer 021,Specialist C,Policy C,False,False,91.8,False,0.0,,Certified,1,January,True,1,January,True,0,False,False,,False,No Change
+2026,6,June,Reviewer 022,Specialist C,Policy C,True,False,85.5,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 055,Specialist C,Policy C,False,False,95.8,False,0.0,,Certified,1,February,True,1,February,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,6,June,Reviewer 056,Specialist C,Policy C,False,False,86.1,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,2,True,False,PIP_064,True,No Change
+2026,6,June,Reviewer 070,Specialist C,Policy C,False,False,90.9,False,0.0,,Certified,1,April,False,3,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 023,Specialist D,Policy D,True,True,84.9,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 024,Specialist D,Policy D,True,True,88.4,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,6,June,Reviewer 025,Specialist D,Policy D,False,False,86.7,False,0.0,Policy misunderstanding,Certified,1,January,True,1,January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 026,Specialist D,Policy D,True,False,84.2,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,6,June,Reviewer 027,Specialist D,Policy D,False,False,90.9,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 028,Specialist D,Policy D,True,False,90.3,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 057,Specialist D,Policy D,False,False,88.4,False,0.0,Delayed update,Certified,3,April,False,3,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 058,Specialist D,Policy D,False,False,87.8,False,0.0,Delayed update,Certified,1,February,False,5,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 071,Specialist D,Policy D,False,False,93.8,False,0.0,,Certified,1,April,True,1,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 075,Specialist D,Policy D,False,False,88.9,False,0.0,Delayed update,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 030,Specialist E,Policy E,True,False,87.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,6,June,Reviewer 032,Specialist E,Policy E,False,False,84.3,False,0.0,Policy misunderstanding,Certified,1,January,True,2,February,True,1,False,False,,True,No Change
+2026,6,June,Reviewer 033,Specialist E,Policy E,True,True,90.0,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 034,Specialist E,Policy E,True,True,85.8,False,0.0,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 035,Specialist E,Policy E,True,True,85.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_059,True,No Change
+2026,6,June,Reviewer 036,Specialist E,Policy E,True,True,84.4,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 059,Specialist E,Policy E,False,False,88.4,False,0.0,Policy misunderstanding,Certified,1,February,True,1,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 066,Specialist E,Policy E,False,False,91.5,False,0.0,,Certified,1,March,False,4,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 072,Specialist E,Policy E,False,False,87.4,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,1,False,False,,True,No Change
+2026,6,June,Reviewer 076,Specialist E,Policy E,False,False,94.8,False,0.0,,Certified,1,June,False,1,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 039,Specialist F,Policy F,True,True,86.6,False,0.0,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 040,Specialist F,Policy F,True,False,94.9,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,6,June,Reviewer 041,Specialist F,Policy F,True,True,85.9,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 042,Specialist F,Policy F,True,True,84.7,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,6,June,Reviewer 043,Specialist F,Policy F,True,False,95.5,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 060,Specialist F,Policy F,False,False,99.4,False,0.0,,Certified,1,February,True,3,April,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 067,Specialist F,Policy F,False,False,91.1,False,0.0,,Certified,4,June,False,1,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 068,Specialist F,Policy F,False,False,85.7,False,0.0,Tooling issue,Certified,1,March,True,2,April,True,2,True,False,PIP_058,True,No Change
+2026,6,June,Reviewer 073,Specialist F,Policy F,False,False,92.2,False,0.0,,Certified,1,April,False,3,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 077,Specialist F,Policy F,False,False,84.5,False,0.0,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,6,June,Reviewer 045,Specialist G,Policy G,True,True,86.8,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 046,Specialist G,Policy G,True,False,96.7,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 047,Specialist G,Policy G,False,False,98.6,False,0.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 048,Specialist G,Policy G,True,False,95.6,False,0.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 049,Specialist G,Policy G,False,False,86.5,False,0.0,Tooling issue,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 050,Specialist G,Policy G,True,False,89.3,False,0.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,6,June,Reviewer 061,Specialist G,Policy G,False,False,85.4,False,0.0,Policy misunderstanding,Certified,1,February,True,2,March,True,0,False,False,,True,No Change
+2026,6,June,Reviewer 069,Specialist G,Policy G,False,False,86.8,False,0.0,Tooling issue,Certified,1,March,True,3,May,True,2,True,False,PIP_062,True,No Change
+2026,6,June,Reviewer 074,Specialist G,Policy G,False,False,88.9,False,0.0,Policy misunderstanding,Certified,1,April,True,1,April,True,2,True,False,PIP_065,True,No Change
+2026,7,July,Reviewer 001,Specialist A,Policy A,False,False,92.1,True,0.4,,Certified,1,January,True,2,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 002,Specialist A,Policy A,False,False,88.0,True,0.4,Policy misunderstanding,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 003,Specialist A,Policy A,False,False,85.7,True,0.4,Tooling issue,Certified,2,February,True,1,February,True,2,True,False,PIP_070,True,No Change
+2026,7,July,Reviewer 005,Specialist A,Policy A,True,True,90.8,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 006,Specialist A,Policy A,False,False,88.1,True,0.4,Delayed update,Certified,2,February,True,2,March,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,7,July,Reviewer 007,Specialist A,Policy A,True,False,86.2,True,0.4,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 008,Specialist A,Policy A,True,False,92.5,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 062,Specialist A,Policy A,False,False,100.0,True,0.4,,Certified,2,April,True,1,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 063,Specialist A,Policy A,False,False,84.6,True,0.4,Delayed update,Certified,4,June,True,1,June,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 078,Specialist A,Policy A,False,False,93.5,True,0.4,,Certified,1,July,False,1,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 009,Specialist B,Policy B,True,True,97.8,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 010,Specialist B,Policy B,False,False,85.6,True,0.4,Delayed update,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 011,Specialist B,Policy B,False,False,88.5,True,0.4,Delayed update,Certified,1,January,True,3,March,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,7,July,Reviewer 012,Specialist B,Policy B,True,True,84.2,True,0.4,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_077,True,No Change
+2026,7,July,Reviewer 013,Specialist B,Policy B,True,True,87.9,True,0.4,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,7,July,Reviewer 015,Specialist B,Policy B,True,False,84.0,True,0.4,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 052,Specialist B,Policy B,False,False,85.1,True,0.4,Delayed update,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 053,Specialist B,Policy B,False,False,87.8,True,0.4,Delayed update,Certified,1,February,True,4,May,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 054,Specialist B,Policy B,False,False,88.7,True,0.4,Delayed update,Certified,1,February,True,1,February,True,1,False,True,,True,No Change
+2026,7,July,Reviewer 064,Specialist B,Policy B,False,False,93.4,True,0.4,,Certified,2,April,False,4,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 016,Specialist C,Policy C,True,False,99.5,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 017,Specialist C,Policy C,False,False,87.3,True,0.4,Delayed update,Certified,2,February,True,1,February,True,1,False,True,,True,No Change
+2026,7,July,Reviewer 018,Specialist C,Policy C,True,False,88.9,True,0.4,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_076,True,No Change
+2026,7,July,Reviewer 019,Specialist C,Policy C,False,False,88.2,True,0.4,Policy misunderstanding,Certified,3,March,False,5,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 020,Specialist C,Policy C,False,False,87.3,True,0.4,Policy misunderstanding,Certified,4,April,True,3,June,True,2,True,False,PIP_071,True,No Change
+2026,7,July,Reviewer 021,Specialist C,Policy C,False,False,95.6,True,0.4,,Certified,1,January,True,1,January,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,7,July,Reviewer 022,Specialist C,Policy C,True,False,89.4,True,0.4,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 055,Specialist C,Policy C,False,False,96.9,True,0.4,,Certified,1,February,True,1,February,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,7,July,Reviewer 056,Specialist C,Policy C,False,False,93.0,True,0.4,,Certified,1,February,True,1,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 070,Specialist C,Policy C,False,False,92.7,True,0.4,,Certified,1,April,False,4,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 023,Specialist D,Policy D,True,True,93.5,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 024,Specialist D,Policy D,True,True,85.3,True,0.4,Tooling issue,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_074,True,No Change
+2026,7,July,Reviewer 025,Specialist D,Policy D,False,False,88.7,True,0.4,Tooling issue,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 026,Specialist D,Policy D,True,False,87.0,True,0.4,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_075,True,No Change
+2026,7,July,Reviewer 027,Specialist D,Policy D,False,False,93.1,True,0.4,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 028,Specialist D,Policy D,True,False,96.7,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 057,Specialist D,Policy D,False,False,87.1,True,0.4,Delayed update,Certified,3,April,False,4,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 058,Specialist D,Policy D,False,False,93.0,True,0.4,,Certified,1,February,False,6,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 071,Specialist D,Policy D,False,False,97.6,True,0.4,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 075,Specialist D,Policy D,False,False,79.0,True,0.4,Delayed update,Not Yet Certified,3,,False,0,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 030,Specialist E,Policy E,True,False,94.1,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,7,July,Reviewer 032,Specialist E,Policy E,False,False,87.9,True,0.4,Delayed update,Certified,1,January,True,2,February,True,2,True,False,PIP_072,True,No Change
+2026,7,July,Reviewer 033,Specialist E,Policy E,True,True,95.0,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 035,Specialist E,Policy E,True,True,92.2,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,7,July,Reviewer 036,Specialist E,Policy E,True,True,81.9,True,0.4,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 059,Specialist E,Policy E,False,False,87.3,True,0.4,Delayed update,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 066,Specialist E,Policy E,False,False,85.6,True,0.4,Delayed update,Certified,1,March,True,5,July,True,1,False,False,,True,Initial Authority Achieved
+2026,7,July,Reviewer 072,Specialist E,Policy E,False,False,88.2,True,0.4,Policy misunderstanding,Certified,1,April,True,1,April,True,2,True,False,PIP_073,True,No Change
+2026,7,July,Reviewer 076,Specialist E,Policy E,False,False,91.6,True,0.4,,Certified,1,June,False,2,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 039,Specialist F,Policy F,True,True,86.8,True,0.4,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,7,July,Reviewer 040,Specialist F,Policy F,True,False,88.0,True,0.4,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,False,No Change
+2026,7,July,Reviewer 041,Specialist F,Policy F,True,True,84.2,True,0.4,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_069,True,No Change
+2026,7,July,Reviewer 042,Specialist F,Policy F,True,True,89.7,True,0.4,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 043,Specialist F,Policy F,True,False,91.1,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 060,Specialist F,Policy F,False,False,97.1,True,0.4,,Certified,1,February,True,3,April,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 067,Specialist F,Policy F,False,False,90.3,True,0.4,,Certified,4,June,False,2,,False,0,False,False,,False,No Change
+2026,7,July,Reviewer 068,Specialist F,Policy F,False,False,84.6,True,0.4,Delayed update,Certified,1,March,True,2,April,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 077,Specialist F,Policy F,False,False,86.8,True,0.4,Tooling issue,Certified,2,July,True,1,July,True,0,False,False,,True,Initial Authority Achieved
+2026,7,July,Reviewer 046,Specialist G,Policy G,True,False,85.1,True,0.4,Delayed update,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,7,July,Reviewer 047,Specialist G,Policy G,False,False,95.9,True,0.4,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 048,Specialist G,Policy G,True,False,92.6,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 049,Specialist G,Policy G,False,False,97.1,True,0.4,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 050,Specialist G,Policy G,True,False,94.5,True,0.4,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,7,July,Reviewer 061,Specialist G,Policy G,False,False,87.2,True,0.4,Tooling issue,Certified,1,February,True,2,March,True,0,False,False,,True,No Change
+2026,7,July,Reviewer 069,Specialist G,Policy G,False,False,88.7,True,0.4,Delayed update,Certified,1,March,True,3,May,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,7,July,Reviewer 074,Specialist G,Policy G,False,False,85.6,True,0.4,Tooling issue,Certified,1,April,True,1,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,7,July,Reviewer 079,Specialist G,Policy G,False,False,93.4,True,0.4,,Certified,1,July,False,1,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 001,Specialist A,Policy A,False,False,98.1,True,0.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 002,Specialist A,Policy A,False,False,92.2,True,0.8,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 003,Specialist A,Policy A,False,False,97.4,True,0.8,,Certified,2,February,True,1,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 005,Specialist A,Policy A,True,True,93.8,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 006,Specialist A,Policy A,False,False,99.0,True,0.8,,Certified,2,February,True,2,March,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,8,August,Reviewer 007,Specialist A,Policy A,True,False,87.4,True,0.8,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_084,True,No Change
+2026,8,August,Reviewer 008,Specialist A,Policy A,True,False,87.6,True,0.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,1,False,False,,True,No Change
+2026,8,August,Reviewer 062,Specialist A,Policy A,False,False,92.9,True,0.8,,Certified,2,April,True,1,April,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 063,Specialist A,Policy A,False,False,88.5,True,0.8,Delayed update,Certified,4,June,True,1,June,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 078,Specialist A,Policy A,False,False,92.5,True,0.8,,Certified,1,July,False,2,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 009,Specialist B,Policy B,True,True,94.1,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 010,Specialist B,Policy B,False,False,87.5,True,0.8,Policy misunderstanding,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 011,Specialist B,Policy B,False,False,93.7,True,0.8,,Certified,1,January,True,3,March,True,0,False,False,,False,No Change
+2026,8,August,Reviewer 012,Specialist B,Policy B,True,True,100.0,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 013,Specialist B,Policy B,True,True,98.1,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,8,August,Reviewer 015,Specialist B,Policy B,True,False,84.7,True,0.8,Tooling issue,Certified,0,Before January,True,0,Before January,True,1,False,True,,True,No Change
+2026,8,August,Reviewer 052,Specialist B,Policy B,False,False,87.9,True,0.8,Policy misunderstanding,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 053,Specialist B,Policy B,False,False,90.2,True,0.8,,Certified,1,February,True,4,May,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 054,Specialist B,Policy B,False,False,88.6,True,0.8,Delayed update,Certified,1,February,True,1,February,True,2,True,True,PIP_078,True,No Change
+2026,8,August,Reviewer 064,Specialist B,Policy B,False,False,86.3,True,0.8,Tooling issue,Certified,2,April,False,5,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 016,Specialist C,Policy C,True,False,85.0,True,0.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 017,Specialist C,Policy C,False,False,85.9,True,0.8,Policy misunderstanding,Certified,2,February,True,1,February,True,2,True,True,PIP_081,True,No Change
+2026,8,August,Reviewer 018,Specialist C,Policy C,True,False,95.2,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 019,Specialist C,Policy C,False,False,85.0,True,0.8,Policy misunderstanding,Certified,3,March,True,6,August,True,0,False,False,,True,Initial Authority Achieved
+2026,8,August,Reviewer 020,Specialist C,Policy C,False,False,85.9,True,0.8,Policy misunderstanding,Certified,4,April,True,3,June,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 021,Specialist C,Policy C,False,False,97.7,True,0.8,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 022,Specialist C,Policy C,True,False,96.8,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 055,Specialist C,Policy C,False,False,88.4,True,0.8,Delayed update,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 056,Specialist C,Policy C,False,False,97.9,True,0.8,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 070,Specialist C,Policy C,False,False,85.0,True,0.8,Policy misunderstanding,Certified,1,April,True,5,August,True,0,False,False,,True,Initial Authority Achieved
+2026,8,August,Reviewer 023,Specialist D,Policy D,True,True,88.4,True,0.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 024,Specialist D,Policy D,True,True,94.4,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 025,Specialist D,Policy D,False,False,93.8,True,0.8,,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 026,Specialist D,Policy D,True,False,92.8,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,8,August,Reviewer 027,Specialist D,Policy D,False,False,93.2,True,0.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 028,Specialist D,Policy D,True,False,100.0,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 057,Specialist D,Policy D,False,False,92.3,True,0.8,,Certified,3,April,False,5,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 058,Specialist D,Policy D,False,False,94.2,True,0.8,,Certified,1,February,False,7,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 075,Specialist D,Policy D,False,False,84.4,True,0.8,Delayed update,Not Yet Certified,4,,False,0,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 080,Specialist D,Policy D,False,False,84.8,True,0.8,Tooling issue,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 030,Specialist E,Policy E,True,False,95.8,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,8,August,Reviewer 032,Specialist E,Policy E,False,False,95.5,True,0.8,,Certified,1,January,True,2,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 033,Specialist E,Policy E,True,True,93.6,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 035,Specialist E,Policy E,True,True,93.9,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,8,August,Reviewer 036,Specialist E,Policy E,True,True,91.6,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 059,Specialist E,Policy E,False,False,95.7,True,0.8,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 066,Specialist E,Policy E,False,False,87.5,True,0.8,Policy misunderstanding,Certified,1,March,True,5,July,True,2,True,False,PIP_080,True,No Change
+2026,8,August,Reviewer 072,Specialist E,Policy E,False,False,88.8,True,0.8,Policy misunderstanding,Certified,1,April,True,1,April,True,1,False,False,,True,Authority Retained or Regained After PIP
+2026,8,August,Reviewer 076,Specialist E,Policy E,False,False,94.8,True,0.8,,Certified,1,June,False,3,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 081,Specialist E,Policy E,False,False,88.8,True,0.8,Policy misunderstanding,Not Yet Certified,1,,False,0,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 039,Specialist F,Policy F,True,True,86.0,True,0.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_082,True,No Change
+2026,8,August,Reviewer 040,Specialist F,Policy F,True,False,96.7,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,8,August,Reviewer 041,Specialist F,Policy F,True,True,99.9,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,8,August,Reviewer 042,Specialist F,Policy F,True,True,91.4,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 043,Specialist F,Policy F,True,False,97.7,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 060,Specialist F,Policy F,False,False,100.0,True,0.8,,Certified,1,February,True,3,April,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 067,Specialist F,Policy F,False,False,88.1,True,0.8,Delayed update,Certified,4,June,True,3,August,True,0,False,False,,True,Initial Authority Achieved
+2026,8,August,Reviewer 068,Specialist F,Policy F,False,False,88.5,True,0.8,Delayed update,Certified,1,March,True,2,April,True,2,True,False,PIP_079,True,No Change
+2026,8,August,Reviewer 077,Specialist F,Policy F,False,False,86.0,True,0.8,Policy misunderstanding,Certified,2,July,True,1,July,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 082,Specialist F,Policy F,False,False,90.7,True,0.8,,Certified,1,August,False,1,,False,0,False,False,,False,No Change
+2026,8,August,Reviewer 046,Specialist G,Policy G,True,False,87.9,True,0.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_083,True,No Change
+2026,8,August,Reviewer 047,Specialist G,Policy G,False,False,99.2,True,0.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 048,Specialist G,Policy G,True,False,100.0,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 049,Specialist G,Policy G,False,False,95.4,True,0.8,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 050,Specialist G,Policy G,True,False,90.4,True,0.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,8,August,Reviewer 061,Specialist G,Policy G,False,False,87.8,True,0.8,Tooling issue,Certified,1,February,True,2,March,True,1,False,True,,True,No Change
+2026,8,August,Reviewer 069,Specialist G,Policy G,False,False,88.6,True,0.8,Delayed update,Certified,1,March,True,3,May,True,0,False,False,,False,No Change
+2026,8,August,Reviewer 074,Specialist G,Policy G,False,False,99.8,True,0.8,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,8,August,Reviewer 079,Specialist G,Policy G,False,False,87.3,True,0.8,Delayed update,Certified,1,July,True,2,August,True,0,False,False,,True,Initial Authority Achieved
+2026,8,August,Reviewer 083,Specialist G,Policy G,False,False,85.4,True,0.8,Delayed update,Certified,1,August,True,1,August,True,1,False,False,,True,Initial Authority Achieved
+2026,9,September,Reviewer 001,Specialist A,Policy A,False,False,87.5,True,1.2,Delayed update,Certified,1,January,True,2,February,True,1,False,False,,True,No Change
+2026,9,September,Reviewer 002,Specialist A,Policy A,False,False,96.2,True,1.2,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 003,Specialist A,Policy A,False,False,94.5,True,1.2,,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 005,Specialist A,Policy A,True,True,96.9,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 006,Specialist A,Policy A,False,False,100.0,True,1.2,,Certified,2,February,True,2,March,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 007,Specialist A,Policy A,True,False,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,9,September,Reviewer 008,Specialist A,Policy A,True,False,85.9,True,1.2,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,2,True,False,PIP_089,True,No Change
+2026,9,September,Reviewer 062,Specialist A,Policy A,False,False,93.1,True,1.2,,Certified,2,April,True,1,April,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 063,Specialist A,Policy A,False,False,85.2,True,1.2,Policy misunderstanding,Certified,4,June,True,1,June,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 078,Specialist A,Policy A,False,False,94.3,True,1.2,,Certified,1,July,False,3,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 009,Specialist B,Policy B,True,True,93.3,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 010,Specialist B,Policy B,False,False,100.0,True,1.2,,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 011,Specialist B,Policy B,False,False,86.3,True,1.2,Policy misunderstanding,Certified,1,January,True,3,March,True,0,False,False,,False,No Change
+2026,9,September,Reviewer 013,Specialist B,Policy B,True,True,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 015,Specialist B,Policy B,True,False,84.2,True,1.2,Delayed update,Certified,0,Before January,True,0,Before January,True,2,True,True,PIP_087,True,No Change
+2026,9,September,Reviewer 052,Specialist B,Policy B,False,False,91.6,True,1.2,,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 053,Specialist B,Policy B,False,False,88.4,True,1.2,Policy misunderstanding,Certified,1,February,True,4,May,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 054,Specialist B,Policy B,False,False,89.7,True,1.2,Tooling issue,Certified,1,February,True,1,February,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,9,September,Reviewer 064,Specialist B,Policy B,False,False,94.2,True,1.2,,Certified,2,April,False,6,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 084,Specialist B,Policy B,False,False,93.2,True,1.2,,Certified,1,September,False,1,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 016,Specialist C,Policy C,True,False,87.9,True,1.2,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 017,Specialist C,Policy C,False,False,86.6,True,1.2,Policy misunderstanding,Certified,2,February,True,1,February,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,9,September,Reviewer 018,Specialist C,Policy C,True,False,88.5,True,1.2,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 019,Specialist C,Policy C,False,False,84.1,True,1.2,Policy misunderstanding,Certified,3,March,True,6,August,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 020,Specialist C,Policy C,False,False,89.5,True,1.2,Delayed update,Certified,4,April,True,3,June,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 021,Specialist C,Policy C,False,False,93.2,True,1.2,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 022,Specialist C,Policy C,True,False,93.1,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 055,Specialist C,Policy C,False,False,96.8,True,1.2,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 056,Specialist C,Policy C,False,False,86.8,True,1.2,Delayed update,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 070,Specialist C,Policy C,False,False,86.8,True,1.2,Delayed update,Certified,1,April,True,5,August,True,1,False,False,,True,No Change
+2026,9,September,Reviewer 023,Specialist D,Policy D,True,True,94.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 024,Specialist D,Policy D,True,True,93.2,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 025,Specialist D,Policy D,False,False,100.0,True,1.2,,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 026,Specialist D,Policy D,True,False,99.6,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,9,September,Reviewer 027,Specialist D,Policy D,False,False,90.2,True,1.2,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 028,Specialist D,Policy D,True,False,91.4,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 057,Specialist D,Policy D,False,False,100.0,True,1.2,,Certified,3,April,True,6,September,True,0,False,False,,True,Initial Authority Achieved
+2026,9,September,Reviewer 058,Specialist D,Policy D,False,False,94.0,True,1.2,,Certified,1,February,False,8,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 075,Specialist D,Policy D,False,False,86.9,True,1.2,Policy misunderstanding,Not Yet Certified,5,,False,0,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 080,Specialist D,Policy D,False,False,88.7,True,1.2,Policy misunderstanding,Not Yet Certified,2,,False,0,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 030,Specialist E,Policy E,True,False,93.9,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 032,Specialist E,Policy E,False,False,99.0,True,1.2,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 033,Specialist E,Policy E,True,True,91.6,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 035,Specialist E,Policy E,True,True,87.3,True,1.2,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,9,September,Reviewer 036,Specialist E,Policy E,True,True,90.2,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 059,Specialist E,Policy E,False,False,92.8,True,1.2,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 066,Specialist E,Policy E,False,False,95.2,True,1.2,,Certified,1,March,True,5,July,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,9,September,Reviewer 072,Specialist E,Policy E,False,False,85.2,True,1.2,Tooling issue,Certified,1,April,True,1,April,True,2,True,False,PIP_086,True,No Change
+2026,9,September,Reviewer 076,Specialist E,Policy E,False,False,95.4,True,1.2,,Certified,1,June,True,4,September,True,0,False,False,,True,Initial Authority Achieved
+2026,9,September,Reviewer 081,Specialist E,Policy E,False,False,99.3,True,1.2,,Certified,2,September,True,1,September,True,0,False,False,,True,Initial Authority Achieved
+2026,9,September,Reviewer 039,Specialist F,Policy F,True,True,80.6,True,1.2,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,9,September,Reviewer 040,Specialist F,Policy F,True,False,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 041,Specialist F,Policy F,True,True,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,9,September,Reviewer 042,Specialist F,Policy F,True,True,87.4,True,1.2,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 043,Specialist F,Policy F,True,False,93.5,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 060,Specialist F,Policy F,False,False,88.4,True,1.2,Policy misunderstanding,Certified,1,February,True,3,April,True,1,False,False,,True,No Change
+2026,9,September,Reviewer 067,Specialist F,Policy F,False,False,84.6,True,1.2,Policy misunderstanding,Certified,4,June,True,3,August,True,1,False,False,,True,No Change
+2026,9,September,Reviewer 068,Specialist F,Policy F,False,False,95.1,True,1.2,,Certified,1,March,True,2,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,9,September,Reviewer 082,Specialist F,Policy F,False,False,91.8,True,1.2,,Certified,1,August,False,2,,False,0,False,False,,False,No Change
+2026,9,September,Reviewer 046,Specialist G,Policy G,True,False,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,9,September,Reviewer 047,Specialist G,Policy G,False,False,97.5,True,1.2,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 048,Specialist G,Policy G,True,False,100.0,True,1.2,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 049,Specialist G,Policy G,False,False,99.1,True,1.2,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 050,Specialist G,Policy G,True,False,85.4,True,1.2,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,9,September,Reviewer 061,Specialist G,Policy G,False,False,86.3,True,1.2,Delayed update,Certified,1,February,True,2,March,True,2,True,True,PIP_088,True,No Change
+2026,9,September,Reviewer 074,Specialist G,Policy G,False,False,100.0,True,1.2,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 079,Specialist G,Policy G,False,False,84.0,True,1.2,Delayed update,Certified,1,July,True,2,August,True,0,False,False,,True,No Change
+2026,9,September,Reviewer 083,Specialist G,Policy G,False,False,87.3,True,1.2,Policy misunderstanding,Certified,1,August,True,1,August,True,2,True,False,PIP_085,True,No Change
+2026,10,October,Reviewer 001,Specialist A,Policy A,False,False,86.3,True,1.5,Tooling issue,Certified,1,January,True,2,February,True,2,True,False,PIP_091,True,No Change
+2026,10,October,Reviewer 002,Specialist A,Policy A,False,False,94.1,True,1.5,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 003,Specialist A,Policy A,False,False,100.0,True,1.5,,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 005,Specialist A,Policy A,True,True,97.1,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 006,Specialist A,Policy A,False,False,93.8,True,1.5,,Certified,2,February,True,2,March,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 007,Specialist A,Policy A,True,False,100.0,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,10,October,Reviewer 008,Specialist A,Policy A,True,False,88.8,True,1.5,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,10,October,Reviewer 062,Specialist A,Policy A,False,False,87.7,True,1.5,Policy misunderstanding,Certified,2,April,True,1,April,True,1,False,False,,True,No Change
+2026,10,October,Reviewer 063,Specialist A,Policy A,False,False,88.2,True,1.5,Tooling issue,Certified,4,June,True,1,June,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 078,Specialist A,Policy A,False,False,93.8,True,1.5,,Certified,1,July,False,4,,False,0,False,False,,False,No Change
+2026,10,October,Reviewer 009,Specialist B,Policy B,True,True,94.7,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 010,Specialist B,Policy B,False,False,91.4,True,1.5,,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 011,Specialist B,Policy B,False,False,97.1,True,1.5,,Certified,1,January,True,3,March,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,10,October,Reviewer 013,Specialist B,Policy B,True,True,94.8,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 015,Specialist B,Policy B,True,False,87.5,True,1.5,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,Authority Lost After Failed PIP
+2026,10,October,Reviewer 052,Specialist B,Policy B,False,False,97.8,True,1.5,,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 053,Specialist B,Policy B,False,False,90.0,True,1.5,,Certified,1,February,True,4,May,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 054,Specialist B,Policy B,False,False,91.0,True,1.5,,Certified,1,February,True,1,February,True,0,False,True,,False,No Change
+2026,10,October,Reviewer 064,Specialist B,Policy B,False,False,85.0,True,1.5,Tooling issue,Certified,2,April,False,7,,False,0,False,False,,False,No Change
+2026,10,October,Reviewer 084,Specialist B,Policy B,False,False,95.7,True,1.5,,Certified,1,September,True,2,October,True,0,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 016,Specialist C,Policy C,True,False,88.3,True,1.5,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 017,Specialist C,Policy C,False,False,99.1,True,1.5,,Certified,2,February,True,1,February,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,10,October,Reviewer 018,Specialist C,Policy C,True,False,87.1,True,1.5,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 020,Specialist C,Policy C,False,False,97.6,True,1.5,,Certified,4,April,True,3,June,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 021,Specialist C,Policy C,False,False,100.0,True,1.5,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 022,Specialist C,Policy C,True,False,94.0,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 055,Specialist C,Policy C,False,False,96.0,True,1.5,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 056,Specialist C,Policy C,False,False,99.5,True,1.5,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 070,Specialist C,Policy C,False,False,85.6,True,1.5,Policy misunderstanding,Certified,1,April,True,5,August,True,2,True,False,PIP_093,True,No Change
+2026,10,October,Reviewer 085,Specialist C,Policy C,False,False,97.1,True,1.5,,Certified,1,October,True,1,October,True,0,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 023,Specialist D,Policy D,True,True,95.7,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 024,Specialist D,Policy D,True,True,91.4,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 025,Specialist D,Policy D,False,False,91.9,True,1.5,,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 026,Specialist D,Policy D,True,False,95.1,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 027,Specialist D,Policy D,False,False,92.8,True,1.5,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 028,Specialist D,Policy D,True,False,89.3,True,1.5,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 057,Specialist D,Policy D,False,False,87.1,True,1.5,Tooling issue,Certified,3,April,True,6,September,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 058,Specialist D,Policy D,False,False,85.4,True,1.5,Policy misunderstanding,Certified,1,February,True,9,October,True,0,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 075,Specialist D,Policy D,False,False,87.8,True,1.5,Delayed update,Not Yet Certified,6,,False,0,,False,0,False,False,,False,No Change
+2026,10,October,Reviewer 080,Specialist D,Policy D,False,False,88.3,True,1.5,Policy misunderstanding,Not Yet Certified,3,,False,0,,False,0,False,False,,False,No Change
+2026,10,October,Reviewer 030,Specialist E,Policy E,True,False,93.5,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 032,Specialist E,Policy E,False,False,100.0,True,1.5,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 033,Specialist E,Policy E,True,True,92.1,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 035,Specialist E,Policy E,True,True,88.9,True,1.5,Tooling issue,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,10,October,Reviewer 036,Specialist E,Policy E,True,True,91.4,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 059,Specialist E,Policy E,False,False,91.4,True,1.5,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 066,Specialist E,Policy E,False,False,100.0,True,1.5,,Certified,1,March,True,5,July,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 072,Specialist E,Policy E,False,False,92.1,True,1.5,,Certified,1,April,True,1,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,10,October,Reviewer 076,Specialist E,Policy E,False,False,100.0,True,1.5,,Certified,1,June,True,4,September,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 081,Specialist E,Policy E,False,False,95.5,True,1.5,,Certified,2,September,True,1,September,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 039,Specialist F,Policy F,True,True,92.5,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 040,Specialist F,Policy F,True,False,100.0,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 041,Specialist F,Policy F,True,True,100.0,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 042,Specialist F,Policy F,True,True,100.0,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 043,Specialist F,Policy F,True,False,87.8,True,1.5,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 060,Specialist F,Policy F,False,False,87.9,True,1.5,Tooling issue,Certified,1,February,True,3,April,True,2,True,False,PIP_090,True,No Change
+2026,10,October,Reviewer 067,Specialist F,Policy F,False,False,84.7,True,1.5,Delayed update,Certified,4,June,True,3,August,True,2,True,False,PIP_092,True,No Change
+2026,10,October,Reviewer 082,Specialist F,Policy F,False,False,96.7,True,1.5,,Certified,1,August,True,3,October,True,0,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 086,Specialist F,Policy F,False,False,87.2,True,1.5,Delayed update,Certified,1,October,True,1,October,True,1,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 087,Specialist F,Policy F,False,False,87.2,True,1.5,Delayed update,Certified,1,October,True,1,October,True,0,False,False,,True,Initial Authority Achieved
+2026,10,October,Reviewer 046,Specialist G,Policy G,True,False,94.1,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 047,Specialist G,Policy G,False,False,91.1,True,1.5,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 048,Specialist G,Policy G,True,False,96.2,True,1.5,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 049,Specialist G,Policy G,False,False,90.9,True,1.5,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 050,Specialist G,Policy G,True,False,86.5,True,1.5,Delayed update,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,10,October,Reviewer 061,Specialist G,Policy G,False,False,88.6,True,1.5,Delayed update,Certified,1,February,True,2,March,True,0,False,True,,True,Authority Retained or Regained After PIP
+2026,10,October,Reviewer 074,Specialist G,Policy G,False,False,96.3,True,1.5,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,10,October,Reviewer 079,Specialist G,Policy G,False,False,86.5,True,1.5,Delayed update,Certified,1,July,True,2,August,True,1,False,False,,True,No Change
+2026,10,October,Reviewer 083,Specialist G,Policy G,False,False,96.1,True,1.5,,Certified,1,August,True,1,August,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,10,October,Reviewer 088,Specialist G,Policy G,False,False,87.7,True,1.5,Policy misunderstanding,Certified,1,October,True,1,October,True,0,False,False,,True,Initial Authority Achieved
+2026,11,November,Reviewer 001,Specialist A,Policy A,False,False,99.7,True,1.8,,Certified,1,January,True,2,February,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,11,November,Reviewer 002,Specialist A,Policy A,False,False,96.6,True,1.8,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 003,Specialist A,Policy A,False,False,94.8,True,1.8,,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 005,Specialist A,Policy A,True,True,98.4,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 006,Specialist A,Policy A,False,False,93.3,True,1.8,,Certified,2,February,True,2,March,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 007,Specialist A,Policy A,True,False,100.0,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 008,Specialist A,Policy A,True,False,100.0,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 062,Specialist A,Policy A,False,False,86.4,True,1.8,Policy misunderstanding,Certified,2,April,True,1,April,True,2,True,False,PIP_095,True,No Change
+2026,11,November,Reviewer 063,Specialist A,Policy A,False,False,97.6,True,1.8,,Certified,4,June,True,1,June,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 078,Specialist A,Policy A,False,False,92.6,True,1.8,,Certified,1,July,False,5,,False,0,False,False,,False,No Change
+2026,11,November,Reviewer 009,Specialist B,Policy B,True,True,93.6,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 010,Specialist B,Policy B,False,False,100.0,True,1.8,,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 011,Specialist B,Policy B,False,False,91.2,True,1.8,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 013,Specialist B,Policy B,True,True,100.0,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 015,Specialist B,Policy B,True,False,92.8,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,11,November,Reviewer 052,Specialist B,Policy B,False,False,91.7,True,1.8,,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 053,Specialist B,Policy B,False,False,95.6,True,1.8,,Certified,1,February,True,4,May,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 054,Specialist B,Policy B,False,False,100.0,True,1.8,,Certified,1,February,True,1,February,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,11,November,Reviewer 064,Specialist B,Policy B,False,False,94.0,True,1.8,,Certified,2,April,False,8,,False,0,False,False,,False,No Change
+2026,11,November,Reviewer 084,Specialist B,Policy B,False,False,87.3,True,1.8,Delayed update,Certified,1,September,True,2,October,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 016,Specialist C,Policy C,True,False,90.8,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 017,Specialist C,Policy C,False,False,91.3,True,1.8,,Certified,2,February,True,1,February,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 018,Specialist C,Policy C,True,False,96.0,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 020,Specialist C,Policy C,False,False,93.6,True,1.8,,Certified,4,April,True,3,June,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 021,Specialist C,Policy C,False,False,100.0,True,1.8,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 022,Specialist C,Policy C,True,False,89.4,True,1.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 055,Specialist C,Policy C,False,False,100.0,True,1.8,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 056,Specialist C,Policy C,False,False,100.0,True,1.8,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 070,Specialist C,Policy C,False,False,95.7,True,1.8,,Certified,1,April,True,5,August,True,0,False,False,,False,Authority Lost After Failed PIP
+2026,11,November,Reviewer 085,Specialist C,Policy C,False,False,97.3,True,1.8,,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 023,Specialist D,Policy D,True,True,98.9,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 024,Specialist D,Policy D,True,True,92.9,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 025,Specialist D,Policy D,False,False,93.4,True,1.8,,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 026,Specialist D,Policy D,True,False,89.0,True,1.8,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 027,Specialist D,Policy D,False,False,93.6,True,1.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 028,Specialist D,Policy D,True,False,97.3,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 057,Specialist D,Policy D,False,False,93.9,True,1.8,,Certified,3,April,True,6,September,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 058,Specialist D,Policy D,False,False,84.4,True,1.8,Policy misunderstanding,Certified,1,February,True,9,October,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 075,Specialist D,Policy D,False,False,83.1,True,1.8,Policy misunderstanding,Not Yet Certified,7,,False,0,,False,0,False,False,,False,No Change
+2026,11,November,Reviewer 080,Specialist D,Policy D,False,False,93.6,True,1.8,,Certified,4,November,False,1,,False,0,False,False,,False,No Change
+2026,11,November,Reviewer 030,Specialist E,Policy E,True,False,93.5,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 032,Specialist E,Policy E,False,False,100.0,True,1.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 033,Specialist E,Policy E,True,True,94.6,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 035,Specialist E,Policy E,True,True,97.2,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,Authority Regained Through Monthly Exam
+2026,11,November,Reviewer 036,Specialist E,Policy E,True,True,94.7,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 059,Specialist E,Policy E,False,False,93.5,True,1.8,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 066,Specialist E,Policy E,False,False,99.0,True,1.8,,Certified,1,March,True,5,July,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 072,Specialist E,Policy E,False,False,97.3,True,1.8,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 076,Specialist E,Policy E,False,False,95.3,True,1.8,,Certified,1,June,True,4,September,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 089,Specialist E,Policy E,False,False,91.7,True,1.8,,Certified,1,November,False,1,,False,0,False,False,,False,No Change
+2026,11,November,Reviewer 039,Specialist F,Policy F,True,True,92.7,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 040,Specialist F,Policy F,True,False,94.5,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 041,Specialist F,Policy F,True,True,100.0,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 042,Specialist F,Policy F,True,True,92.7,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 043,Specialist F,Policy F,True,False,94.7,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 060,Specialist F,Policy F,False,False,97.0,True,1.8,,Certified,1,February,True,3,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,11,November,Reviewer 067,Specialist F,Policy F,False,False,100.0,True,1.8,,Certified,4,June,True,3,August,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,11,November,Reviewer 082,Specialist F,Policy F,False,False,97.7,True,1.8,,Certified,1,August,True,3,October,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 086,Specialist F,Policy F,False,False,87.8,True,1.8,Delayed update,Certified,1,October,True,1,October,True,2,True,False,PIP_096,True,No Change
+2026,11,November,Reviewer 087,Specialist F,Policy F,False,False,87.8,True,1.8,Delayed update,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 046,Specialist G,Policy G,True,False,94.7,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 047,Specialist G,Policy G,False,False,98.0,True,1.8,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 048,Specialist G,Policy G,True,False,99.3,True,1.8,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 049,Specialist G,Policy G,False,False,100.0,True,1.8,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 061,Specialist G,Policy G,False,False,92.3,True,1.8,,Certified,1,February,True,2,March,True,0,False,True,,True,No Change
+2026,11,November,Reviewer 074,Specialist G,Policy G,False,False,100.0,True,1.8,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 079,Specialist G,Policy G,False,False,88.2,True,1.8,Tooling issue,Certified,1,July,True,2,August,True,2,True,False,PIP_094,True,No Change
+2026,11,November,Reviewer 083,Specialist G,Policy G,False,False,98.8,True,1.8,,Certified,1,August,True,1,August,True,0,False,False,,True,No Change
+2026,11,November,Reviewer 088,Specialist G,Policy G,False,False,86.4,True,1.8,Policy misunderstanding,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 001,Specialist A,Policy A,False,False,100.0,True,2.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 002,Specialist A,Policy A,False,False,100.0,True,2.0,,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 003,Specialist A,Policy A,False,False,96.3,True,2.0,,Certified,2,February,True,1,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 005,Specialist A,Policy A,True,True,94.1,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 006,Specialist A,Policy A,False,False,94.6,True,2.0,,Certified,2,February,True,2,March,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 007,Specialist A,Policy A,True,False,95.8,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 008,Specialist A,Policy A,True,False,95.1,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 062,Specialist A,Policy A,False,False,91.9,True,2.0,,Certified,2,April,True,1,April,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,12,December,Reviewer 063,Specialist A,Policy A,False,False,90.1,True,2.0,,Certified,4,June,True,1,June,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 078,Specialist A,Policy A,False,False,95.4,True,2.0,,Certified,1,July,True,6,December,True,0,False,False,,True,Initial Authority Achieved
+2026,12,December,Reviewer 009,Specialist B,Policy B,True,True,94.8,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 010,Specialist B,Policy B,False,False,100.0,True,2.0,,Certified,1,January,True,6,June,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 011,Specialist B,Policy B,False,False,89.9,True,2.0,Delayed update,Certified,1,January,True,3,March,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 013,Specialist B,Policy B,True,True,100.0,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 015,Specialist B,Policy B,True,False,89.3,True,2.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,False,No Change
+2026,12,December,Reviewer 052,Specialist B,Policy B,False,False,94.0,True,2.0,,Certified,3,April,True,3,June,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 053,Specialist B,Policy B,False,False,96.0,True,2.0,,Certified,1,February,True,4,May,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 054,Specialist B,Policy B,False,False,92.7,True,2.0,,Certified,1,February,True,1,February,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 064,Specialist B,Policy B,False,False,93.2,True,2.0,,Certified,2,April,False,9,,False,0,False,False,,False,No Change
+2026,12,December,Reviewer 084,Specialist B,Policy B,False,False,94.4,True,2.0,,Certified,1,September,True,2,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 016,Specialist C,Policy C,True,False,95.9,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 017,Specialist C,Policy C,False,False,93.7,True,2.0,,Certified,2,February,True,1,February,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 018,Specialist C,Policy C,True,False,100.0,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 020,Specialist C,Policy C,False,False,88.8,True,2.0,Policy misunderstanding,Certified,4,April,True,3,June,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 021,Specialist C,Policy C,False,False,97.8,True,2.0,,Certified,1,January,True,1,January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 022,Specialist C,Policy C,True,False,92.4,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 055,Specialist C,Policy C,False,False,96.4,True,2.0,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 056,Specialist C,Policy C,False,False,95.8,True,2.0,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 070,Specialist C,Policy C,False,False,98.4,True,2.0,,Certified,1,April,True,5,August,True,0,False,False,,True,Authority Regained Through Monthly Exam
+2026,12,December,Reviewer 085,Specialist C,Policy C,False,False,98.8,True,2.0,,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 023,Specialist D,Policy D,True,True,93.4,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 024,Specialist D,Policy D,True,True,87.9,True,2.0,Policy misunderstanding,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 025,Specialist D,Policy D,False,False,95.8,True,2.0,,Certified,1,January,True,1,January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 026,Specialist D,Policy D,True,False,93.6,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 027,Specialist D,Policy D,False,False,94.6,True,2.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 028,Specialist D,Policy D,True,False,97.5,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 057,Specialist D,Policy D,False,False,86.9,True,2.0,Policy misunderstanding,Certified,3,April,True,6,September,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 058,Specialist D,Policy D,False,False,100.0,True,2.0,,Certified,1,February,True,9,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 075,Specialist D,Policy D,False,False,94.8,True,2.0,,Certified,8,December,False,1,,False,0,False,False,,False,No Change
+2026,12,December,Reviewer 080,Specialist D,Policy D,False,False,87.1,True,2.0,Tooling issue,Certified,4,November,False,2,,False,0,False,False,,False,No Change
+2026,12,December,Reviewer 030,Specialist E,Policy E,True,False,92.3,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 032,Specialist E,Policy E,False,False,100.0,True,2.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 033,Specialist E,Policy E,True,True,96.1,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 035,Specialist E,Policy E,True,True,99.9,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 036,Specialist E,Policy E,True,True,99.2,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 059,Specialist E,Policy E,False,False,95.1,True,2.0,,Certified,1,February,True,1,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 066,Specialist E,Policy E,False,False,95.7,True,2.0,,Certified,1,March,True,5,July,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 072,Specialist E,Policy E,False,False,93.9,True,2.0,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 076,Specialist E,Policy E,False,False,94.3,True,2.0,,Certified,1,June,True,4,September,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 089,Specialist E,Policy E,False,False,93.1,True,2.0,,Certified,1,November,False,2,,False,0,False,False,,False,No Change
+2026,12,December,Reviewer 039,Specialist F,Policy F,True,True,99.2,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 040,Specialist F,Policy F,True,False,94.5,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 041,Specialist F,Policy F,True,True,99.1,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 042,Specialist F,Policy F,True,True,96.5,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 043,Specialist F,Policy F,True,False,100.0,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 060,Specialist F,Policy F,False,False,100.0,True,2.0,,Certified,1,February,True,3,April,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 067,Specialist F,Policy F,False,False,93.7,True,2.0,,Certified,4,June,True,3,August,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 082,Specialist F,Policy F,False,False,95.1,True,2.0,,Certified,1,August,True,3,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 086,Specialist F,Policy F,False,False,98.7,True,2.0,,Certified,1,October,True,1,October,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,12,December,Reviewer 087,Specialist F,Policy F,False,False,100.0,True,2.0,,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 047,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,January,True,2,February,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 048,Specialist G,Policy G,True,False,100.0,True,2.0,,Certified,0,Before January,True,0,Before January,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 049,Specialist G,Policy G,False,False,95.6,True,2.0,,Certified,3,March,True,1,March,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 061,Specialist G,Policy G,False,False,96.9,True,2.0,,Certified,1,February,True,2,March,True,0,False,True,,True,No Change
+2026,12,December,Reviewer 074,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,April,True,1,April,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 079,Specialist G,Policy G,False,False,99.5,True,2.0,,Certified,1,July,True,2,August,True,0,False,False,,True,Authority Retained or Regained After PIP
+2026,12,December,Reviewer 083,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,August,True,1,August,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 088,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,October,True,1,October,True,0,False,False,,True,No Change
+2026,12,December,Reviewer 090,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,December,True,1,December,True,0,False,False,,True,Initial Authority Achieved
+2026,12,December,Reviewer 091,Specialist G,Policy G,False,False,100.0,True,2.0,,Certified,1,December,True,1,December,True,0,False,False,,True,Initial Authority Achieved
