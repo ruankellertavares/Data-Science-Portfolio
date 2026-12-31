@@ -1179,40 +1179,64 @@ mw_u, mw_p = stats.mannwhitneyu(
 
 
 # --------------------------------------------------
-# 5. Authority cohort comparison
+# 5. Compare actual authority cohort performance
 # --------------------------------------------------
 
-cohort_summary = (
-    rev_tenure.groupby("Pre_Existing")
-    .agg(
-        Reviewers=("Reviewer", "nunique"),
-        Average_Score=("Mean_Score", "mean"),
-        Median_Score=("Mean_Score", "median"),
-        Average_Months_Monitored=("Months_Monitored", "mean"),
-    )
-    .reset_index()
+pre_existing_average = pre_existing_scores.mean()
+new_authority_average = new_authority_scores.mean()
+
+pre_existing_median = pre_existing_scores.median()
+new_authority_median = new_authority_scores.median()
+
+average_score_difference = (
+    pre_existing_average - new_authority_average
 )
 
-cohort_summary["Reviewer Group"] = cohort_summary[
-    "Pre_Existing"
-].map({
-    True: "Pre-existing authority",
-    False: "New to authority"
-})
+if average_score_difference > 0:
+    better_average_group = "Pre-existing authority holders"
+elif average_score_difference < 0:
+    better_average_group = "New to authority"
+else:
+    better_average_group = "Both groups have the same average"
 
-cohort_summary = cohort_summary[
-    [
-        "Reviewer Group",
-        "Reviewers",
-        "Average_Months_Monitored",
-        "Average_Score",
-        "Median_Score",
-    ]
-]
+if pre_existing_median > new_authority_median:
+    better_median_group = "Pre-existing authority holders"
+elif new_authority_median > pre_existing_median:
+    better_median_group = "New to authority"
+else:
+    better_median_group = "Both groups have the same median"
 
 
 # --------------------------------------------------
-# 6. Statistical KPI cards
+# 6. Build authority cohort summary
+# --------------------------------------------------
+
+cohort_summary = pd.DataFrame([
+    {
+        "Reviewer Group": "Pre-existing authority",
+        "Reviewers": len(pre_existing_scores),
+        "Average Months Monitored": rev_tenure.loc[
+            rev_tenure["Pre_Existing"] == True,
+            "Months_Monitored"
+        ].mean(),
+        "Average Exam Score": pre_existing_average,
+        "Median Exam Score": pre_existing_median,
+    },
+    {
+        "Reviewer Group": "New to authority",
+        "Reviewers": len(new_authority_scores),
+        "Average Months Monitored": rev_tenure.loc[
+            rev_tenure["Pre_Existing"] == False,
+            "Months_Monitored"
+        ].mean(),
+        "Average Exam Score": new_authority_average,
+        "Median Exam Score": new_authority_median,
+    },
+])
+
+
+# --------------------------------------------------
+# 7. Statistical KPI cards
 # --------------------------------------------------
 
 s1, s2, s3, s4 = st.columns(4)
@@ -1243,7 +1267,7 @@ s4.metric(
 
 
 # --------------------------------------------------
-# 7. Plain-English statistical explanations
+# 8. Paired t-test explanation
 # --------------------------------------------------
 
 with st.expander(
@@ -1283,6 +1307,10 @@ with st.expander(
     """)
 
 
+# --------------------------------------------------
+# 9. Kruskal-Wallis explanation
+# --------------------------------------------------
+
 with st.expander(
     "Kruskal-Wallis | Do results differ between specialists?"
 ):
@@ -1301,9 +1329,7 @@ with st.expander(
     **What did we find?**
     """)
 
-    st.write(
-        f"H = {kw_h:.4f} | p = {kw_p:.4f}"
-    )
+    st.write(f"H = {kw_h:.4f} | p = {kw_p:.4f}")
 
     st.write(
         "We found no clear evidence of a difference in reviewer scores "
@@ -1322,6 +1348,10 @@ with st.expander(
     prove that all groups perform identically.
     """)
 
+
+# --------------------------------------------------
+# 10. Spearman explanation
+# --------------------------------------------------
 
 with st.expander(
     "Spearman | Senior reviewers vs newer reviewers: does time in the role relate to performance?"
@@ -1373,6 +1403,10 @@ with st.expander(
     """)
 
 
+# --------------------------------------------------
+# 11. Mann-Whitney U explanation
+# --------------------------------------------------
+
 with st.expander(
     "Mann-Whitney U | Do reviewers with pre-existing authority perform differently from those new to authority?"
 ):
@@ -1400,52 +1434,79 @@ with st.expander(
         f"U = {mw_u:.1f} | {len(rev_tenure)} reviewers | p = {mw_p:.4f}"
     )
 
-    st.write(
-        "We found a difference between the two groups' exam score "
-        "distributions. The results are unlikely to be explained by "
-        "random variation alone."
-        if mw_p < 0.05
-        else
-        "We found no clear evidence of a difference between the two "
-        "groups' exam score distributions."
-    )
+    if mw_p < 0.05:
+        st.write(
+            "We found a difference between the two groups' exam score "
+            "distributions. The results are unlikely to be explained by "
+            "random variation alone."
+        )
+    else:
+        st.write(
+            "We found no clear evidence of a difference between the two "
+            "groups' exam score distributions."
+        )
 
     st.markdown("""
-    The test does not, by itself, tell us which group achieved higher scores.
-    The comparison below shows the actual group averages and reviewer counts.
-
     **What does this mean for management?**
 
-    Looking at the actual results of both groups helps management
-    understand where performance differences exist and whether either
-    group may benefit from additional development or support.
+    The actual group averages and medians below show which group achieved
+    higher scores. This can help management identify where additional
+    development or support may be useful.
     """)
 
 
 # --------------------------------------------------
-# 8. Display actual authority cohort results
+# 12. Actual authority cohort results
 # --------------------------------------------------
 
-st.markdown("#### Authority Cohort Comparison")
+st.markdown("#### Authority Cohort Performance Comparison")
 
 st.caption(
-    "Average and median exam scores for reviewers with pre-existing "
-    "authority and reviewers who obtained authority during 2026."
+    "Actual average and median exam scores for both authority groups. "
+    "Higher scores indicate higher average exam performance."
 )
 
 st.dataframe(
     cohort_summary.style.format({
-        "Average_Months_Monitored": "{:.1f}",
-        "Average_Score": "{:.2f}%",
-        "Median_Score": "{:.2f}%",
+        "Average Months Monitored": "{:.1f}",
+        "Average Exam Score": "{:.2f}%",
+        "Median Exam Score": "{:.2f}%",
     }),
     use_container_width=True,
     hide_index=True
 )
 
+st.markdown("**What do the results show?**")
+
+st.write(
+    f"**Higher average exam score:** {better_average_group}"
+)
+
+st.write(
+    f"**Average score difference:** "
+    f"{abs(average_score_difference):.2f} percentage points"
+)
+
+st.write(
+    f"**Higher median exam score:** {better_median_group}"
+)
+
+if mw_p < 0.05:
+    st.caption(
+        "The Mann-Whitney U test found evidence of a difference between "
+        "the two score distributions. The averages and medians describe "
+        "the direction of the observed group differences."
+    )
+else:
+    st.caption(
+        "The observed averages and medians describe the groups, but the "
+        "Mann-Whitney U test did not find clear evidence of a difference "
+        "between their score distributions."
+    )
+
 
 # --------------------------------------------------
-# 9. Statistical summary table
+# 13. Statistical summary table
 # --------------------------------------------------
 
 stats_summary_table = pd.DataFrame([
@@ -1495,7 +1556,7 @@ stats_summary_table = pd.DataFrame([
     {
         "Statistical Test": "Mann-Whitney U",
         "What it investigates": (
-            "Whether average score distributions differ between pre-existing "
+            "Whether score distributions differ between pre-existing "
             "authority holders and reviewers new to authority."
         ),
         "Sample": f"{len(rev_tenure)} reviewers",
@@ -1522,6 +1583,7 @@ st.caption(
     "relationship. Statistical results should be interpreted alongside "
     "the actual reviewer scores and operational context."
 )
+
 
 
 # ==========================================================
