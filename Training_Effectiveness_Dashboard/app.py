@@ -531,27 +531,39 @@ with col_ov1:
         color_discrete_sequence=[PURPLE],
         category_orders={"Month": MONTH_ORDER},
     )
+
     fig_dept_score.add_hline(
-        y=90, line_dash="dash", line_color=CORAL, annotation_text="90% Certification / Retention"
+        y=90,
+        line_dash="dash",
+        line_color=CORAL,
+        annotation_text="90% Certification / Retention"
     )
+
     fig_dept_score.add_vline(
-    x="July",
-    line_dash="dot",
-    line_color=TEAL
-)
+        x="July",
+        line_dash="dot",
+        line_color=TEAL
+    )
 
-fig_dept_score.add_annotation(
-    x="July",
-    y=1.02,
-    xref="x",
-    yref="paper",
-    text="AI Coaching Launch",
-    showarrow=False,
-    font=dict(color=TEAL)
-)
-    fig_dept_score.update_yaxes(range=[82, 100], title="Average Exam Score (%)")
-    st.plotly_chart(apply_plotly_theme(fig_dept_score), use_container_width=True)
+    fig_dept_score.add_annotation(
+        x="July",
+        y=1.02,
+        xref="x",
+        yref="paper",
+        text="AI Coaching Launch",
+        showarrow=False,
+        font=dict(color=TEAL)
+    )
 
+    fig_dept_score.update_yaxes(
+        range=[82, 100],
+        title="Average Exam Score (%)"
+    )
+
+    st.plotly_chart(
+        apply_plotly_theme(fig_dept_score),
+        use_container_width=True
+    )
 with col_ov2:
     fig_dept_auth = px.line(
         dept_trend,
