@@ -350,6 +350,16 @@ def load_workbook_data() -> dict:
         )
     )
 
+    # Remove the original workbook field because certification
+    # month is calculated dynamically from the monthly scores.
+    # This prevents duplicate Certification_Month columns and
+    # the unwanted _x and _y suffixes after merging.
+
+    if "Certification_Month" in reviewer_months.columns:
+        reviewer_months = reviewer_months.drop(
+            columns=["Certification_Month"]
+        )
+
     reviewer_months = reviewer_months.merge(
         first_certification,
         on="Reviewer",
