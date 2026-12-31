@@ -1089,16 +1089,14 @@ st.plotly_chart(apply_plotly_theme(fig_ai, height=390), use_container_width=True
 st.divider()
 st.header("09. Statistical Findings")
 st.caption(
-    "Four statistical tests examining training effectiveness, specialist performance, "
-    "reviewer experience and differences between reviewer groups across the 2026 dataset "
-    "(91 reviewers, 797 reviewer-months)."
+    "Department-wide statistical analysis across the full 2026 dataset "
+    "(91 reviewers and 797 reviewer-month records)."
 )
 
 # --------------------------------------------------
-# Calculate department-wide statistical results
+# 1. Paired t-test: Pre-AI vs AI Coaching
 # --------------------------------------------------
 
-# 1. Paired t-test: compare the same reviewers before and after AI coaching
 pre_rev = (
     df_all[df_all["Month_Number"] <= 6]
     .groupby("Reviewer")["Monthly_Exam_Score_Percent"]
@@ -1111,16 +1109,28 @@ post_rev = (
     .mean()
 )
 
-paired = pd.DataFrame({"pre": pre_rev, "post": post_rev}).dropna()
+paired = pd.DataFrame({
+    "pre": pre_rev,
+    "post": post_rev
+}).dropna()
+
 diffs = paired["post"] - paired["pre"]
 
-t_stat, p_ttest = stats.ttest_rel(paired["post"], paired["pre"])
+t_stat, p_ttest = stats.ttest_rel(
+    paired["post"],
+    paired["pre"]
+)
+
 cohens_d = diffs.mean() / diffs.std(ddof=1)
 
 
-# 2. Kruskal-Wallis: compare reviewer scores across seven specialists
+# --------------------------------------------------
+# 2. Kruskal-Wallis: Performance across specialists
+# --------------------------------------------------
+
 rev_means = df_all.groupby(
-    ["Enablement_Specialist", "Reviewer"], as_index=False
+    ["Enablement_Specialist", "Reviewer"],
+    as_index=False
 )["Monthly_Exam_Score_Percent"].mean()
 
 spec_groups = [
@@ -1131,7 +1141,10 @@ spec_groups = [
 kw_h, kw_p = stats.kruskal(*spec_groups)
 
 
-# 3. Spearman: examine the relationship between monitoring duration and scores
+# --------------------------------------------------
+# 3. Spearman: Senior vs newer reviewers
+# --------------------------------------------------
+
 rev_tenure = df_all.groupby("Reviewer", as_index=False).agg(
     Months_Monitored=("Month_Number", "count"),
     Mean_Score=("Monthly_Exam_Score_Percent", "mean"),
@@ -1144,19 +1157,63 @@ sp_r, sp_p = stats.spearmanr(
 )
 
 
-# 4. Mann-Whitney U: compare pre-existing authority holders and new reviewers
+# --------------------------------------------------
+# 4. Mann-Whitney U: Authority cohorts
+# --------------------------------------------------
+
+pre_existing_scores = rev_tenure.loc[
+    rev_tenure["Pre_Existing"] == True,
+    "Mean_Score"
+]
+
+new_authority_scores = rev_tenure.loc[
+    rev_tenure["Pre_Existing"] == False,
+    "Mean_Score"
+]
+
 mw_u, mw_p = stats.mannwhitneyu(
-    rev_tenure[rev_tenure["Pre_Existing"]]["Mean_Score"],
-    rev_tenure[~rev_tenure["Pre_Existing"]]["Mean_Score"],
-    alternative="two-sided",
+    pre_existing_scores,
+    new_authority_scores,
+    alternative="two-sided"
 )
 
 
 # --------------------------------------------------
-# Headline results
+# 5. Authority cohort comparison
 # --------------------------------------------------
 
-st.markdown("### Statistical Results at a Glance")
+cohort_summary = (
+    rev_tenure.groupby("Pre_Existing")
+    .agg(
+        Reviewers=("Reviewer", "nunique"),
+        Average_Score=("Mean_Score", "mean"),
+        Median_Score=("Mean_Score", "median"),
+        Average_Months_Monitored=("Months_Monitored", "mean"),
+    )
+    .reset_index()
+)
+
+cohort_summary["Reviewer Group"] = cohort_summary[
+    "Pre_Existing"
+].map({
+    True: "Pre-existing authority",
+    False: "New to authority"
+})
+
+cohort_summary = cohort_summary[
+    [
+        "Reviewer Group",
+        "Reviewers",
+        "Average_Months_Monitored",
+        "Average_Score",
+        "Median_Score",
+    ]
+]
+
+
+# --------------------------------------------------
+# 6. Statistical KPI cards
+# --------------------------------------------------
 
 s1, s2, s3, s4 = st.columns(4)
 
@@ -1173,312 +1230,286 @@ s2.metric(
 )
 
 s3.metric(
-    "Monitoring & Performance",
+    "Senior vs Newer Reviewers",
     f"r = {sp_r:.4f}",
     f"p = {sp_p:.4f}"
 )
 
 s4.metric(
-    "Reviewer Cohorts",
+    "Authority Cohort Comparison",
     f"U = {mw_u:.1f}",
     f"p = {mw_p:.4f}"
 )
 
 
 # --------------------------------------------------
-# Explain what each test investigates and why
+# 7. Plain-English statistical explanations
 # --------------------------------------------------
 
-st.markdown("### Understanding the Four Tests")
-st.caption(
-    "Each test answers a different business question. Expand a section to understand "
-    "what was compared, why the test was used and what the result means."
-)
+with st.expander(
+    "Paired t-test | Did reviewers improve after AI coaching?"
+):
+    st.markdown("""
+    **What are we trying to find out?**
 
+    Did reviewers achieve higher average exam scores after the AI
+    coaching tool was introduced in July 2026?
 
-with st.expander("1. Paired t-test | Did reviewers improve after AI coaching?", expanded=True):
+    **Why are we comparing these results?**
 
-    st.markdown(
-        """
-        **What are we trying to find out?**
+    We compare each reviewer's average exam score from January to June
+    with their average score from July to December. This allows us to
+    examine how performance changed for the same reviewers.
 
-        Did the same reviewers achieve higher average exam scores after the AI coaching
-        tool was introduced in July 2026?
+    **What did we find?**
+    """)
 
-        **Why are we comparing these results?**
-
-        We compare each reviewer's average score from January to June with their
-        average score from July to December. Looking at the same reviewers in both
-        periods helps us understand whether their performance improved over time.
-
-        **What did we find?**
-        """
+    st.write(
+        f"Reviewers improved by {diffs.mean():.2f} percentage points "
+        f"on average ({len(paired)} paired reviewers). "
+        "The improvement is unlikely to be a coincidence."
+        if p_ttest < 0.05
+        else
+        f"The average change was {diffs.mean():.2f} percentage points. "
+        "The results do not provide clear evidence of an improvement."
     )
 
-    st.metric(
-        "Average improvement after AI coaching",
-        f"{diffs.mean():+.2f} percentage points",
-        f"{len(paired)} reviewers compared | p = {p_ttest:.4g}"
+    st.markdown("""
+    **What does this mean for management?**
+
+    The results show an improvement in exam scores after the AI coaching
+    tool was introduced. Other factors may also have contributed, so
+    the test alone cannot establish that AI coaching caused the improvement.
+    """)
+
+
+with st.expander(
+    "Kruskal-Wallis | Do results differ between specialists?"
+):
+    st.markdown("""
+    **What are we trying to find out?**
+
+    Do reviewers supported by different Enablement Specialists achieve
+    different average exam results?
+
+    **Why are we comparing these results?**
+
+    We compare reviewer-level average scores across all seven
+    Enablement Specialist groups. This helps us understand whether
+    performance patterns vary between the groups.
+
+    **What did we find?**
+    """)
+
+    st.write(
+        f"H = {kw_h:.4f} | p = {kw_p:.4f}"
     )
 
-    st.markdown(
-        f"""
-        Reviewers achieved higher exam scores after AI coaching was introduced.
-        The improvement is unlikely to be a coincidence.
-
-        **What does this mean for management?**
-
-        The results show a positive improvement in reviewer performance following
-        AI coaching implementation. This supports continued monitoring of the tool's
-        impact on training outcomes.
-
-        *Note: The comparison shows improvement after implementation, but it does
-        not prove that AI coaching alone caused the improvement.*
-        """
+    st.write(
+        "We found no clear evidence of a difference in reviewer scores "
+        "across the seven specialist groups."
+        if kw_p >= 0.05
+        else
+        "The results indicate differences in reviewer scores across "
+        "the specialist groups."
     )
 
+    st.markdown("""
+    **What does this mean for management?**
 
-with st.expander("2. Kruskal-Wallis | Do results differ between specialists?"):
-
-    st.markdown(
-        """
-        **What are we trying to find out?**
-
-        Do reviewers supported by different Enablement Specialists achieve different
-        average exam results?
-
-        **Why are we comparing these results?**
-
-        We compare the average reviewer scores across all seven specialist groups.
-        This helps us understand whether performance outcomes vary depending on
-        which specialist supports the reviewers.
-
-        **What did we find?**
-        """
-    )
-
-    st.metric(
-        "Comparison across seven specialist groups",
-        f"H = {kw_h:.4f}",
-        f"{len(rev_means)} reviewers | p = {kw_p:.4f}"
-    )
-
-    if kw_p < 0.05:
-        st.markdown(
-            """
-            We found evidence that exam results differ between at least some
-            of the specialist groups. Further comparisons would be needed to
-            identify which groups differ.
-            """
-        )
-    else:
-        st.markdown(
-            """
-            We did not find enough evidence to conclude that exam results differ
-            between the seven specialist groups. The variations in their results
-            could simply be normal differences within the dataset.
-            """
-        )
-
-    st.markdown(
-        """
-        **What does this mean for management?**
-
-        The results do not identify a statistically clear difference between
-        specialist groups. Individual reviewer performance and development needs
-        should still be monitored.
-        """
-    )
+    The results do not provide enough evidence to conclude that one
+    specialist group performs differently from another. This does not
+    prove that all groups perform identically.
+    """)
 
 
-with st.expander("3. Spearman correlation | Does monitoring duration relate to performance?"):
+with st.expander(
+    "Spearman | Senior reviewers vs newer reviewers: does time in the role relate to performance?"
+):
+    st.markdown("""
+    **What are we trying to find out?**
 
-    st.markdown(
-        """
-        **What are we trying to find out?**
+    Do senior reviewers, who have been in the role longer, tend to achieve
+    higher or lower average exam scores than newer reviewers?
 
-        Do reviewers who have been monitored for longer tend to achieve higher
-        or lower average exam scores?
+    **Why are we comparing these results?**
 
-        **Why are we comparing these results?**
+    We compare the number of months each reviewer has been monitored
+    since starting with their average exam score.
 
-        We compare the number of months each reviewer was monitored with their
-        average exam score. This helps us understand whether longer monitoring
-        is associated with better or worse performance.
+    For this analysis, senior reviewers are those with longer monitoring
+    histories in the 2026 dataset, while newer reviewers have shorter
+    monitoring histories. This helps us understand whether time in the
+    role is associated with better or worse exam performance.
 
-        **What did we find?**
-        """
-    )
+    **What did we find?**
+    """)
 
-    st.metric(
-        "Relationship between monitoring duration and exam scores",
-        f"r = {sp_r:.4f}",
-        f"{len(rev_tenure)} reviewers | p = {sp_p:.4f}"
+    st.write(
+        f"Relationship between time in the role and exam scores: "
+        f"r = {sp_r:.4f} | {len(rev_tenure)} reviewers | p = {sp_p:.4f}"
     )
 
     if sp_p < 0.05:
-        if sp_r > 0:
-            relationship_text = (
-                "Reviewers monitored for longer tended to have higher average "
-                "exam scores."
-            )
-        elif sp_r < 0:
-            relationship_text = (
-                "Reviewers monitored for longer tended to have lower average "
-                "exam scores."
-            )
-        else:
-            relationship_text = (
-                "There was no clear positive or negative relationship between "
-                "monitoring duration and exam scores."
-            )
-    else:
-        relationship_text = (
-            "We found no clear relationship between how long reviewers were "
-            "monitored and their average exam scores. In this dataset, longer "
-            "monitoring does not automatically mean better or worse performance."
-        )
-
-    st.markdown(relationship_text)
-
-    st.markdown(
-        """
-        **What does this mean for management?**
-
-        Time spent in the monitoring process should not be treated as a measure
-        of reviewer capability. Performance results and individual development
-        needs provide a more useful picture.
-        """
-    )
-
-
-with st.expander("4. Mann-Whitney U | Do established and new reviewers perform differently?"):
-
-    st.markdown(
-        """
-        **What are we trying to find out?**
-
-        Do reviewers who already held authority and newly onboarded reviewers
-        achieve different average exam results?
-
-        **Why are we comparing these results?**
-
-        We compare the average scores of two separate reviewer groups:
-        those with pre-existing authority and those who were new to authority.
-        This helps us understand whether the two groups show different
-        performance patterns.
-
-        **What did we find?**
-        """
-    )
-
-    st.metric(
-        "Comparison between the two reviewer groups",
-        f"U = {mw_u:.1f}",
-        f"{len(rev_tenure)} reviewers | p = {mw_p:.4f}"
-    )
-
-    if mw_p < 0.05:
-        st.markdown(
-            """
-            We found a meaningful statistical difference between the two groups'
-            exam score distributions. Their results are unlikely to be so different
-            simply because of random variation.
-
-            The test does not, by itself, tell us which group achieved higher scores.
-            """
+        st.write(
+            "We found evidence of a relationship between time in the role "
+            "and average exam scores."
         )
     else:
-        st.markdown(
-            """
-            We did not find enough evidence to conclude that the two groups
-            have different exam score distributions.
-            """
+        st.write(
+            "We found no clear relationship between time in the role "
+            "and average exam scores. In this dataset, senior reviewers "
+            "do not automatically achieve higher or lower scores than "
+            "newer reviewers."
         )
 
-    st.markdown(
-        """
-        **What does this mean for management?**
+    st.markdown("""
+    **What does this mean for management?**
 
-        The difference between established and newly onboarded reviewers is
-        worth investigating further. Looking at the actual scores of each group
-        can help identify whether additional onboarding or development support
-        may be needed.
-        """
+    Time in the role does not necessarily translate into better exam
+    performance. Newer reviewers can achieve similar results to more
+    experienced colleagues. Management should focus on actual performance,
+    consistency and individual development needs rather than tenure alone.
+    """)
+
+
+with st.expander(
+    "Mann-Whitney U | Do reviewers with pre-existing authority perform differently from those new to authority?"
+):
+    st.markdown("""
+    **What are we trying to find out?**
+
+    Do reviewers who already held authority and reviewers who obtained
+    authority during 2026 achieve different average exam results?
+
+    **Why are we comparing these results?**
+
+    We compare two separate groups identified by the dataset's
+    pre-existing authority field:
+
+    - Pre-existing authority: reviewers flagged as already holding authority.
+    - New to authority: reviewers not flagged as already holding authority.
+
+    This is a comparison of authority status, not a confirmed comparison
+    of senior employees against new hires.
+
+    **What did we find?**
+    """)
+
+    st.write(
+        f"U = {mw_u:.1f} | {len(rev_tenure)} reviewers | p = {mw_p:.4f}"
     )
+
+    st.write(
+        "We found a difference between the two groups' exam score "
+        "distributions. The results are unlikely to be explained by "
+        "random variation alone."
+        if mw_p < 0.05
+        else
+        "We found no clear evidence of a difference between the two "
+        "groups' exam score distributions."
+    )
+
+    st.markdown("""
+    The test does not, by itself, tell us which group achieved higher scores.
+    The comparison below shows the actual group averages and reviewer counts.
+
+    **What does this mean for management?**
+
+    Looking at the actual results of both groups helps management
+    understand where performance differences exist and whether either
+    group may benefit from additional development or support.
+    """)
 
 
 # --------------------------------------------------
-# Summary table
+# 8. Display actual authority cohort results
 # --------------------------------------------------
 
-st.markdown("### Statistical Results Summary")
+st.markdown("#### Authority Cohort Comparison")
 
-stats_summary_table = pd.DataFrame(
-    [
-        {
-            "Statistical Test": "Paired t-test | AI Coaching",
-            "What it investigates": (
-                "Whether the same reviewers improved their scores "
-                "after AI coaching was introduced."
-            ),
-            "Sample": f"{len(paired)} paired reviewers",
-            "Test Result": f"t = {t_stat:.4f}, d = {cohens_d:.3f}",
-            "p-value": f"{p_ttest:.4g}",
-            "Conclusion": (
-                "Scores improved after AI coaching. The improvement "
-                "is unlikely to be a coincidence."
-                if p_ttest < 0.05 else
-                "There is not enough evidence of a change in scores."
-            ),
-        },
-        {
-            "Statistical Test": "Kruskal-Wallis | Specialist Performance",
-            "What it investigates": (
-                "Whether reviewer exam results differ across the "
-                "seven specialist groups."
-            ),
-            "Sample": f"{len(rev_means)} reviewers, 7 specialists",
-            "Test Result": f"H = {kw_h:.4f}",
-            "p-value": f"{kw_p:.4f}",
-            "Conclusion": (
-                "No clear evidence of differences between specialist groups."
-                if kw_p >= 0.05 else
-                "Evidence of differences between at least some specialist groups."
-            ),
-        },
-        {
-            "Statistical Test": "Spearman | Monitoring Duration",
-            "What it investigates": (
-                "Whether reviewers monitored for longer tend to achieve "
-                "higher or lower average scores."
-            ),
-            "Sample": f"{len(rev_tenure)} reviewers",
-            "Test Result": f"r = {sp_r:.4f}",
-            "p-value": f"{sp_p:.4f}",
-            "Conclusion": (
-                "No clear relationship between monitoring duration and scores."
-                if sp_p >= 0.05 else
-                "A relationship between monitoring duration and scores was found."
-            ),
-        },
-        {
-            "Statistical Test": "Mann-Whitney U | Reviewer Cohorts",
-            "What it investigates": (
-                "Whether pre-existing authority holders and new reviewers "
-                "have different exam score distributions."
-            ),
-            "Sample": f"{len(rev_tenure)} reviewers",
-            "Test Result": f"U = {mw_u:.1f}",
-            "p-value": f"{mw_p:.4f}",
-            "Conclusion": (
-                "A difference between the two reviewer groups was found."
-                if mw_p < 0.05 else
-                "No clear evidence of a difference between the two groups."
-            ),
-        },
-    ]
+st.caption(
+    "Average and median exam scores for reviewers with pre-existing "
+    "authority and reviewers who obtained authority during 2026."
 )
+
+st.dataframe(
+    cohort_summary.style.format({
+        "Average_Months_Monitored": "{:.1f}",
+        "Average_Score": "{:.2f}%",
+        "Median_Score": "{:.2f}%",
+    }),
+    use_container_width=True,
+    hide_index=True
+)
+
+
+# --------------------------------------------------
+# 9. Statistical summary table
+# --------------------------------------------------
+
+stats_summary_table = pd.DataFrame([
+    {
+        "Statistical Test": "Paired t-test",
+        "What it investigates": (
+            "Whether the same reviewers improved after AI coaching was introduced."
+        ),
+        "Sample": f"{len(paired)} paired reviewers",
+        "Test Result": f"t = {t_stat:.4f}, d = {cohens_d:.3f}",
+        "p-value": "< .001" if p_ttest < 0.001 else f"{p_ttest:.4f}",
+        "Conclusion": (
+            "Scores increased after AI coaching was introduced."
+            if p_ttest < 0.05
+            else "No clear evidence of a score change."
+        ),
+    },
+    {
+        "Statistical Test": "Kruskal-Wallis",
+        "What it investigates": (
+            "Whether average reviewer scores differ across the seven specialist groups."
+        ),
+        "Sample": f"{len(rev_means)} reviewers",
+        "Test Result": f"H = {kw_h:.4f}",
+        "p-value": f"{kw_p:.4f}",
+        "Conclusion": (
+            "No clear evidence of differences between specialist groups."
+            if kw_p >= 0.05
+            else "Evidence of differences between specialist groups."
+        ),
+    },
+    {
+        "Statistical Test": "Spearman Correlation",
+        "What it investigates": (
+            "Whether senior reviewers with longer monitoring histories tend "
+            "to achieve higher or lower average scores than newer reviewers."
+        ),
+        "Sample": f"{len(rev_tenure)} reviewers",
+        "Test Result": f"r = {sp_r:.4f}",
+        "p-value": f"{sp_p:.4f}",
+        "Conclusion": (
+            "No clear relationship between time in the role and exam scores."
+            if sp_p >= 0.05
+            else "Evidence of a relationship between time in the role and exam scores."
+        ),
+    },
+    {
+        "Statistical Test": "Mann-Whitney U",
+        "What it investigates": (
+            "Whether average score distributions differ between pre-existing "
+            "authority holders and reviewers new to authority."
+        ),
+        "Sample": f"{len(rev_tenure)} reviewers",
+        "Test Result": f"U = {mw_u:.1f}",
+        "p-value": f"{mw_p:.4f}",
+        "Conclusion": (
+            "The two authority groups show a difference in score distributions."
+            if mw_p < 0.05
+            else "No clear evidence of a difference between the two groups."
+        ),
+    },
+])
+
+st.markdown("#### Statistical Test Summary")
 
 st.dataframe(
     stats_summary_table,
@@ -1487,9 +1518,9 @@ st.dataframe(
 )
 
 st.caption(
-    "A p-value below 0.05 is treated as evidence of a difference or relationship "
-    "in this analysis. Statistical results should be considered alongside actual "
-    "performance scores and operational context."
+    "A p-value below 0.05 is treated as evidence of a difference or "
+    "relationship. Statistical results should be interpreted alongside "
+    "the actual reviewer scores and operational context."
 )
 
 
