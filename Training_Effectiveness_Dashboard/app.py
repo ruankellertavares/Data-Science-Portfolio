@@ -1086,6 +1086,7 @@ st.plotly_chart(apply_plotly_theme(fig_ai, height=390), use_container_width=True
 # ==========================================================
 
 
+
 st.divider()
 st.header("09. Statistical Findings")
 st.caption(
@@ -1472,7 +1473,32 @@ with st.expander(
             "Median Exam Score": "{:.2f}%",
         }),
         use_container_width=True,
-        hide_index=True
+        hide_index=True,
+        column_config={
+            "Reviewer Group": st.column_config.TextColumn(
+                "Reviewer Group",
+                width="medium"
+            ),
+            "Reviewers": st.column_config.NumberColumn(
+                "Reviewers",
+                width="small"
+            ),
+            "Average Months Monitored": st.column_config.NumberColumn(
+                "Average Months Monitored",
+                width="medium",
+                format="%.1f"
+            ),
+            "Average Exam Score": st.column_config.NumberColumn(
+                "Average Exam Score",
+                width="medium",
+                format="%.2f%%"
+            ),
+            "Median Exam Score": st.column_config.NumberColumn(
+                "Median Exam Score",
+                width="medium",
+                format="%.2f%%"
+            ),
+        }
     )
 
     st.markdown("**What do the results show?**")
@@ -1571,11 +1597,35 @@ stats_summary_table = pd.DataFrame([
 
 st.markdown("#### Statistical Test Summary")
 
-st.dataframe(
-    stats_summary_table,
-    use_container_width=True,
-    hide_index=True
+# Use st.table so the full text is displayed without requiring a click.
+# Apply wrapping and top alignment to make longer explanations readable.
+
+st.markdown(
+    """
+    <style>
+    div[data-testid="stTable"] table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    div[data-testid="stTable"] th,
+    div[data-testid="stTable"] td {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        vertical-align: top !important;
+        padding: 10px 12px !important;
+    }
+
+    div[data-testid="stTable"] th {
+        text-align: left !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
 )
+
+st.table(stats_summary_table)
 
 st.caption(
     "A p-value below 0.05 is treated as evidence of a difference or "
