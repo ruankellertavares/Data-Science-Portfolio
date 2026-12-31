@@ -1354,14 +1354,15 @@ with st.expander(
 # 10. Spearman explanation
 # --------------------------------------------------
 
+
 with st.expander(
     "Spearman | Senior reviewers vs newer reviewers: does time in the role relate to performance?"
 ):
     st.markdown("""
     **What are we trying to find out?**
 
-    Do senior reviewers, who have been in the role longer, tend to achieve
-    higher or lower average exam scores than newer reviewers?
+    Do senior reviewers tend to achieve higher or lower average exam
+    scores than newer reviewers?
 
     **Why are we comparing these results?**
 
@@ -1402,7 +1403,6 @@ with st.expander(
     experienced colleagues. Management should focus on actual performance,
     consistency and individual development needs rather than tenure alone.
     """)
-
 
 # --------------------------------------------------
 # 11. Mann-Whitney U: Authority cohort comparison
