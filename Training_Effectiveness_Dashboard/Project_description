@@ -1,0 +1,130 @@
+# 2026 Training Effectiveness Dashboard
+
+An interactive data analytics project developed to evaluate training effectiveness, reviewer performance, certification outcomes, authority retention and the impact of AI coaching implementation across a simulated Trust & Safety operation.
+
+**[Launch the Live Streamlit Dashboard](https://training-effectiveness-annual-analysis-2026.streamlit.app/)**
+
+---
+
+## Project Overview
+
+This project explores how training programmes, performance monitoring and targeted coaching can support reviewer development and operational quality in a Trust & Safety environment.
+
+Using a synthetic 2026 dataset, the dashboard brings together training outcomes, monthly assessment results, certification progress, authority retention, Performance Improvement Plans (PIPs) and statistical analysis.
+
+The objective is to provide management and Enablement Specialists with a consolidated view of performance, identify potential development needs and evaluate changes following the introduction of an AI coaching tool in July 2026.
+
+## Dashboard Features
+
+The dashboard contains ten analytical sections:
+
+| Section | Description |
+|---|---|
+| Department Overview | Department-wide performance, certification and authority trends. |
+| Enablement Specialist Performance | Comparison of performance across specialist groups. |
+| Policy Group Performance | Analysis of results across different policy areas. |
+| Individual Reviewer Performance | Reviewer-level assessment and performance analysis. |
+| Basic Certification | Certification outcomes and assessment progress. |
+| Active Authority Retention | Monitoring of authority status and retention. |
+| PIP Management | Performance Improvement Plan monitoring, assessments and outcomes. |
+| Training Effectiveness and AI Coaching | Performance trends before and after AI coaching implementation. |
+| Statistical Findings | Statistical tests exploring performance changes, group differences and relationships. |
+| Management Insights and Commentary | Management flags, performance observations and development insights. |
+
+## Key Analytical Areas
+
+- Training and certification effectiveness.
+- Monthly assessment performance and accuracy monitoring.
+- Initial authority attainment and ongoing retention.
+- Identification of reviewers requiring additional support.
+- PIP assessment progress and successful or unsuccessful outcomes.
+- Performance trends following AI coaching implementation.
+- Comparisons between Enablement Specialist and policy groups.
+- Statistical analysis using paired t-tests, Kruskal-Wallis, Spearman correlation and Mann-Whitney U tests.
+
+## Dataset
+
+The project uses a synthetic dataset representing a Trust & Safety operation throughout 2026.
+
+It includes:
+- 797 reviewer-month records.
+- 91 reviewers.
+- 7 Enablement Specialists.
+- 7 policy groups.
+- Monthly performance and certification information.
+- Authority retention and PIP assessment records.
+
+The dataset is designed for analytical and portfolio demonstration purposes and does not contain real operational reviewer data.
+
+## Technologies Used
+
+- **Python** – Data processing and analytical logic.
+- **Streamlit** – Interactive dashboard development.
+- **Pandas** – Data manipulation and analysis.
+- **Plotly** – Interactive data visualisations.
+- **SciPy** – Statistical testing.
+- **NumPy** – Numerical operations.
+- **OpenPyXL** – Excel workbook processing.
+
+## Statistical Methods
+
+The dashboard includes four statistical methods:
+
+| Method | Analytical purpose |
+|---|---|
+| Paired t-test | Examines changes in reviewer scores before and after AI coaching implementation. |
+| Kruskal-Wallis | Examines score differences across the seven specialist groups. |
+| Spearman correlation | Examines the relationship between monitoring duration and average reviewer scores. |
+| Mann-Whitney U | Compares score distributions between pre-existing authority holders and reviewers new to authority. |
+
+Statistical results are interpreted alongside operational context and actual performance measures.
+
+## Project Structure
+
+```text
+Training_Effectiveness_Dashboard/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+└── data/
+    ├── 2026_Training_Effectiveness_Dashboard.csv
+    └── 2026_Training_Effectiveness_Dashboard.xlsx
+```
+
+## Running the Dashboard Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ruankellertavares/Data-Science-Portfolio.git
+```
+
+Navigate to the dashboard folder:
+
+```bash
+cd Data-Science-Portfolio/Training_Effectiveness_Dashboard
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch the application:
+
+```bash
+streamlit run app.py
+```
+
+## Live Application
+
+The dashboard is deployed using Streamlit Community Cloud.
+
+**[Open the 2026 Training Effectiveness Dashboard](https://training-effectiveness-annual-analysis-2026.streamlit.app/)**
+
+---
+
+*Portfolio project | 2026 | Data Analytics, Training Effectiveness and Trust & Safety Operations*
