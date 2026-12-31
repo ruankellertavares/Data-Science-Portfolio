@@ -1085,108 +1085,412 @@ st.plotly_chart(apply_plotly_theme(fig_ai, height=390), use_container_width=True
 # 09. STATISTICAL FINDINGS
 # ==========================================================
 
+
 st.divider()
 st.header("09. Statistical Findings")
 st.caption(
-    "Department-wide validated statistical hypothesis tests across the full 2026 dataset (N = 91 reviewers, 797 reviewer-months)."
+    "Four statistical tests examining training effectiveness, specialist performance, "
+    "reviewer experience and differences between reviewer groups across the 2026 dataset "
+    "(91 reviewers, 797 reviewer-months)."
 )
 
-# Compute live department-wide statistics directly from df_all to verify exact parity
+# --------------------------------------------------
+# Calculate department-wide statistical results
+# --------------------------------------------------
+
+# 1. Paired t-test: compare the same reviewers before and after AI coaching
 pre_rev = (
     df_all[df_all["Month_Number"] <= 6]
     .groupby("Reviewer")["Monthly_Exam_Score_Percent"]
     .mean()
 )
+
 post_rev = (
     df_all[df_all["Month_Number"] >= 7]
     .groupby("Reviewer")["Monthly_Exam_Score_Percent"]
     .mean()
 )
+
 paired = pd.DataFrame({"pre": pre_rev, "post": post_rev}).dropna()
 diffs = paired["post"] - paired["pre"]
+
 t_stat, p_ttest = stats.ttest_rel(paired["post"], paired["pre"])
 cohens_d = diffs.mean() / diffs.std(ddof=1)
 
-# Kruskal-Wallis across the 7 specialists using reviewer-level mean scores
-rev_means = df_all.groupby(["Enablement_Specialist", "Reviewer"], as_index=False)[
-    "Monthly_Exam_Score_Percent"
-].mean()
+
+# 2. Kruskal-Wallis: compare reviewer scores across seven specialists
+rev_means = df_all.groupby(
+    ["Enablement_Specialist", "Reviewer"], as_index=False
+)["Monthly_Exam_Score_Percent"].mean()
+
 spec_groups = [
     grp["Monthly_Exam_Score_Percent"].values
     for _, grp in rev_means.groupby("Enablement_Specialist")
 ]
+
 kw_h, kw_p = stats.kruskal(*spec_groups)
 
-# Spearman correlation: tenure (Months_Monitored) vs reviewer mean score
+
+# 3. Spearman: examine the relationship between monitoring duration and scores
 rev_tenure = df_all.groupby("Reviewer", as_index=False).agg(
     Months_Monitored=("Month_Number", "count"),
     Mean_Score=("Monthly_Exam_Score_Percent", "mean"),
     Pre_Existing=("_Pre_Existing_Authority", "first"),
 )
-sp_r, sp_p = stats.spearmanr(rev_tenure["Months_Monitored"], rev_tenure["Mean_Score"])
 
-# Mann-Whitney U: Pre-existing authority vs new-to-authority cohort
+sp_r, sp_p = stats.spearmanr(
+    rev_tenure["Months_Monitored"],
+    rev_tenure["Mean_Score"]
+)
+
+
+# 4. Mann-Whitney U: compare pre-existing authority holders and new reviewers
 mw_u, mw_p = stats.mannwhitneyu(
     rev_tenure[rev_tenure["Pre_Existing"]]["Mean_Score"],
     rev_tenure[~rev_tenure["Pre_Existing"]]["Mean_Score"],
     alternative="two-sided",
 )
 
+
+# --------------------------------------------------
+# Headline results
+# --------------------------------------------------
+
+st.markdown("### Statistical Results at a Glance")
+
 s1, s2, s3, s4 = st.columns(4)
+
 s1.metric(
-    "Paired t-test (AI Coaching)",
-    f"{diffs.mean():+.2f} pp (n={len(paired)})",
-    f"p < .001 | d = {cohens_d:.3f}",
+    "AI Coaching Improvement",
+    f"{diffs.mean():+.2f} pp",
+    f"n = {len(paired)} | p = {p_ttest:.4g}"
 )
+
 s2.metric(
-    "Kruskal-Wallis (Specialists)",
+    "Specialist Differences",
     f"H = {kw_h:.4f}",
-    f"p = {kw_p:.4f} (No sig. diff)",
+    f"p = {kw_p:.4f}"
 )
+
 s3.metric(
-    "Spearman Correlation (Tenure)",
+    "Monitoring & Performance",
     f"r = {sp_r:.4f}",
-    f"p = {sp_p:.4f} (Significant)",
+    f"p = {sp_p:.4f}"
 )
+
 s4.metric(
-    "Mann-Whitney U (Cohort)",
-    f"p = {mw_p:.4f}",
-    "Pre-existing vs New cohort",
+    "Reviewer Cohorts",
+    f"U = {mw_u:.1f}",
+    f"p = {mw_p:.4f}"
 )
+
+
+# --------------------------------------------------
+# Explain what each test investigates and why
+# --------------------------------------------------
+
+st.markdown("### Understanding the Four Tests")
+st.caption(
+    "Each test answers a different business question. Expand a section to understand "
+    "what was compared, why the test was used and what the result means."
+)
+
+
+with st.expander("1. Paired t-test | Did reviewers improve after AI coaching?", expanded=True):
+
+    st.markdown(
+        """
+        **What are we trying to find out?**
+
+        Did the same reviewers achieve higher average exam scores after the AI coaching
+        tool was introduced in July 2026?
+
+        **Why are we comparing these results?**
+
+        We compare each reviewer's average score from January to June with their
+        average score from July to December. Looking at the same reviewers in both
+        periods helps us understand whether their performance improved over time.
+
+        **What did we find?**
+        """
+    )
+
+    st.metric(
+        "Average improvement after AI coaching",
+        f"{diffs.mean():+.2f} percentage points",
+        f"{len(paired)} reviewers compared | p = {p_ttest:.4g}"
+    )
+
+    st.markdown(
+        f"""
+        Reviewers achieved higher exam scores after AI coaching was introduced.
+        The improvement is unlikely to be a coincidence.
+
+        **What does this mean for management?**
+
+        The results show a positive improvement in reviewer performance following
+        AI coaching implementation. This supports continued monitoring of the tool's
+        impact on training outcomes.
+
+        *Note: The comparison shows improvement after implementation, but it does
+        not prove that AI coaching alone caused the improvement.*
+        """
+    )
+
+
+with st.expander("2. Kruskal-Wallis | Do results differ between specialists?"):
+
+    st.markdown(
+        """
+        **What are we trying to find out?**
+
+        Do reviewers supported by different Enablement Specialists achieve different
+        average exam results?
+
+        **Why are we comparing these results?**
+
+        We compare the average reviewer scores across all seven specialist groups.
+        This helps us understand whether performance outcomes vary depending on
+        which specialist supports the reviewers.
+
+        **What did we find?**
+        """
+    )
+
+    st.metric(
+        "Comparison across seven specialist groups",
+        f"H = {kw_h:.4f}",
+        f"{len(rev_means)} reviewers | p = {kw_p:.4f}"
+    )
+
+    if kw_p < 0.05:
+        st.markdown(
+            """
+            We found evidence that exam results differ between at least some
+            of the specialist groups. Further comparisons would be needed to
+            identify which groups differ.
+            """
+        )
+    else:
+        st.markdown(
+            """
+            We did not find enough evidence to conclude that exam results differ
+            between the seven specialist groups. The variations in their results
+            could simply be normal differences within the dataset.
+            """
+        )
+
+    st.markdown(
+        """
+        **What does this mean for management?**
+
+        The results do not identify a statistically clear difference between
+        specialist groups. Individual reviewer performance and development needs
+        should still be monitored.
+        """
+    )
+
+
+with st.expander("3. Spearman correlation | Does monitoring duration relate to performance?"):
+
+    st.markdown(
+        """
+        **What are we trying to find out?**
+
+        Do reviewers who have been monitored for longer tend to achieve higher
+        or lower average exam scores?
+
+        **Why are we comparing these results?**
+
+        We compare the number of months each reviewer was monitored with their
+        average exam score. This helps us understand whether longer monitoring
+        is associated with better or worse performance.
+
+        **What did we find?**
+        """
+    )
+
+    st.metric(
+        "Relationship between monitoring duration and exam scores",
+        f"r = {sp_r:.4f}",
+        f"{len(rev_tenure)} reviewers | p = {sp_p:.4f}"
+    )
+
+    if sp_p < 0.05:
+        if sp_r > 0:
+            relationship_text = (
+                "Reviewers monitored for longer tended to have higher average "
+                "exam scores."
+            )
+        elif sp_r < 0:
+            relationship_text = (
+                "Reviewers monitored for longer tended to have lower average "
+                "exam scores."
+            )
+        else:
+            relationship_text = (
+                "There was no clear positive or negative relationship between "
+                "monitoring duration and exam scores."
+            )
+    else:
+        relationship_text = (
+            "We found no clear relationship between how long reviewers were "
+            "monitored and their average exam scores. In this dataset, longer "
+            "monitoring does not automatically mean better or worse performance."
+        )
+
+    st.markdown(relationship_text)
+
+    st.markdown(
+        """
+        **What does this mean for management?**
+
+        Time spent in the monitoring process should not be treated as a measure
+        of reviewer capability. Performance results and individual development
+        needs provide a more useful picture.
+        """
+    )
+
+
+with st.expander("4. Mann-Whitney U | Do established and new reviewers perform differently?"):
+
+    st.markdown(
+        """
+        **What are we trying to find out?**
+
+        Do reviewers who already held authority and newly onboarded reviewers
+        achieve different average exam results?
+
+        **Why are we comparing these results?**
+
+        We compare the average scores of two separate reviewer groups:
+        those with pre-existing authority and those who were new to authority.
+        This helps us understand whether the two groups show different
+        performance patterns.
+
+        **What did we find?**
+        """
+    )
+
+    st.metric(
+        "Comparison between the two reviewer groups",
+        f"U = {mw_u:.1f}",
+        f"{len(rev_tenure)} reviewers | p = {mw_p:.4f}"
+    )
+
+    if mw_p < 0.05:
+        st.markdown(
+            """
+            We found a meaningful statistical difference between the two groups'
+            exam score distributions. Their results are unlikely to be so different
+            simply because of random variation.
+
+            The test does not, by itself, tell us which group achieved higher scores.
+            """
+        )
+    else:
+        st.markdown(
+            """
+            We did not find enough evidence to conclude that the two groups
+            have different exam score distributions.
+            """
+        )
+
+    st.markdown(
+        """
+        **What does this mean for management?**
+
+        The difference between established and newly onboarded reviewers is
+        worth investigating further. Looking at the actual scores of each group
+        can help identify whether additional onboarding or development support
+        may be needed.
+        """
+    )
+
+
+# --------------------------------------------------
+# Summary table
+# --------------------------------------------------
+
+st.markdown("### Statistical Results Summary")
 
 stats_summary_table = pd.DataFrame(
     [
         {
-            "Statistical Test": "Paired t-test (Pre-AI Jan–Jun vs. AI Coaching Jul–Dec)",
-            "Sample / Scope": f"n = {len(paired)} paired reviewers",
-            "Test Statistic": f"t = {t_stat:.4f}, Cohen's d = {cohens_d:.3f}",
-            "p-value": "< .001" if p_ttest < 0.001 else f"{p_ttest:.4f}",
-            "Interpretation": f"Statistically significant +{diffs.mean():.2f} percentage point gain after AI coaching rollout.",
+            "Statistical Test": "Paired t-test | AI Coaching",
+            "What it investigates": (
+                "Whether the same reviewers improved their scores "
+                "after AI coaching was introduced."
+            ),
+            "Sample": f"{len(paired)} paired reviewers",
+            "Test Result": f"t = {t_stat:.4f}, d = {cohens_d:.3f}",
+            "p-value": f"{p_ttest:.4g}",
+            "Conclusion": (
+                "Scores improved after AI coaching. The improvement "
+                "is unlikely to be a coincidence."
+                if p_ttest < 0.05 else
+                "There is not enough evidence of a change in scores."
+            ),
         },
         {
-            "Statistical Test": "Kruskal-Wallis H-test (Across 7 Enablement Specialists)",
-            "Sample / Scope": f"N = {len(rev_means)} reviewers across 7 specialists",
-            "Test Statistic": f"H = {kw_h:.4f}",
+            "Statistical Test": "Kruskal-Wallis | Specialist Performance",
+            "What it investigates": (
+                "Whether reviewer exam results differ across the "
+                "seven specialist groups."
+            ),
+            "Sample": f"{len(rev_means)} reviewers, 7 specialists",
+            "Test Result": f"H = {kw_h:.4f}",
             "p-value": f"{kw_p:.4f}",
-            "Interpretation": "No statistically significant difference in reviewer mean scores across specialists.",
+            "Conclusion": (
+                "No clear evidence of differences between specialist groups."
+                if kw_p >= 0.05 else
+                "Evidence of differences between at least some specialist groups."
+            ),
         },
         {
-            "Statistical Test": "Spearman Rank Correlation (Months Monitored vs. Mean Score)",
-            "Sample / Scope": f"N = {len(rev_tenure)} reviewers",
-            "Test Statistic": f"r = {sp_r:.4f}",
+            "Statistical Test": "Spearman | Monitoring Duration",
+            "What it investigates": (
+                "Whether reviewers monitored for longer tend to achieve "
+                "higher or lower average scores."
+            ),
+            "Sample": f"{len(rev_tenure)} reviewers",
+            "Test Result": f"r = {sp_r:.4f}",
             "p-value": f"{sp_p:.4f}",
-            "Interpretation": "Weak negative correlation; later-joining cohorts benefited immediately from AI coaching.",
+            "Conclusion": (
+                "No clear relationship between monitoring duration and scores."
+                if sp_p >= 0.05 else
+                "A relationship between monitoring duration and scores was found."
+            ),
         },
         {
-            "Statistical Test": "Mann-Whitney U Test (Pre-Existing Authority vs. New Reviewers)",
-            "Sample / Scope": f"N = {len(rev_tenure)} reviewers",
-            "Test Statistic": f"U = {mw_u:.1f}",
+            "Statistical Test": "Mann-Whitney U | Reviewer Cohorts",
+            "What it investigates": (
+                "Whether pre-existing authority holders and new reviewers "
+                "have different exam score distributions."
+            ),
+            "Sample": f"{len(rev_tenure)} reviewers",
+            "Test Result": f"U = {mw_u:.1f}",
             "p-value": f"{mw_p:.4f}",
-            "Interpretation": "No statistically significant difference between pre-existing and newly onboarded cohorts.",
+            "Conclusion": (
+                "A difference between the two reviewer groups was found."
+                if mw_p < 0.05 else
+                "No clear evidence of a difference between the two groups."
+            ),
         },
     ]
 )
-st.dataframe(stats_summary_table, use_container_width=True, hide_index=True)
+
+st.dataframe(
+    stats_summary_table,
+    use_container_width=True,
+    hide_index=True
+)
+
+st.caption(
+    "A p-value below 0.05 is treated as evidence of a difference or relationship "
+    "in this analysis. Statistical results should be considered alongside actual "
+    "performance scores and operational context."
+)
 
 
 # ==========================================================
