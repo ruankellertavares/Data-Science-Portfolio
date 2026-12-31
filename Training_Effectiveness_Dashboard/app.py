@@ -1243,7 +1243,7 @@ s1, s2, s3, s4 = st.columns(4)
 
 s1.metric(
     "AI Coaching Improvement",
-    f"{diffs.mean():+.2f} pp",
+    f"{diffs.mean():+.2f}%",
     f"n = {len(paired)} | p = {p_ttest:.4g}"
 )
 
@@ -1289,12 +1289,12 @@ with st.expander(
     """)
 
     st.write(
-        f"Reviewers improved by {diffs.mean():.2f} percentage points "
-        f"on average ({len(paired)} paired reviewers). "
+        f"Reviewers improved by {diffs.mean():.2f}% on average "
+        f"({len(paired)} paired reviewers). "
         "The improvement is unlikely to be a coincidence."
         if p_ttest < 0.05
         else
-        f"The average change was {diffs.mean():.2f} percentage points. "
+        f"The average change was {diffs.mean():.2f}%. "
         "The results do not provide clear evidence of an improvement."
     )
 
@@ -1404,7 +1404,7 @@ with st.expander(
 
 
 # --------------------------------------------------
-# 11. Mann-Whitney U explanation
+# 11. Mann-Whitney U: Authority cohort comparison
 # --------------------------------------------------
 
 with st.expander(
@@ -1449,64 +1449,63 @@ with st.expander(
     st.markdown("""
     **What does this mean for management?**
 
-    The actual group averages and medians below show which group achieved
-    higher scores. This can help management identify where additional
-    development or support may be useful.
+    Comparing the actual scores of both groups helps management
+    understand which group achieved higher results and whether either
+    group may benefit from additional development or support.
     """)
 
+    # ----------------------------------------------
+    # Authority Cohort Performance Comparison
+    # ----------------------------------------------
 
-# --------------------------------------------------
-# 12. Actual authority cohort results
-# --------------------------------------------------
+    st.markdown("#### Authority Cohort Performance Comparison")
 
-st.markdown("#### Authority Cohort Performance Comparison")
-
-st.caption(
-    "Actual average and median exam scores for both authority groups. "
-    "Higher scores indicate higher average exam performance."
-)
-
-st.dataframe(
-    cohort_summary.style.format({
-        "Average Months Monitored": "{:.1f}",
-        "Average Exam Score": "{:.2f}%",
-        "Median Exam Score": "{:.2f}%",
-    }),
-    use_container_width=True,
-    hide_index=True
-)
-
-st.markdown("**What do the results show?**")
-
-st.write(
-    f"**Higher average exam score:** {better_average_group}"
-)
-
-st.write(
-    f"**Average score difference:** "
-    f"{abs(average_score_difference):.2f} percentage points"
-)
-
-st.write(
-    f"**Higher median exam score:** {better_median_group}"
-)
-
-if mw_p < 0.05:
     st.caption(
-        "The Mann-Whitney U test found evidence of a difference between "
-        "the two score distributions. The averages and medians describe "
-        "the direction of the observed group differences."
-    )
-else:
-    st.caption(
-        "The observed averages and medians describe the groups, but the "
-        "Mann-Whitney U test did not find clear evidence of a difference "
-        "between their score distributions."
+        "Actual average and median exam scores for both authority groups. "
+        "Higher scores indicate higher average exam performance."
     )
 
+    st.dataframe(
+        cohort_summary.style.format({
+            "Average Months Monitored": "{:.1f}",
+            "Average Exam Score": "{:.2f}%",
+            "Median Exam Score": "{:.2f}%",
+        }),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("**What do the results show?**")
+
+    st.write(
+        f"**Higher average exam score:** {better_average_group}"
+    )
+
+    st.write(
+        f"**Average score difference:** "
+        f"{abs(average_score_difference):.2f}%"
+    )
+
+    st.write(
+        f"**Higher median exam score:** {better_median_group}"
+    )
+
+    if mw_p < 0.05:
+        st.caption(
+            "The Mann-Whitney U test found evidence of a difference "
+            "between the two score distributions. The averages and "
+            "medians show the direction of the observed group differences."
+        )
+    else:
+        st.caption(
+            "The observed averages and medians describe the groups, "
+            "but the Mann-Whitney U test did not find clear evidence "
+            "of a difference between their score distributions."
+        )
+
 
 # --------------------------------------------------
-# 13. Statistical summary table
+# 12. Statistical summary table
 # --------------------------------------------------
 
 stats_summary_table = pd.DataFrame([
@@ -1583,7 +1582,6 @@ st.caption(
     "relationship. Statistical results should be interpreted alongside "
     "the actual reviewer scores and operational context."
 )
-
 
 
 # ==========================================================
