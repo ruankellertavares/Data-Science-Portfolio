@@ -1,130 +1,794 @@
 # 2026 Training Effectiveness Dashboard
+## Project Description and Development Reference
 
-An interactive data analytics project developed to evaluate training effectiveness, reviewer performance, certification outcomes, authority retention and the impact of AI coaching implementation across a simulated Trust & Safety operation.
+### Project Overview
 
-**[Launch the Live Streamlit Dashboard](https://training-effectiveness-annual-analysis-2026.streamlit.app/)**
+The **2026 Training Effectiveness Dashboard** is a portfolio project designed to evaluate training effectiveness, reviewer performance, qualification achievements, authority retention, Performance Improvement Plans (PIPs), and the impact of an AI coaching tool introduced in July 2026.
+
+The project simulates a Trust & Safety operational environment in which reviewers complete monthly examinations to demonstrate their understanding of assigned policies and their ability to maintain the required performance standards.
+
+The dashboard provides an overview of departmental performance while allowing users to investigate results by Enablement Specialist, Policy Group and individual reviewer.
+
+It also incorporates applied statistical analysis to examine whether observed performance differences and relationships are statistically meaningful.
+
+The project uses a synthetic dataset and should be presented as a portfolio simulation, not as actual company or employee performance data.
+
+### Project Objectives
+
+The dashboard should help users:
+
+- Monitor overall departmental training effectiveness and monthly examination performance.
+- Evaluate performance across seven Enablement Specialists and their assigned Policy Groups.
+- Track individual reviewer performance throughout 2026.
+- Distinguish permanent foundational qualification from ongoing monthly Live Queue Accuracy.
+- Understand how reviewers initially achieve, retain, lose and regain authority.
+- Monitor PIP triggers, assessment attempts, outcomes and repeat PIPs.
+- Evaluate examination performance before and after the implementation of the AI coaching tool in July 2026.
+- Apply appropriate statistical methods to investigate differences and relationships in reviewer performance.
+- Identify reviewers who may require additional management attention.
 
 ---
 
-## Project Overview
+## Dataset and Source Files
 
-This project explores how training programmes, performance monitoring and targeted coaching can support reviewer development and operational quality in a Trust & Safety environment.
+The project uses a synthetic 2026 dataset containing:
 
-Using a synthetic 2026 dataset, the dashboard brings together training outcomes, monthly assessment results, certification progress, authority retention, Performance Improvement Plans (PIPs) and statistical analysis.
+- **797** monthly reviewer examination records.
+- **91** individual reviewers.
+- **7** Enablement Specialists.
+- **7** corresponding Policy Groups.
+- Monthly examination results from January to December 2026.
+- Weekly PIP assessment records.
+- Authority retention and qualification information.
 
-The objective is to provide management and Enablement Specialists with a consolidated view of performance, identify potential development needs and evaluate changes following the introduction of an AI coaching tool in July 2026.
+### Data Sources
 
-## Dashboard Features
+The project repository is:
 
-The dashboard contains ten analytical sections:
+`https://github.com/ruankellertavares/Data-Science-Portfolio`
 
-| Section | Description |
+The source files are:
+
+- `data/2026_Training_Effectiveness_Dashboard.csv`
+- `data/2026_Training_Effectiveness_Dashboard.xlsx`
+
+The Excel workbook contains the following sheets:
+
+- Annual Overview
+- Specialist Monthly
+- Specialist Yearly
+- Policy Monthly
+- Policy Yearly
+- Reviewer Annual Summary
+- PIP Analysis
+- Weekly PIP Assessments
+- Authority Retention
+- Data Dictionary
+- Individual monthly sheets from January to December
+
+### Data Handling Requirements
+
+The original Excel workbook must remain unchanged.
+
+Derived fields, including foundational qualification achievement, monthly Live Queue Accuracy status and authority history, should be calculated dynamically within the Streamlit application using the complete reviewer examination history.
+
+The application should support the CSV and Excel source files appropriately. Where the Excel workbook is used, its multiple sheets must remain accessible for the relevant dashboard calculations.
+
+Do not overwrite original examination scores or alter the underlying source data to make the dashboard calculations work.
+
+All calculations must be reproducible from the source data.
+
+---
+
+## Enablement Specialist and Policy Group Mapping
+
+The following mapping must be maintained consistently throughout the dashboard.
+
+| Enablement Specialist | Policy Group |
 |---|---|
-| Department Overview | Department-wide performance, certification and authority trends. |
-| Enablement Specialist Performance | Comparison of performance across specialist groups. |
-| Policy Group Performance | Analysis of results across different policy areas. |
-| Individual Reviewer Performance | Reviewer-level assessment and performance analysis. |
-| Basic Certification | Certification outcomes and assessment progress. |
-| Active Authority Retention | Monitoring of authority status and retention. |
-| PIP Management | Performance Improvement Plan monitoring, assessments and outcomes. |
-| Training Effectiveness and AI Coaching | Performance trends before and after AI coaching implementation. |
-| Statistical Findings | Statistical tests exploring performance changes, group differences and relationships. |
-| Management Insights and Commentary | Management flags, performance observations and development insights. |
+| Morgan | Child Safety |
+| Taylor | Hostile Speech |
+| Jordan | Porn |
+| Parker | Violent & Graphic Content |
+| Sarah | Human Exploitation |
+| Cameron | Cybersecurity |
+| Eddie | Suicide & Self-Injury |
 
-## Key Analytical Areas
+Each specialist should retain a consistent colour throughout the dashboard. Colours should be sufficiently distinct to make comparisons easy.
 
-- Training and certification effectiveness.
-- Monthly assessment performance and accuracy monitoring.
-- Initial authority attainment and ongoing retention.
-- Identification of reviewers requiring additional support.
-- PIP assessment progress and successful or unsuccessful outcomes.
-- Performance trends following AI coaching implementation.
-- Comparisons between Enablement Specialist and policy groups.
-- Statistical analysis using paired t-tests, Kruskal-Wallis, Spearman correlation and Mann-Whitney U tests.
+---
 
-## Dataset
+# Business Rules and Performance Definitions
 
-The project uses a synthetic dataset representing a Trust & Safety operation throughout 2026.
+These rules are fundamental to the project. All calculations, charts, statistical analyses and commentary must follow them.
 
-It includes:
-- 797 reviewer-month records.
-- 91 reviewers.
-- 7 Enablement Specialists.
-- 7 policy groups.
-- Monthly performance and certification information.
-- Authority retention and PIP assessment records.
+## 1. Foundational Qualification: Live Queue Accuracy Milestone
 
-The dataset is designed for analytical and portfolio demonstration purposes and does not contain real operational reviewer data.
+The first monthly examination score of **90% or above** establishes a reviewer's foundational qualification milestone.
 
-## Technologies Used
+This milestone is permanent.
 
-- **Python** – Data processing and analytical logic.
-- **Streamlit** – Interactive dashboard development.
-- **Pandas** – Data manipulation and analysis.
-- **Plotly** – Interactive data visualisations.
-- **SciPy** – Statistical testing.
-- **NumPy** – Numerical operations.
-- **OpenPyXL** – Excel workbook processing.
+Once a reviewer achieves this threshold, they do not lose the qualification, even if their subsequent monthly examination scores fall below 90%.
 
-## Statistical Methods
+The dashboard should show:
 
-The dashboard includes four statistical methods:
+- The month in which each reviewer first achieves 90% or above.
+- The number of new qualifications achieved each month.
+- The cumulative number of qualified reviewers.
+- The percentage of reviewers who have achieved this milestone.
 
-| Method | Analytical purpose |
-|---|---|
-| Paired t-test | Examines changes in reviewer scores before and after AI coaching implementation. |
-| Kruskal-Wallis | Examines score differences across the seven specialist groups. |
-| Spearman correlation | Examines the relationship between monitoring duration and average reviewer scores. |
-| Mann-Whitney U | Compares score distributions between pre-existing authority holders and reviewers new to authority. |
+For example:
 
-Statistical results are interpreted alongside operational context and actual performance measures.
+| Month | Monthly Examination Score | Qualification Status |
+|---|---:|---|
+| January | 77% | Not yet qualified |
+| February | 83% | Not yet qualified |
+| March | 91% | Qualification achieved |
+| April | 86% | Qualification retained |
 
-## Project Structure
+The reviewer achieves the permanent qualification in March. The April score does not reverse that achievement.
 
-```text
-Training_Effectiveness_Dashboard/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-│
-└── data/
-    ├── 2026_Training_Effectiveness_Dashboard.csv
-    └── 2026_Training_Effectiveness_Dashboard.xlsx
-```
+Do not confuse the number of reviewers completing monthly examinations with the number of new qualifications achieved.
 
-## Running the Dashboard Locally
+## 2. Monthly Live Queue Accuracy
 
-Clone the repository:
+After the foundational qualification milestone, subsequent monthly examination scores represent the reviewer's ongoing **Monthly Live Queue Accuracy** performance.
 
-```bash
-git clone https://github.com/ruankellertavares/Data-Science-Portfolio.git
-```
+These scores are used to evaluate ongoing performance and determine authority retention.
 
-Navigate to the dashboard folder:
+The original monthly examination scores must remain unchanged.
 
-```bash
-cd Data-Science-Portfolio/Training_Effectiveness_Dashboard
-```
+The dashboard should distinguish between:
 
-Install the dependencies:
+- The permanent foundational qualification milestone.
+- The reviewer's actual monthly examination performance.
+- The reviewer's separate authority status.
 
-```bash
-pip install -r requirements.txt
-```
+Avoid labelling ongoing monthly examination performance as Basic Certification.
 
-Launch the application:
+## 3. Authority Rules
 
-```bash
-streamlit run app.py
-```
+Authority is separate from foundational qualification.
 
-## Live Application
+A reviewer may have achieved the permanent qualification milestone but may not yet have authority.
 
-The dashboard is deployed using Streamlit Community Cloud.
+The authority rules are:
+
+**Initial authority**
+
+- A reviewer must achieve a monthly examination score of 95% or above to initially obtain authority.
+
+**Authority retention**
+
+- Once authority has been achieved, a monthly examination score of 90% or above retains active authority.
+
+**Authority loss**
+
+- A monthly examination score below 90% results in immediate authority loss.
+
+**Regaining authority**
+
+- After losing authority, a reviewer must achieve 95% or above in a subsequent monthly examination to regain authority.
+
+A score of 90% to 94.99% can retain existing authority but cannot independently restore authority after it has been lost.
+
+The dashboard must distinguish clearly between initial authority, active authority, authority loss and regained authority.
+
+It must not imply that foundational qualification and authority are the same achievement.
+
+## 4. Performance Improvement Plan (PIP) Rules
+
+A PIP is triggered when a reviewer receives **two consecutive monthly examination scores below 90%**.
+
+The monthly examination results determine the PIP trigger.
+
+PIP assessments are separate weekly assessments and must not be confused with monthly examinations.
+
+### PIP Assessment Requirements
+
+- Reviewers can complete a maximum of three PIP assessments.
+- A PIP assessment must score strictly above 95% to pass.
+- A score of exactly 95% does not pass.
+- A reviewer who achieves a passing score completes the PIP successfully.
+- A reviewer who does not pass within the maximum three assessments fails the PIP.
+
+### Authority Implications
+
+Authority is already inactive when the reviewer enters a PIP because the monthly score below 90% has resulted in authority loss.
+
+Entering a PIP is not a second authority-loss event.
+
+Passing a PIP does not automatically restore authority.
+
+Following a successful PIP, the reviewer must subsequently achieve at least 95% in a monthly examination to regain authority.
+
+A failed PIP means authority remains inactive.
+
+### Important Distinction
+
+The dashboard must display monthly examination results and weekly PIP assessment results separately.
+
+It should clearly identify:
+
+- The monthly examination results that triggered the PIP.
+- The PIP start month.
+- The number of assessment attempts.
+- Each weekly assessment score.
+- Whether the reviewer passed, failed or remains pending.
+- Whether the reviewer has entered another PIP.
+- The reviewer's current authority status.
+
+The maximum of three assessments applies to each PIP, not to the reviewer's entire history. A reviewer can have repeat PIPs.
+
+---
+
+# Dashboard Structure and Section Explanations
+
+The application should contain ten clearly defined sections.
+
+Each section must begin with a short explanation so users understand what information they are reviewing and why it matters.
+
+## 01. Department Overview
+
+**Purpose:** Overall training performance, average examination scores, reviewer coverage, Live Queue Accuracy achievements and authority levels across the department.
+
+This section provides the high-level view of the department's performance throughout 2026.
+
+It should include:
+
+- Monthly average examination scores.
+- Monthly reviewer headcount.
+- Live Queue Accuracy qualification achievements.
+- Cumulative qualified reviewers.
+- Initial and active authority performance.
+- Department-level PIP information.
+- Relevant monthly trends.
+
+The monthly headcount reference is:
+
+| Month | Reviewers |
+|---|---:|
+| January | 50 |
+| February | 60 |
+| March | 66 |
+| April | 70 |
+| May | 68 |
+| June | 69 |
+| July | 67 |
+| August | 70 |
+| September | 68 |
+| October | 70 |
+| November | 69 |
+| December | 70 |
+
+These figures represent operational reviewer coverage, not the number of new qualifications achieved.
+
+## 02. Enablement Specialist Performance
+
+**Purpose:** How each specialist's assigned reviewers perform over time, including examination scores, reviewer coverage and PIP triggers.
+
+This section evaluates performance across the seven Enablement Specialists.
+
+It should include:
+
+- Monthly average examination scores by specialist.
+- Reviewer headcount by specialist.
+- Performance trends throughout the year.
+- Live Queue Accuracy qualification information where relevant.
+- Authority performance.
+- PIP triggers and outcomes.
+- Comparisons between specialists.
+
+The colours assigned to each specialist must remain consistent across all charts and sections.
+
+## 03. Policy Group Performance
+
+**Purpose:** Whether performance differs across the seven policy areas and how each policy group's results develop throughout the year.
+
+This section presents performance from the Policy Group perspective.
+
+It should include:
+
+- Average monthly examination scores by Policy Group.
+- Monthly performance trends.
+- Annual comparisons.
+- Reviewer coverage.
+- PIP information where relevant.
+- Comparisons between the seven groups.
+
+The specialist-to-policy mapping must remain consistent with the project mapping.
+
+## 04. Individual Reviewer Performance
+
+**Purpose:** An individual reviewer's monthly examination history, Live Queue Accuracy achievement, authority status and performance concerns.
+
+This section allows users to select an individual reviewer and investigate their performance throughout the year.
+
+It should include:
+
+- Monthly examination scores.
+- The first month in which the reviewer achieved 90% or above.
+- Permanent foundational qualification status.
+- Initial authority achievement.
+- Monthly authority retention or loss.
+- Subsequent authority recovery.
+- PIP history and assessment outcomes.
+- Relevant performance trends.
+
+The reviewer profile should make the distinction between permanent qualification and current authority particularly clear.
+
+## 05. Live Queue Accuracy
+
+**Purpose:** When reviewers first achieve 90% or above, how many achieve it each month and how the cumulative number develops. This achievement is permanent.
+
+This section must replace the previous Basic Certification terminology when referring to the qualification achievement and its ongoing performance context.
+
+It should display:
+
+- New foundational qualifications achieved each month.
+- Cumulative qualified reviewers.
+- Qualification achievement percentages.
+- The first qualifying month for each reviewer.
+- Monthly examination performance after qualification.
+
+The first score of 90% or above establishes the permanent qualification milestone.
+
+Subsequent scores are monthly performance results and must not be interpreted as repeated qualification attempts.
+
+## 06. Active Authority Retention
+
+**Purpose:** How reviewers gain initial authority, retain it, lose it and regain it based on their monthly examination results.
+
+This section must demonstrate the separate authority rules.
+
+It should include:
+
+- Initial authority achievements.
+- Active authority by month.
+- Authority retention rates.
+- Authority losses.
+- Authority recovery.
+- Monthly performance in relation to authority status.
+- Relevant reviewer-level details.
+
+The dashboard must not treat a reviewer who has lost authority as still authorised simply because they previously achieved it.
+
+## 07. PIP Management
+
+**Purpose:** Why reviewers enter a PIP, their assessment attempts, pass and failure outcomes, repeat PIPs and authority implications.
+
+This section should provide a clear explanation of the PIP process before presenting the charts and tables.
+
+The process is:
+
+1. A reviewer receives two consecutive monthly examination scores below 90%.
+2. The reviewer enters a PIP after authority has already been lost.
+3. The reviewer completes weekly PIP assessments.
+4. A score strictly above 95% passes the PIP.
+5. The reviewer has a maximum of three assessment attempts per PIP.
+6. If the reviewer does not pass within three attempts, the PIP fails.
+7. A successful PIP does not automatically restore authority. The reviewer must subsequently score at least 95% in a monthly examination to regain it.
+
+The section should include:
+
+- Total PIPs.
+- Successful and failed PIPs.
+- Pending PIPs.
+- Repeat PIPs.
+- Weekly assessment attempts.
+- PIP outcomes by specialist and Policy Group.
+- Individual reviewer PIP histories.
+- Authority implications following PIP outcomes.
+
+Monthly examination results and weekly PIP assessment scores must remain separate throughout the analysis.
+
+## 08. Training Effectiveness and AI Coaching
+
+**Purpose:** How examination performance compares before and after the coaching tool was implemented in July 2026.
+
+The AI coaching tool was introduced in July 2026.
+
+This section should investigate whether reviewer examination performance improved after coaching tool implementation.
+
+It should include:
+
+- Performance before implementation.
+- Performance during and after implementation.
+- Monthly examination trends.
+- Comparisons by specialist and Policy Group.
+- Relevant reviewer-level comparisons.
+- Interpretation of the observed changes.
+
+July should be treated as the implementation transition month when interpreting the before-and-after comparison.
+
+The dashboard must avoid claiming that the coaching tool alone caused an improvement. Observed changes may also be influenced by other factors.
+
+## 09. Applied Statistical Analysis
+
+**Purpose:** Whether the observed differences and relationships are statistically supported, how large they are and what the results mean.
+
+This section must provide detailed explanations of the statistical methods rather than simply displaying test names, statistics and p-values.
+
+Use four dropdowns, each containing the research question, hypotheses, reason for selecting the test, assumptions, descriptive results, statistical findings and a plain-English interpretation.
+
+The analysis must use reviewer-level observations where appropriate.
+
+The 797 monthly records are repeated observations from 91 reviewers. They must not be treated as 797 independent reviewers.
+
+### Paired t-test | Did reviewers improve after AI coaching?
+
+**Research question**
+
+Did the same reviewers achieve higher average monthly examination scores after the AI coaching tool was implemented?
+
+**Comparison**
+
+Compare each reviewer's average January to June score with their average July to December score.
+
+**Why this test?**
+
+A paired t-test is appropriate because the same reviewers are measured in both periods. The observations are therefore paired rather than independent.
+
+**Hypotheses**
+
+- Null hypothesis: There is no average difference between reviewers' pre-coaching and post-coaching scores.
+- Alternative hypothesis: There is an average difference between reviewers' pre-coaching and post-coaching scores.
+
+**Validated results**
+
+- Paired reviewers: 64.
+- Mean improvement: +4.63%.
+- p-value: p < 0.001.
+- Cohen's d: 1.215.
+
+**Interpretation**
+
+The results show a statistically significant improvement in average examination scores after coaching tool implementation. The effect size is large.
+
+However, this result does not establish that the coaching tool alone caused the improvement.
+
+Include the confidence interval for the mean paired difference when calculated from the underlying paired data.
+
+### Kruskal-Wallis | Do results differ between specialists?
+
+**Research question**
+
+Do reviewers assigned to different Enablement Specialists achieve different average examination scores?
+
+**Comparison**
+
+Compare reviewer-level average examination scores across the seven Enablement Specialist groups.
+
+**Why this test?**
+
+Kruskal-Wallis is a non-parametric test suitable for comparing three or more independent groups when a comparison based on rank distributions is appropriate.
+
+Using reviewer-level averages avoids treating repeated monthly records from the same reviewer as independent observations.
+
+**Hypotheses**
+
+- Null hypothesis: The groups have the same underlying score distribution.
+- Alternative hypothesis: At least one group differs.
+
+**Validated results**
+
+- H statistic: 9.1726.
+- p-value: 0.1641.
+
+**Interpretation**
+
+There is no statistically significant evidence of a difference in examination score distributions across the seven specialist groups at the conventional 0.05 significance level.
+
+The result does not prove that the groups perform identically.
+
+Include group sample sizes, descriptive statistics and an appropriate effect-size measure when calculated.
+
+### Spearman | Senior reviewers vs newer reviewers: does time in the role relate to performance?
+
+**Research question**
+
+Whether senior reviewers tend to achieve higher or lower average scores than newer reviewers.
+
+**Comparison**
+
+Compare the number of months each reviewer was monitored during 2026 with their average examination score.
+
+The number of months monitored is a proxy for exposure or observation duration. It does not establish the reviewer's actual employment tenure or seniority.
+
+**Why this test?**
+
+Spearman's rank correlation measures the strength and direction of a monotonic relationship without requiring the data to follow a normal distribution.
+
+**Hypotheses**
+
+- Null hypothesis: There is no monotonic relationship between monitoring duration and average examination score.
+- Alternative hypothesis: There is a monotonic relationship.
+
+**Validated results**
+
+- Spearman correlation: r = -0.2197.
+- p-value: 0.0364.
+
+**Interpretation**
+
+There is a weak negative association between the number of months monitored and average examination scores.
+
+The relationship is statistically significant at the conventional 0.05 level, but its strength is weak.
+
+This does not demonstrate that longer experience causes lower performance.
+
+### Mann-Whitney U | Do reviewers with pre-existing authority perform differently from those new to authority?
+
+**Research question**
+
+Do reviewers with pre-existing authority achieve different examination results from reviewers who are new to authority?
+
+**Comparison**
+
+Compare the examination score distributions of reviewers with pre-existing authority and reviewers new to authority.
+
+**Why this test?**
+
+The Mann-Whitney U test is a non-parametric method for comparing two independent groups.
+
+The analysis should use reviewer-level observations rather than treating multiple monthly records from the same reviewer as independent.
+
+**Hypotheses**
+
+- Null hypothesis: The two groups have the same underlying score distribution.
+- Alternative hypothesis: The two groups differ.
+
+**Validated result**
+
+- p-value: 0.1328.
+
+**Interpretation**
+
+There is no statistically significant evidence of a difference between the two groups at the conventional 0.05 significance level.
+
+This does not prove that the groups are identical.
+
+**Authority Cohort Performance Comparison**
+
+This comparison must be included inside the same Mann-Whitney dropdown, not presented as a separate statistical section.
+
+Include a descriptive table showing:
+
+- Reviewer group.
+- Number of reviewers.
+- Average months monitored.
+- Average examination score.
+- Median examination score.
+
+Identify which group has the higher average and median score, and display the average score difference using `%` rather than the phrase percentage points.
+
+Pre-existing authority does not prove seniority or length of employment.
+
+### Statistical Reporting Requirements
+
+All four analyses should include:
+
+- Research question.
+- Null and alternative hypotheses.
+- Explanation of why the selected test is appropriate.
+- Relevant assumptions and limitations.
+- Sample sizes.
+- Descriptive statistics.
+- Test statistic and p-value.
+- Effect size where appropriate.
+- Confidence intervals where calculated.
+- A plain-English interpretation.
+
+Do not invent missing confidence intervals, effect sizes, sample sizes or descriptive statistics. Calculate them from the appropriate underlying data.
+
+Use `%` consistently when displaying score differences rather than writing percentage points.
+
+Statistical significance must be distinguished from practical significance. A statistically significant result does not automatically represent a large or operationally important effect.
+
+## 10. Management Insights and Commentary
+
+**Purpose:** Which reviewers have indicators requiring attention, based on their latest performance, authority and PIP assessment outcomes.
+
+This section should translate the dashboard findings into practical management information.
+
+It should identify reviewers who may require further review based on:
+
+- Latest monthly examination score below 90%.
+- Inactive authority.
+- The latest recorded assessment attempt for a PIP started in the selected month being unsuccessful.
+
+Historical failed attempts that were subsequently resolved must not automatically generate a current management flag.
+
+The management indicators should reflect the latest relevant information, not simply the existence of an old unsuccessful attempt.
+
+Use clear explanations for each flag and ensure that the commentary changes appropriately when filters are applied.
+
+---
+
+# Statistical and Data Integrity Requirements
+
+The statistical analysis must follow the correct unit of analysis.
+
+The dataset contains 797 monthly examination records but only 91 individual reviewers.
+
+Repeated monthly observations from the same reviewer are not independent.
+
+Therefore:
+
+- Paired comparisons must use the same reviewers in both periods.
+- Independent group comparisons should use reviewer-level observations where appropriate.
+- Correlation analyses should use one relevant observation per reviewer.
+- Sample sizes must reflect the actual number of independent reviewers included in each test.
+- Missing observations must be handled transparently.
+- Statistical results must be reproducible.
+
+The validated statistical results must not be changed simply to match new dashboard filters. The main applied statistical findings represent the validated annual analysis.
+
+---
+
+# Key Validated Project Metrics
+
+The following figures provide reference points for checking that dashboard calculations remain consistent with the validated dataset.
+
+| Metric | Validated result |
+|---|---:|
+| Monthly examination records | 797 |
+| Individual reviewers | 91 |
+| Enablement Specialists | 7 |
+| Basic foundational qualifications | 90 / 98.9% |
+| Initial authority achievements | 84 / 92.31% |
+| Final active authority | 82 / 91 / 90.11% |
+| Active authority reviewer-months | 644 / 797 / 80.80% |
+| Total PIPs | 96 |
+| Successful PIPs | 80 |
+| Failed PIPs | 16 |
+| Repeat PIPs | 36 |
+| Weekly PIP assessment records | 188 |
+| AI coaching active records | 414 |
+
+The foundational qualification metric may retain its historical name in internal validation references, but the dashboard should use the agreed Live Queue Accuracy terminology.
+
+These figures are validation references. If the underlying calculation logic is changed, investigate any difference before changing the reference values.
+
+---
+
+# Dashboard Design and User Experience
+
+The dashboard should have a professional, clean and visually consistent design suitable for a data science portfolio.
+
+### Colour Palette
+
+Use a soft pastel gradient background transitioning through:
+
+- Cream and peach.
+- Pink.
+- Lilac and lavender.
+- Light blue.
+
+Use indigo, periwinkle and lavender as the primary chart and interface colours.
+
+Each Enablement Specialist should have a consistent and distinguishable colour across the dashboard.
+
+Avoid relying on only three repeated colours when displaying seven specialist groups.
+
+Charts should remain readable, with sufficient contrast between backgrounds, labels and data series.
+
+### Layout and Navigation
+
+The ten sections should have clear headings and short introductory explanations.
+
+Use charts, tables, metrics and expandable explanations where they improve understanding.
+
+Avoid excessive text or unnecessarily complicated layouts.
+
+Commentary and chart labels should remain fully visible. Important explanatory text should not be hidden behind truncated labels or require users to click merely to read a complete sentence.
+
+### Filters
+
+Filters should affect the relevant charts, tables and commentary consistently.
+
+The dashboard should support relevant filtering by:
+
+- Enablement Specialist.
+- Policy Group.
+- Individual reviewer.
+- Month.
+- Year, where applicable.
+
+The selected filters should be reflected in the section commentary.
+
+For example:
+
+`Specialist Performance | Filters: Morgan, June`
+
+A reviewer-only selection should produce a reviewer-focused view. It must not continue displaying unrelated annual specialist-level charts as though a specialist had been selected.
+
+A selected specialist should show the corresponding specialist-focused analysis.
+
+---
+
+# Technology and Implementation
+
+The project uses:
+
+- Python.
+- Streamlit.
+- Pandas.
+- NumPy.
+- Plotly.
+- SciPy.
+- OpenPyXL.
+
+The application should:
+
+- Load the source data from the GitHub repository.
+- Support the appropriate CSV and Excel data structures.
+- Calculate derived qualification and authority fields dynamically.
+- Preserve the original source workbook.
+- Generate interactive charts and tables.
+- Apply filters consistently.
+- Present statistical results with clear explanations.
+- Handle missing or unexpected data gracefully.
+- Avoid unnecessary repeated data inspection or redundant calculations.
+
+Use the current Streamlit API where possible. For example, use `width="stretch"` instead of the deprecated `use_container_width=True` parameter.
+
+Set the Plotly renderer early in notebook-based development when using Google Colab.
+
+### Deployment
+
+The application is deployed through Streamlit Community Cloud and connected to the GitHub repository.
+
+Live application:
+
+https://training-effectiveness-annual-analysis-2026.streamlit.app/
+
+Repository:
+
+https://github.com/ruankellertavares/Data-Science-Portfolio
+
+The main application file is `app.py` inside the `Training_Effectiveness_Dashboard` project folder.
+
+The source data is stored in the repository's `data` folder.
+
+---
+
+# Development and Maintenance Guidelines
+
+The following principles must be followed whenever the application is updated.
+
+1. Preserve all ten dashboard sections unless a change is explicitly requested.
+2. Do not remove existing functionality when fixing an individual issue.
+3. Preserve the original source workbook and its columns.
+4. Calculate derived qualification and authority information within the application.
+5. Maintain the distinction between permanent foundational qualification, monthly Live Queue Accuracy, authority and PIP assessments.
+6. Do not change established business rules without explicit agreement.
+7. Keep the four applied statistical analyses and their detailed explanations.
+8. Do not invent statistical results or assume that missing values are zero.
+9. Ensure reviewer-level analyses account for repeated monthly observations.
+10. Ensure all filters update the appropriate charts, tables and commentary.
+11. Maintain consistent specialist colours and dashboard styling.
+12. Validate code changes before considering the application ready for deployment.
+
+When providing code updates, preserve the existing application structure and provide complete replacement code when requested. Avoid giving disconnected snippets when the user has asked for a complete application file.
+
+### Overall Project Goal
+
+The final dashboard should be more than a collection of charts. It should tell a coherent operational story about training effectiveness throughout 2026.
+
+It should help users understand how reviewers develop their knowledge, achieve foundational qualification, maintain monthly performance, obtain and retain authority, recover from performance issues through PIPs, and respond to additional coaching support.
+
+The applied statistical analysis should provide evidence to support or challenge the patterns observed in the dashboard, while clearly explaining the limitations of the data and the conclusions that can reasonably be drawn.
+
+The result should be a complete, interactive and professionally presented data science portfolio project that demonstrates data preparation, business logic, statistical analysis, data visualisation and operational interpretation.
+
+### Live Dashboard
+
+The interactive dashboard is deployed through Streamlit Community Cloud and is available here:
 
 **[Open the 2026 Training Effectiveness Dashboard](https://training-effectiveness-annual-analysis-2026.streamlit.app/)**
 
----
+The application allows users to explore departmental performance, Enablement Specialist and Policy Group results, individual reviewer histories, Live Queue Accuracy, authority retention, PIP management, AI coaching effectiveness and applied statistical findings.
 
-*Portfolio project | 2026 | Data Analytics, Training Effectiveness and Trust & Safety Operations*
+**GitHub Repository:**  
+https://github.com/ruankellertavares/Data-Science-Portfolio
