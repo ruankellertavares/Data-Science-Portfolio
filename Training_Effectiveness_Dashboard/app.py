@@ -397,22 +397,21 @@ def calculate_reviewer_states(group):
     group["_New_Certification"] = new_certifications
     return group
 
-dashboard_df = (
-    dashboard_df.groupby("Reviewer", group_keys=False, sort=False)
-    .apply(calculate_reviewer_states)
-    .reset_index(drop=True)
-)
-required_sort_columns = ["Year", "Month_Number", "Reviewer"]
 
-missing_sort_columns = [
-    column for column in required_sort_columns
-    if column not in dashboard_df.columns
-]
+# Calculate each reviewer's certification and authority history separately.
+# Using an explicit loop preserves the Reviewer column across Pandas versions.
+reviewer_groups = []
 
-if missing_sort_columns:
-    st.error(f"Missing columns: {missing_sort_columns}")
-    st.write("Available columns:", dashboard_df.columns.tolist())
-    st.stop()
+for reviewer, reviewer_data in dashboard_df.groupby("Reviewer", sort=False):
+    reviewer_data = reviewer_data.copy()
+    reviewer_data["Reviewer"] = reviewer
+    reviewer_groups.append(calculate_reviewer_states(reviewer_data))
+
+if reviewer_groups:
+    dashboard_df = pd.concat(reviewer_groups, ignore_index=True)
+else:
+    dashboard_df = dashboard_df.copy()
+
 dashboard_df = dashboard_df.sort_values(
     ["Year", "Month_Number", "Reviewer"]
 ).reset_index(drop=True)
@@ -461,1375 +460,1415 @@ weekly_pip_df["Assessment_Outcome"] = np.where(
 )
 weekly_pip_df.loc[
     ~weekly_pip_df["Within_Three_Attempts"], "Assessment_Outcome"
-] = "Excluded: beyond three attempts"
-weekly_pip_df["PIP_Final_Status"] = "Pending"
+] = "Outside Three Attempts"
 
-pip_attempt_summary = (
-    weekly_pip_df[weekly_pip_df["Within_Three_Attempts"]]
-    .groupby("PIP_ID", as_index=False)
-    .agg(
-        Calculated_Attempts=("Attempt_Number", "count"),
-        Calculated_First_Score=("Assessment_Score_Percent", "first"),
-        Calculated_Final_Score=("Assessment_Score_Percent", "last"),
-        Calculated_Successes=("Assessment_Outcome", lambda x: x.eq("Successful").sum()),
-        Calculated_Passed=("Assessment_Outcome", lambda x: x.eq("Successful").any()),
-    )
-)
-pip_attempt_summary["Calculated_PIP_Status"] = np.select(
-    [
-        pip_attempt_summary["Calculated_Passed"],
-        pip_attempt_summary["Calculated_Attempts"] >= 3,
-    ],
-    ["Successful", "Failed"],
-    default="Pending",
-)
-pip_df = pip_df.drop(
-    columns=[
-        "Total_Assessment_Attempts", "First_Assessment_Score",
-        "Final_Assessment_Score", "Successful_Assessment_Count", "PIP_Status",
-    ],
-    errors="ignore",
-).merge(pip_attempt_summary, on="PIP_ID", how="left")
-pip_df["Total_Assessment_Attempts"] = pip_df["Calculated_Attempts"].fillna(0).astype(int)
-pip_df["First_Assessment_Score"] = pip_df["Calculated_First_Score"]
-pip_df["Final_Assessment_Score"] = pip_df["Calculated_Final_Score"]
-pip_df["Successful_Assessment_Count"] = pip_df["Calculated_Successes"].fillna(0).astype(int)
-pip_df["PIP_Status"] = pip_df["Calculated_PIP_Status"].fillna("Pending")
-pip_df["Authority_Outcome"] = np.where(
-    pip_df["PIP_Status"].eq("Successful"),
-    "Authority not automatically restored. Monthly exam score of 95% or above required.",
-    np.where(
-        pip_df["PIP_Status"].eq("Failed"),
-        "Authority already lost following monthly score below 90%.",
-        "Authority remains inactive while PIP is pending.",
-    ),
-)
-weekly_pip_df["PIP_Final_Status"] = weekly_pip_df["PIP_ID"].map(
-    pip_df.set_index("PIP_ID")["PIP_Status"]
-)
+weekly_pip_df["Assessment_Outcome"] = weekly_pip_df[
+    "Assessment_Outcome"
+].fillna("Unsuccessful")
 
-# Reflect the calculated case outcome on monthly rows carrying that PIP ID.
-pip_status_lookup = pip_df.set_index("PIP_ID")["PIP_Status"]
-dashboard_df["PIP_Calculated_Status"] = dashboard_df["PIP_ID"].map(
-    pip_status_lookup
+weekly_pip_df["Assessment_Week"] = pd.to_datetime(
+    weekly_pip_df["Assessment_Week"], errors="coerce"
 )
-dashboard_df["PIP_Pending"] = dashboard_df["PIP_Calculated_Status"].eq("Pending")
-dashboard_df["_PIP_Pending"] = dashboard_df["PIP_Pending"]
-
 
 # ------------------------------------------------------------
-# REUSABLE HELPERS
+# HELPER FUNCTIONS
 # ------------------------------------------------------------
 
-def latest_per_reviewer(data):
-    if data.empty:
-        return data.copy()
-    return (
-        data.sort_values(["Month_Number"])
-        .drop_duplicates("Reviewer", keep="last")
-        .copy()
-    )
+def format_percent(value, decimals=1):
+    if pd.isna(value):
+        return "N/A"
+    return f"{value:.{decimals}f}%"
 
 
-def safe_rate(numerator, denominator):
-    if denominator in (0, None) or pd.isna(denominator):
-        return 0.0
-    return float(numerator) / float(denominator) * 100
+def safe_mean(series):
+    numeric = pd.to_numeric(series, errors="coerce").dropna()
+    return numeric.mean() if len(numeric) else np.nan
 
 
-def pct(value):
-    return "N/A" if pd.isna(value) else f"{value:.2f}%"
-
-
-def score_change_text(current, previous):
-    if pd.isna(current) or pd.isna(previous):
-        return "A previous-month comparison is not available."
-    difference = current - previous
-    if difference > 0:
-        return f"The average score increased by {difference:.2f} percentage points."
-    if difference < 0:
-        return f"The average score decreased by {abs(difference):.2f} percentage points."
-    return "The average score was unchanged from the previous month."
-
-
-def add_commentary(title, observations):
-    lines = "".join(f"<li>{item}</li>" for item in observations if item)
-    if lines:
-        st.markdown(
-            f'<div class="insight-box"><strong>{title}</strong><ul>{lines}</ul></div>',
-            unsafe_allow_html=True,
-        )
-
-
-def chart_layout(fig, height=390):
+def apply_plotly_theme(fig, height=380):
     fig.update_layout(
+        template="plotly_white",
         height=height,
         paper_bgcolor="rgba(255,255,255,0.0)",
-        plot_bgcolor="rgba(255,255,255,0.0)",
-        font=dict(color=DARK),
-        margin=dict(l=20, r=20, t=55, b=20),
+        plot_bgcolor="rgba(255,255,255,0.42)",
+        font=dict(color=DARK, family="Arial", size=12),
+        title_font=dict(color=DARK, size=17),
         legend_title_text="",
+        margin=dict(l=20, r=20, t=55, b=35),
+        hoverlabel=dict(bgcolor="white", font_color=DARK),
+    )
+    fig.update_xaxes(
+        showgrid=False,
+        linecolor="rgba(68,53,245,0.18)",
+        tickfont=dict(color=DARK),
+    )
+    fig.update_yaxes(
+        gridcolor="rgba(68,53,245,0.10)",
+        zeroline=False,
+        tickfont=dict(color=DARK),
     )
     return fig
 
 
-def filter_pip_data(pip_data, selected_specialist, selected_policy, selected_reviewer, selected_month):
-    result = pip_data.copy()
-    if selected_specialist != "All Specialists":
-        result = result[result["Enablement_Specialist"] == selected_specialist]
-    if selected_policy != "All Policy Groups":
-        result = result[result["Policy_Group"] == selected_policy]
-    if selected_reviewer != "All Reviewers":
-        result = result[result["Reviewer"] == selected_reviewer]
-    if selected_month != "All Months":
-        result = result[result["PIP_Start_Month"] == selected_month]
-    return result
+def section_heading(title, note=None):
+    st.subheader(title)
+    if note:
+        st.markdown(f'<div class="section-note">{note}</div>', unsafe_allow_html=True)
 
 
-def dynamic_commentary(data, section_name, selected_month, comparison_data=None):
-    """Comment on the exact selected period and compare with the prior month when possible."""
-    if data.empty:
-        add_commentary(
-            f"{section_name}: no matching records",
-            ["No records match the current filter combination. Change or clear a filter to view results."],
+def show_insight(text):
+    st.markdown(
+        f'<div class="insight-box">{text}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def add_month_axis(fig):
+    fig.update_xaxes(
+        categoryorder="array",
+        categoryarray=MONTH_ORDER,
+    )
+    return fig
+
+
+def reviewer_monthly_summary(data):
+    return (
+        data.groupby("Reviewer", as_index=False)
+        .agg(
+            Mean_Score=("Monthly_Exam_Score_Percent", "mean"),
+            Months_Monitored=("Month", "nunique"),
+            Specialist=("Enablement_Specialist", "last"),
+            Policy=("Policy_Group", "last"),
+            Basic_Certified=("Certification_Status", lambda x: (x == "Certified").any()),
+            Current_Authority=("Current_Authority_Active", "last"),
+            Ever_Achieved_Authority=("_Ever_Achieved_Authority", "max"),
+            Pre_Existing_Authority=("Pre_Existing_Authority", "max"),
         )
-        return
-
-    comparison_data = data if comparison_data is None else comparison_data
-    focus_data = (
-        data[data["Month"] == selected_month].copy()
-        if selected_month != "All Months" and "Month" in data.columns
-        else data.copy()
     )
-    if focus_data.empty:
-        add_commentary(
-            f"{section_name}: no matching records",
-            ["No records match the selected month and organisational filters."],
-        )
-        return
 
-    average = focus_data["Monthly_Exam_Score_Percent"].mean()
-    reviewers = focus_data["Reviewer"].nunique()
-    observations = [
-        f"The selected data contains {len(focus_data):,} reviewer-month records across {reviewers} unique reviewers.",
-        f"The average monthly examination score is {average:.2f}%.",
-    ]
-
-    if selected_month != "All Months":
-        month_number = MONTH_ORDER.index(selected_month) + 1
-        previous_month = MONTH_ORDER[month_number - 2] if month_number > 1 else None
-        if previous_month:
-            previous_data = comparison_data[
-                comparison_data["Month"] == previous_month
-            ]
-            if not previous_data.empty:
-                previous_average = previous_data[
-                    "Monthly_Exam_Score_Percent"
-                ].mean()
-                observations.append(score_change_text(average, previous_average))
-            else:
-                observations.append(
-                    f"A direct comparison with {previous_month} is unavailable for this filter combination."
-                )
-        else:
-            observations.append(
-                "January is the first reporting month, so there is no previous month for comparison."
-            )
-
-    below_90 = int((focus_data["Monthly_Exam_Score_Percent"] < 90).sum())
-    observations.append(
-        f"{below_90} of {len(focus_data)} monthly records have an examination score below 90%."
-    )
-    add_commentary(f"{section_name}: selected-filter observations", observations)
-
-
-def render_empty(message):
-    st.info(message)
-
-
-# ------------------------------------------------------------
-# DASHBOARD HEADING
-# ------------------------------------------------------------
-
-st.title("2026 Training Effectiveness Dashboard")
-st.caption(
-    "Department performance, specialist effectiveness, reviewer development "
-    "and training outcomes"
-)
-st.markdown(
-    '<p class="section-note">Management reporting | 2026 synthetic training dataset</p>',
-    unsafe_allow_html=True,
-)
-
-# ------------------------------------------------------------
-# DATASET SNAPSHOT
-# ------------------------------------------------------------
-
-annual_overview = workbook["Annual Overview"].copy()
-annual_row = annual_overview.iloc[0]
-
-top1, top2, top3, top4 = st.columns(4)
-top1.metric("Reviewer-month records", f"{len(dashboard_df):,}")
-top2.metric("Unique reviewers", f"{dashboard_df['Reviewer'].nunique():,}")
-top3.metric(
-    "Enablement Specialists",
-    f"{dashboard_df['Enablement_Specialist'].nunique():,}",
-)
-top4.metric("PIP cases", f"{pip_df['PIP_ID'].nunique():,}")
-
-with st.expander("Dataset and source information"):
-    st.write(
-        "The dashboard loads the Excel workbook from the repository's data folder. "
-        "The twelve monthly worksheets provide reviewer-level records. The PIP Analysis "
-        "and Weekly PIP Assessments worksheets provide separate PIP case and assessment "
-        "detail. Summary worksheets are retained for validation and reference."
-    )
-    st.write(
-        f"Monthly reviewer records: {len(dashboard_df):,} | "
-        f"PIP cases: {pip_df['PIP_ID'].nunique():,} | "
-        f"Weekly assessment records: {len(weekly_pip_df):,}"
-    )
 
 # ------------------------------------------------------------
 # GLOBAL FILTERS
 # ------------------------------------------------------------
 
-st.divider()
-st.header("Dashboard Filters")
+st.title("2026 Training Effectiveness Dashboard")
+st.caption(
+    "A synthetic workforce training and quality analysis covering reviewer "
+    "certification, authority, monthly performance, PIP outcomes and applied statistics."
+)
 
 with st.sidebar:
-    st.title("Dashboard Filters")
-    years = sorted(dashboard_df["Year"].dropna().astype(int).unique().tolist())
-    selected_year = st.selectbox("Year", years, index=0)
+    st.header("Dashboard filters")
 
-    month_options = ["All Months"] + [
-        month for month in MONTH_ORDER
-        if month in dashboard_df["Month"].dropna().unique().tolist()
-    ]
-    selected_month = st.selectbox("Month", month_options)
+    selected_months = st.multiselect(
+        "Months",
+        options=MONTH_ORDER,
+        default=MONTH_ORDER,
+    )
 
-    specialist_options = ["All Specialists"] + sorted(
+    all_specialists = sorted(
         dashboard_df["Enablement_Specialist"].dropna().unique().tolist()
     )
-    selected_specialist = st.selectbox(
-        "Enablement Specialist", specialist_options
+    selected_specialists = st.multiselect(
+        "Enablement Specialist",
+        options=all_specialists,
+        default=[],
     )
 
-    policy_options = ["All Policy Groups"] + sorted(
-        dashboard_df["Policy_Group"].dropna().unique().tolist()
+    all_reviewers = sorted(dashboard_df["Reviewer"].dropna().unique().tolist())
+    selected_reviewers = st.multiselect(
+        "Reviewer",
+        options=all_reviewers,
+        default=[],
     )
-    selected_policy = st.selectbox("Policy Group", policy_options)
 
-    reviewer_options = ["All Reviewers"] + sorted(
-        dashboard_df["Reviewer"].dropna().unique().tolist()
-    )
-    selected_reviewer = st.selectbox("Reviewer", reviewer_options)
+    st.divider()
+    st.caption("The filters update the dashboard sections below.")
 
-
-# Apply filters to reviewer-month records.
-filtered_df = dashboard_df[dashboard_df["Year"] == selected_year].copy()
-
-if selected_specialist != "All Specialists":
-    filtered_df = filtered_df[
-        filtered_df["Enablement_Specialist"] == selected_specialist
-    ]
-if selected_policy != "All Policy Groups":
-    filtered_df = filtered_df[
-        filtered_df["Policy_Group"] == selected_policy
-    ]
-if selected_reviewer != "All Reviewers":
-    filtered_df = filtered_df[
-        filtered_df["Reviewer"] == selected_reviewer
-    ]
-if selected_month != "All Months":
-    filtered_df = filtered_df[filtered_df["Month"] == selected_month]
-
-# Keep an all-month filtered population for trend and previous-month comparisons.
-period_df = dashboard_df[dashboard_df["Year"] == selected_year].copy()
-if selected_specialist != "All Specialists":
-    period_df = period_df[
-        period_df["Enablement_Specialist"] == selected_specialist
-    ]
-if selected_policy != "All Policy Groups":
-    period_df = period_df[period_df["Policy_Group"] == selected_policy]
-if selected_reviewer != "All Reviewers":
-    period_df = period_df[period_df["Reviewer"] == selected_reviewer]
-
-pip_filtered = filter_pip_data(
-    pip_df,
-    selected_specialist,
-    selected_policy,
-    selected_reviewer,
-    selected_month,
-)
-weekly_filtered = weekly_pip_df[
-    weekly_pip_df["PIP_ID"].isin(pip_filtered["PIP_ID"])
+filtered_df = dashboard_df[
+    dashboard_df["Month"].isin(selected_months)
 ].copy()
 
-# Show active context clearly.
-filter_context = []
-if selected_specialist != "All Specialists":
-    filter_context.append(selected_specialist)
-if selected_policy != "All Policy Groups":
-    filter_context.append(selected_policy)
-if selected_reviewer != "All Reviewers":
-    filter_context.append(selected_reviewer)
-if selected_month != "All Months":
-    filter_context.append(selected_month)
-context_text = " | ".join(filter_context) if filter_context else "All department records"
-st.caption(f"Current view: {context_text} | Year: {selected_year}")
+if selected_specialists:
+    filtered_df = filtered_df[
+        filtered_df["Enablement_Specialist"].isin(selected_specialists)
+    ]
 
-if filtered_df.empty:
-    st.warning("No records match the selected filters. Please adjust the filters.")
+if selected_reviewers:
+    filtered_df = filtered_df[
+        filtered_df["Reviewer"].isin(selected_reviewers)
+    ]
+
+if not selected_months:
+    st.warning("Select at least one month to display dashboard results.")
     st.stop()
 
+filter_description = []
+if selected_specialists:
+    filter_description.append(", ".join(selected_specialists))
+if selected_reviewers:
+    filter_description.append(", ".join(selected_reviewers))
+if selected_months != MONTH_ORDER:
+    filter_description.append(", ".join(selected_months))
+
+filter_note = (
+    "Filters: " + " | ".join(filter_description)
+    if filter_description
+    else "Filters: All specialists, all reviewers and all months"
+)
+
+# Preserve the selected-month view while retaining each reviewer's full-year
+# history for calculations that depend on the complete year.
+period_df = dashboard_df[
+    dashboard_df["Month"].isin(selected_months)
+].copy()
+
+if selected_specialists:
+    period_df = period_df[
+        period_df["Enablement_Specialist"].isin(selected_specialists)
+    ]
+
+if selected_reviewers:
+    period_df = period_df[
+        period_df["Reviewer"].isin(selected_reviewers)
+    ]
+
+reviewer_summary = reviewer_monthly_summary(period_df)
+
+# Filter PIP data to match the selected reviewer and specialist filters.
+filtered_pip_df = pip_df.copy()
+filtered_weekly_pip_df = weekly_pip_df.copy()
+
+if selected_specialists:
+    filtered_pip_df = filtered_pip_df[
+        filtered_pip_df["Enablement_Specialist"].isin(selected_specialists)
+    ]
+    filtered_weekly_pip_df = filtered_weekly_pip_df[
+        filtered_weekly_pip_df["Enablement_Specialist"].isin(selected_specialists)
+    ]
+
+if selected_reviewers:
+    filtered_pip_df = filtered_pip_df[
+        filtered_pip_df["Reviewer"].isin(selected_reviewers)
+    ]
+    filtered_weekly_pip_df = filtered_weekly_pip_df[
+        filtered_weekly_pip_df["Reviewer"].isin(selected_reviewers)
+    ]
+
+filtered_pip_df = filtered_pip_df[
+    filtered_pip_df["PIP_Start_Month"].isin(selected_months)
+].copy()
+
+filtered_weekly_pip_df = filtered_weekly_pip_df[
+    filtered_weekly_pip_df["PIP_ID"].isin(filtered_pip_df["PIP_ID"])
+].copy()
+
 # ------------------------------------------------------------
-# VIEW MODE
+# SECTION 01: DEPARTMENT OVERVIEW
 # ------------------------------------------------------------
 
-if selected_reviewer != "All Reviewers":
-    view_mode = "reviewer"
-elif selected_specialist != "All Specialists":
-    view_mode = "specialist"
-elif selected_policy != "All Policy Groups":
-    view_mode = "policy"
-else:
-    view_mode = "department"
+### Code, part 2 of 4
 
-# ------------------------------------------------------------
-# 01. DEPARTMENT OVERVIEW
-# ------------------------------------------------------------
+Continue immediately after the final line of part 1.
+
+```python
+section_heading(
+    "Department Overview",
+    "A department-wide view of monthly training performance, certification and authority. "
+    + filter_note,
+)
+
+overview_source = filtered_df.copy()
+
+total_reviewers = overview_source["Reviewer"].nunique()
+average_score = safe_mean(overview_source["Monthly_Exam_Score_Percent"])
+active_authority_count = (
+    overview_source.sort_values("Month_Number")
+    .groupby("Reviewer")["Current_Authority_Active"]
+    .last()
+    .sum()
+)
+certified_count = (
+    overview_source.groupby("Reviewer")["Certification_Status"]
+    .apply(lambda x: (x == "Certified").any())
+    .sum()
+)
+
+ov1, ov2, ov3, ov4 = st.columns(4)
+ov1.metric("Reviewers in view", f"{total_reviewers:,}")
+ov2.metric("Average exam score", format_percent(average_score))
+ov3.metric("Basic certified reviewers", f"{int(certified_count):,}")
+ov4.metric("Currently active authority", f"{int(active_authority_count):,}")
+
+st.markdown("#### Department monthly performance")
+
+overview_trend = (
+    overview_source.groupby(["Month_Number", "Month"], as_index=False)
+    .agg(
+        Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
+        Active_Authority_Rate=("Current_Authority_Active", "mean"),
+        Certification_Rate=(
+            "Certification_Status",
+            lambda x: (x == "Certified").mean(),
+        ),
+    )
+    .sort_values("Month_Number")
+)
+
+if not overview_trend.empty:
+    fig_dept_score = px.line(
+        overview_trend,
+        x="Month",
+        y="Average_Exam_Score",
+        markers=True,
+        title="Average monthly exam score",
+    )
+    fig_dept_score.update_traces(
+        line=dict(color=PURPLE, width=3),
+        marker=dict(size=8),
+    )
+    fig_dept_score.add_hline(
+        y=90,
+        line_dash="dash",
+        line_color=AMBER,
+        annotation_text="90% threshold",
+    )
+    fig_dept_score.add_vline(
+        x="July",
+        line_dash="dot",
+        line_color=GREEN,
+        annotation_text="AI Coaching Launch",
+    )
+    fig_dept_score.update_yaxes(
+        range=[70, 100],
+        title="Average Exam Score (%)",
+    )
+    add_month_axis(fig_dept_score)
+    st.plotly_chart(
+        apply_plotly_theme(fig_dept_score),
+        width="stretch",
+    )
+
+    fig_dept_auth = go.Figure()
+    fig_dept_auth.add_trace(
+        go.Scatter(
+            x=overview_trend["Month"],
+            y=overview_trend["Active_Authority_Rate"] * 100,
+            mode="lines+markers",
+            name="Active Authority",
+            line=dict(color=PERIWINKLE, width=3),
+        )
+    )
+    fig_dept_auth.update_layout(
+        title="Active authority rate by month",
+        yaxis_title="Reviewers with active authority (%)",
+    )
+    fig_dept_auth.update_yaxes(range=[0, 100])
+    add_month_axis(fig_dept_auth)
+    st.plotly_chart(
+        apply_plotly_theme(fig_dept_auth),
+        width="stretch",
+    )
+
+    show_insight(
+        "Basic Certification is permanent. Once a reviewer achieves their first "
+        "monthly exam score of at least 90%, they remain certified. Authority is "
+        "different and can be lost. The authority trend therefore tracks the "
+        "reviewers who currently hold active authority."
+    )
 
 st.divider()
-st.header("01. Department Overview")
-
-if view_mode == "reviewer":
-    st.caption("Department-wide comparisons are hidden while an individual reviewer is selected.")
-else:
-    overview_latest = latest_per_reviewer(filtered_df)
-    overview_average = filtered_df["Monthly_Exam_Score_Percent"].mean()
-    overview_reviewers = filtered_df["Reviewer"].nunique()
-    overview_certified = int(
-        overview_latest["Certification_Status"].eq("Certified").sum()
-    )
-    overview_authority = int(
-        overview_latest["_Current_Authority"].sum()
-    )
-
-    overview_initial_authority = int(
-        overview_latest["_Ever_Achieved_Authority"].sum()
-    )
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Average examination score", pct(overview_average))
-    c2.metric("Reviewers in selected period", f"{overview_reviewers:,}")
-    c3.metric(
-        "Basic certified",
-        f"{overview_certified:,} / {len(overview_latest):,}",
-        pct(safe_rate(overview_certified, len(overview_latest))),
-    )
-    c4.metric(
-        "Initial authority",
-        f"{overview_initial_authority:,} / {len(overview_latest):,}",
-        pct(safe_rate(overview_initial_authority, len(overview_latest))),
-    )
-    c5.metric(
-        "Active authority",
-        f"{overview_authority:,} / {len(overview_latest):,}",
-        pct(safe_rate(overview_authority, len(overview_latest))),
-    )
-
-    overview_trend_source = filtered_df if selected_month != "All Months" else period_df
-    month_trend = (
-        overview_trend_source.groupby(["Month_Number", "Month"], as_index=False)
-        .agg(
-            Average_Score=("Monthly_Exam_Score_Percent", "mean"),
-            Reviewers=("Reviewer", "nunique"),
-        )
-        .sort_values("Month_Number")
-    )
-    if not month_trend.empty:
-        fig = px.line(
-            month_trend,
-            x="Month",
-            y="Average_Score",
-            markers=True,
-            title="Monthly Average Examination Score",
-            category_orders={"Month": MONTH_ORDER},
-            color_discrete_sequence=[PURPLE],
-            hover_data=["Reviewers"],
-        )
-        fig.add_hline(
-            y=90,
-            line_dash="dash",
-            line_color=AMBER,
-            annotation_text="90% certification threshold",
-        )
-        fig.update_layout(yaxis_title="Average score (%)", xaxis_title="")
-        st.plotly_chart(chart_layout(fig, 400), width="stretch")
-
-    dynamic_commentary(filtered_df, "Department overview", selected_month, period_df)
 
 # ------------------------------------------------------------
-# 02. SPECIALIST PERFORMANCE
+# SECTION 02: SPECIALIST PERFORMANCE
 # ------------------------------------------------------------
 
-st.divider()
-st.header("02. Enablement Specialist Performance")
+section_heading(
+    "Specialist Performance",
+    "Compare monthly results across enablement specialists. " + filter_note,
+)
 
-if view_mode == "reviewer":
+if selected_reviewers and not selected_specialists:
     st.info(
-        "Specialist-level comparisons are not displayed in an individual reviewer view. "
-        "The selected reviewer's specialist and policy affiliation are shown in the reviewer section."
+        "A reviewer filter is active without a specialist filter. "
+        "The specialist comparison is limited to the selected reviewer's data."
     )
-else:
-    specialist_view = period_df.copy()
-    specialist_monthly_source = (
-        specialist_view[specialist_view["Month"] == selected_month]
-        if selected_month != "All Months"
-        else specialist_view
-    )
+
+specialist_view = filtered_df.copy()
+
+if not specialist_view.empty:
     specialist_monthly = (
-        specialist_monthly_source.groupby(
-            ["Month_Number", "Month", "Enablement_Specialist", "Policy_Group"],
+        specialist_view.groupby(
+            ["Enablement_Specialist", "Month_Number", "Month"],
             as_index=False,
         )
         .agg(
-            Reviewers_Monitored=("Reviewer", "nunique"),
             Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
-            PIP_Triggers=("_PIP_Trigger", "sum"),
-            Active_Authority_Rate=("_Current_Authority", lambda x: x.mean() * 100),
-            Basic_Certification_Rate=(
-                "Certification_Status",
-                lambda x: x.eq("Certified").mean() * 100,
-            ),
-            Initial_Authority_Rate=("_Initial_Authority", lambda x: x.mean() * 100),
+            Reviewer_Count=("Reviewer", "nunique"),
+            Active_Authority_Rate=("Current_Authority_Active", "mean"),
         )
         .sort_values("Month_Number")
+    )
+
+    fig_specialist = px.line(
+        specialist_monthly,
+        x="Month",
+        y="Average_Exam_Score",
+        color="Enablement_Specialist",
+        color_discrete_map=SPECIALIST_COLOURS,
+        markers=True,
+        title="Average monthly exam score by specialist",
+    )
+    fig_specialist.add_hline(
+        y=90,
+        line_dash="dash",
+        line_color=AMBER,
+        annotation_text="90% threshold",
+    )
+    fig_specialist.add_vline(
+        x="July",
+        line_dash="dot",
+        line_color=GREEN,
+        annotation_text="AI Coaching Launch",
+    )
+    fig_specialist.update_yaxes(
+        range=[70, 100],
+        title="Average Exam Score (%)",
+    )
+    add_month_axis(fig_specialist)
+    st.plotly_chart(
+        apply_plotly_theme(fig_specialist, height=440),
+        width="stretch",
+    )
+
+    specialist_latest = (
+        specialist_view.sort_values("Month_Number")
+        .groupby("Enablement_Specialist", as_index=False)
+        .tail(1)
     )
 
     specialist_annual = (
-        specialist_view.groupby(
-            ["Enablement_Specialist", "Policy_Group"], as_index=False
-        )
+        specialist_view.groupby("Enablement_Specialist", as_index=False)
         .agg(
-            Reviewer_Months=("Reviewer", "size"),
-            Unique_Reviewers=("Reviewer", "nunique"),
             Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
-            PIP_Triggers=("_PIP_Trigger", "sum"),
+            Unique_Reviewers=("Reviewer", "nunique"),
+            Active_Authority_Rate=("Current_Authority_Active", "mean"),
         )
-    )
-    specialist_latest = latest_per_reviewer(specialist_view)
-    specialist_status = (
-        specialist_latest.groupby("Enablement_Specialist", as_index=False)
-        .agg(
-            Reviewers=("Reviewer", "nunique"),
-            Certified=("Certification_Status", lambda x: x.eq("Certified").sum()),
-            Initial_Authority=("_Ever_Achieved_Authority", "sum"),
-            Active_Authority=("_Current_Authority", "sum"),
-        )
-    )
-    specialist_annual = specialist_annual.merge(
-        specialist_status, on="Enablement_Specialist", how="left"
-    )
-    specialist_annual["Certification_Rate"] = (
-        specialist_annual["Certified"]
-        / specialist_annual["Reviewers"].replace(0, np.nan) * 100
-    )
-    specialist_annual["Authority_Retention_Rate"] = (
-        specialist_annual["Active_Authority"]
-        / specialist_annual["Reviewers"].replace(0, np.nan) * 100
+        .sort_values("Average_Exam_Score", ascending=False)
     )
 
-    if selected_specialist == "All Specialists":
-        if not specialist_monthly.empty:
-            fig = px.line(
-                specialist_monthly,
-                x="Month",
-                y="Average_Exam_Score",
-                color="Enablement_Specialist",
-                markers=True,
-                color_discrete_map=SPECIALIST_COLOURS,
-                category_orders={"Month": MONTH_ORDER},
-                hover_data=["Policy_Group", "Reviewers_Monitored"],
-                title="Monthly Average Examination Score by Specialist",
-            )
-            fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-            st.plotly_chart(chart_layout(fig, 460), width="stretch")
+    col_sp1, col_sp2 = st.columns(2)
 
-        col_a, col_b = st.columns(2)
-        with col_a:
-            fig = px.bar(
-                specialist_annual.sort_values("Average_Exam_Score"),
-                x="Average_Exam_Score",
-                y="Enablement_Specialist",
-                orientation="h",
-                color="Enablement_Specialist",
-                color_discrete_map=SPECIALIST_COLOURS,
-                title="Average Examination Score by Specialist",
-            )
-            fig.add_vline(x=90, line_dash="dash", line_color=AMBER)
-            fig.update_layout(showlegend=False, xaxis_title="Average score (%)")
-            st.plotly_chart(chart_layout(fig, 420), width="stretch")
-        with col_b:
-            fig = px.bar(
-                specialist_annual.sort_values("Unique_Reviewers"),
-                x="Unique_Reviewers",
-                y="Enablement_Specialist",
-                orientation="h",
-                color="Enablement_Specialist",
-                color_discrete_map=SPECIALIST_COLOURS,
-                title="Unique Reviewer Coverage",
-            )
-            fig.update_layout(showlegend=False, xaxis_title="Reviewers")
-            st.plotly_chart(chart_layout(fig, 420), width="stretch")
-
-        display_specialist = specialist_annual.rename(
-            columns={
-                "Enablement_Specialist": "Enablement Specialist",
-                "Policy_Group": "Policy Group",
-                "Reviewer_Months": "Reviewer-month records",
-                "Unique_Reviewers": "Unique reviewers",
-                "Average_Exam_Score": "Average exam score (%)",
-                "PIP_Triggers": "PIP triggers",
-                "Certified": "Certified reviewers",
-                "Initial_Authority": "Initial authority",
-                "Active_Authority": "Active authority",
-                "Certification_Rate": "Certification rate (%)",
-                "Authority_Retention_Rate": "Authority retention (%)",
-            }
+    with col_sp1:
+        fig_sp_rank = px.bar(
+            specialist_annual.sort_values("Average_Exam_Score"),
+            x="Average_Exam_Score",
+            y="Enablement_Specialist",
+            orientation="h",
+            color="Enablement_Specialist",
+            color_discrete_map=SPECIALIST_COLOURS,
+            title="Average exam score by specialist",
+            text="Average_Exam_Score",
         )
-        st.dataframe(
-            display_specialist.round(2),
+        fig_sp_rank.update_traces(
+            texttemplate="%{text:.1f}%",
+            textposition="outside",
+        )
+        fig_sp_rank.update_xaxes(
+            range=[0, 105],
+            title="Average Exam Score (%)",
+        )
+        fig_sp_rank.update_yaxes(title="")
+        st.plotly_chart(
+            apply_plotly_theme(fig_sp_rank, height=390),
             width="stretch",
-            hide_index=True,
         )
-    else:
-        selected_specialist_monthly = specialist_monthly[
-            specialist_monthly["Enablement_Specialist"] == selected_specialist
-        ]
-        selected_specialist_annual = specialist_annual[
-            specialist_annual["Enablement_Specialist"] == selected_specialist
-        ]
-        if not selected_specialist_monthly.empty:
-            fig = px.line(
-                selected_specialist_monthly,
-                x="Month",
-                y="Average_Exam_Score",
-                markers=True,
-                title=f"{selected_specialist}: Monthly Average Examination Score",
-                category_orders={"Month": MONTH_ORDER},
-                color_discrete_sequence=[PURPLE],
-            )
-            fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-            st.plotly_chart(chart_layout(fig, 390), width="stretch")
-        st.dataframe(
-            selected_specialist_annual.round(2),
+
+    with col_sp2:
+        fig_sp_count = px.bar(
+            specialist_annual.sort_values("Unique_Reviewers"),
+            x="Unique_Reviewers",
+            y="Enablement_Specialist",
+            orientation="h",
+            color="Enablement_Specialist",
+            color_discrete_map=SPECIALIST_COLOURS,
+            title="Reviewers supported by specialist",
+            text="Unique_Reviewers",
+        )
+        fig_sp_count.update_traces(textposition="outside")
+        fig_sp_count.update_xaxes(title="Number of Reviewers")
+        fig_sp_count.update_yaxes(title="")
+        st.plotly_chart(
+            apply_plotly_theme(fig_sp_count, height=390),
             width="stretch",
-            hide_index=True,
         )
-    dynamic_commentary(period_df, "Specialist performance", selected_month, period_df)
 
-# ------------------------------------------------------------
-# 03. POLICY GROUP PERFORMANCE
-# ------------------------------------------------------------
-
-st.divider()
-st.header("03. Policy Group Performance")
-
-if view_mode == "reviewer":
-    st.info(
-        "Policy-group comparisons are hidden in the individual reviewer view."
+    st.markdown("#### Specialist summary")
+    specialist_display = specialist_annual.copy()
+    specialist_display["Average_Exam_Score"] = specialist_display[
+        "Average_Exam_Score"
+    ].map(lambda x: format_percent(x))
+    specialist_display["Active_Authority_Rate"] = specialist_display[
+        "Active_Authority_Rate"
+    ].map(lambda x: format_percent(x * 100))
+    specialist_display = specialist_display.rename(
+        columns={
+            "Enablement_Specialist": "Enablement Specialist",
+            "Average_Exam_Score": "Average Exam Score",
+            "Unique_Reviewers": "Reviewers Supported",
+            "Active_Authority_Rate": "Active Authority Rate",
+        }
+    )
+    st.dataframe(
+        specialist_display,
+        hide_index=True,
+        width="stretch",
     )
 else:
-    policy_monthly_source = (
-        period_df[period_df["Month"] == selected_month]
-        if selected_month != "All Months"
-        else period_df
-    )
+    st.info("No specialist records match the selected filters.")
+
+st.divider()
+
+# ------------------------------------------------------------
+# SECTION 03: POLICY GROUP PERFORMANCE
+# ------------------------------------------------------------
+
+section_heading(
+    "Policy Group Performance",
+    "Compare results across policy areas. " + filter_note,
+)
+
+policy_view = filtered_df.copy()
+
+if not policy_view.empty:
     policy_monthly = (
-        policy_monthly_source.groupby(
-            ["Month_Number", "Month", "Policy_Group", "Enablement_Specialist"],
+        policy_view.groupby(
+            ["Policy_Group", "Month_Number", "Month"],
             as_index=False,
         )
         .agg(
-            Reviewers_Monitored=("Reviewer", "nunique"),
             Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
-            PIP_Triggers=("_PIP_Trigger", "sum"),
-            Active_Authority_Rate=("_Current_Authority", lambda x: x.mean() * 100),
-            Certification_Rate=(
-                "Certification_Status",
-                lambda x: x.eq("Certified").mean() * 100,
-            ),
+            Reviewer_Count=("Reviewer", "nunique"),
         )
         .sort_values("Month_Number")
+    )
+
+    fig_policy = px.line(
+        policy_monthly,
+        x="Month",
+        y="Average_Exam_Score",
+        color="Policy_Group",
+        markers=True,
+        title="Average monthly exam score by policy group",
+    )
+    fig_policy.add_hline(
+        y=90,
+        line_dash="dash",
+        line_color=AMBER,
+        annotation_text="90% threshold",
+    )
+    fig_policy.add_vline(
+        x="July",
+        line_dash="dot",
+        line_color=GREEN,
+        annotation_text="AI Coaching Launch",
+    )
+    fig_policy.update_yaxes(
+        range=[70, 100],
+        title="Average Exam Score (%)",
+    )
+    add_month_axis(fig_policy)
+    st.plotly_chart(
+        apply_plotly_theme(fig_policy, height=430),
+        width="stretch",
     )
 
     policy_annual = (
-        period_df.groupby(["Policy_Group", "Enablement_Specialist"], as_index=False)
+        policy_view.groupby("Policy_Group", as_index=False)
         .agg(
-            Reviewer_Months=("Reviewer", "size"),
-            Unique_Reviewers=("Reviewer", "nunique"),
             Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
-            PIP_Triggers=("_PIP_Trigger", "sum"),
+            Unique_Reviewers=("Reviewer", "nunique"),
         )
+        .sort_values("Average_Exam_Score", ascending=False)
     )
 
-    if selected_policy == "All Policy Groups":
-        if not policy_monthly.empty:
-            fig = px.line(
-                policy_monthly,
-                x="Month",
-                y="Average_Exam_Score",
-                color="Policy_Group",
-                markers=True,
-                category_orders={"Month": MONTH_ORDER},
-                title="Monthly Average Examination Score by Policy Group",
-            )
-            fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-            st.plotly_chart(chart_layout(fig, 450), width="stretch")
-
-        fig = px.bar(
-            policy_annual.sort_values("Average_Exam_Score"),
-            x="Average_Exam_Score",
-            y="Policy_Group",
-            orientation="h",
-            color="Policy_Group",
-            title="Average Examination Score by Policy Group",
-        )
-        fig.add_vline(x=90, line_dash="dash", line_color=AMBER)
-        fig.update_layout(showlegend=False, xaxis_title="Average score (%)")
-        st.plotly_chart(chart_layout(fig, 420), width="stretch")
-        st.dataframe(
-            policy_annual.round(2),
-            width="stretch",
-            hide_index=True,
-        )
-    else:
-        selected_policy_monthly = policy_monthly[
-            policy_monthly["Policy_Group"] == selected_policy
-        ]
-        selected_policy_annual = policy_annual[
-            policy_annual["Policy_Group"] == selected_policy
-        ]
-        if not selected_policy_monthly.empty:
-            fig = px.line(
-                selected_policy_monthly,
-                x="Month",
-                y="Average_Exam_Score",
-                markers=True,
-                title=f"{selected_policy}: Monthly Average Examination Score",
-                category_orders={"Month": MONTH_ORDER},
-                color_discrete_sequence=[PURPLE],
-            )
-            fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-            st.plotly_chart(chart_layout(fig, 390), width="stretch")
-        st.dataframe(
-            selected_policy_annual.round(2),
-            width="stretch",
-            hide_index=True,
-        )
-    dynamic_commentary(period_df, "Policy group performance", selected_month, period_df)
-
-# ------------------------------------------------------------
-# 04. INDIVIDUAL REVIEWER PERFORMANCE
-# ------------------------------------------------------------
-
-st.divider()
-st.header("04. Individual Reviewer Performance")
-
-if view_mode == "reviewer":
-    reviewer_all = period_df.sort_values("Month_Number").copy()
-    reviewer_selected = filtered_df.sort_values("Month_Number").copy()
-    reviewer_latest = latest_per_reviewer(reviewer_selected).iloc[0]
-
-    st.subheader(selected_reviewer)
-    st.caption(
-        f"{reviewer_latest['Enablement_Specialist']} | "
-        f"{reviewer_latest['Policy_Group']}"
+    fig_policy_rank = px.bar(
+        policy_annual.sort_values("Average_Exam_Score"),
+        x="Average_Exam_Score",
+        y="Policy_Group",
+        orientation="h",
+        color="Average_Exam_Score",
+        color_continuous_scale=["#D9D0F0", "#9184F5", "#4435F5"],
+        title="Average exam score by policy group",
+        text="Average_Exam_Score",
     )
-
-    r1, r2, r3, r4 = st.columns(4)
-    r1.metric(
-        "Average exam score",
-        pct(reviewer_selected["Monthly_Exam_Score_Percent"].mean()),
+    fig_policy_rank.update_traces(
+        texttemplate="%{text:.1f}%",
+        textposition="outside",
     )
-    r2.metric(
-        "Latest exam score",
-        pct(reviewer_latest["Monthly_Exam_Score_Percent"]),
+    fig_policy_rank.update_xaxes(
+        range=[0, 105],
+        title="Average Exam Score (%)",
     )
-    r3.metric(
-        "Basic certification",
-        str(reviewer_latest["Certification_Status"]),
-    )
-    r4.metric(
-        "Current authority",
-        "Active" if reviewer_latest["_Current_Authority"] else "Inactive",
-    )
-
-    if not reviewer_all.empty:
-        fig = px.line(
-            reviewer_all,
-            x="Month",
-            y="Monthly_Exam_Score_Percent",
-            markers=True,
-            title="Monthly Examination Score History",
-            category_orders={"Month": MONTH_ORDER},
-            color_discrete_sequence=[PURPLE],
-            hover_data=["Consecutive_Low_Scores", "Authority_Status_Change"],
-        )
-        fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-        fig.update_layout(yaxis_title="Exam score (%)", xaxis_title="")
-        st.plotly_chart(chart_layout(fig, 390), width="stretch")
-
-    reviewer_history_cols = [
-        "Month",
-        "Monthly_Exam_Score_Percent",
-        "Certification_Status",
-        "Certification_Attempts_To_Date",
-        "Initial_Authority_Achieved",
-        "Current_Authority_Active",
-        "Consecutive_Low_Scores",
-        "PIP_Trigger",
-        "PIP_Pending",
-        "Authority_Status_Change",
-    ]
-    st.dataframe(
-        reviewer_selected[reviewer_history_cols],
+    fig_policy_rank.update_yaxes(title="")
+    st.plotly_chart(
+        apply_plotly_theme(fig_policy_rank, height=390),
         width="stretch",
+    )
+
+    st.markdown("#### Policy group summary")
+    policy_display = policy_annual.copy()
+    policy_display["Average_Exam_Score"] = policy_display[
+        "Average_Exam_Score"
+    ].map(lambda x: format_percent(x))
+    policy_display = policy_display.rename(
+        columns={
+            "Policy_Group": "Policy Group",
+            "Average_Exam_Score": "Average Exam Score",
+            "Unique_Reviewers": "Reviewers Supported",
+        }
+    )
+    st.dataframe(
+        policy_display,
         hide_index=True,
+        width="stretch",
     )
-
-    dynamic_commentary(reviewer_selected, "Reviewer performance", selected_month, reviewer_all)
-
 else:
-    st.info(
-        "Select an individual reviewer in the filters to open the detailed reviewer view."
-    )
-
-# ------------------------------------------------------------
-# 05. BASIC CERTIFICATION
-# ------------------------------------------------------------
+    st.info("No policy records match the selected filters.")
 
 st.divider()
-st.header("05. Basic Certification")
 
-if view_mode == "reviewer":
-    cert_latest = latest_per_reviewer(filtered_df)
-    if not cert_latest.empty:
-        row = cert_latest.iloc[0]
-        st.metric("Basic certification", row["Certification_Status"])
-        st.caption(
-            f"First monthly score of 90% or above: {row['Certification_Month']}"
-        )
-        add_commentary(
-            "Reviewer certification",
-            [
-                "Basic Certification is permanent once the reviewer first achieves a monthly exam score of 90% or above.",
-                f"The reviewer first met the certification threshold in {row['Certification_Month']}.",
-            ],
-        )
-else:
-    cert_source = period_df.copy()
-    if selected_month != "All Months":
-        selected_month_number = MONTH_ORDER.index(selected_month) + 1
-        cert_source = cert_source[cert_source["Month_Number"] <= selected_month_number]
+# ------------------------------------------------------------
+# SECTION 04: INDIVIDUAL REVIEWER PROFILES
+# ------------------------------------------------------------
 
-    if not cert_source.empty:
-        cert_monthly = (
-            cert_source.groupby(["Month_Number", "Month"], as_index=False)
-            .agg(
-                New_Certifications=("_New_Certification", "sum"),
-                Cumulative_Certified=("Certification_Status", lambda x: 0),
-            )
-            .sort_values("Month_Number")
-        )
-        # Cumulative total is the number of unique reviewers whose first
-        # qualifying month is on or before each month in the selected population.
-        first_cert = (
-            cert_source[cert_source["_New_Certification"]]
-            .groupby("Reviewer")["Month_Number"].min()
-        )
-        cert_monthly["Cumulative_Certified"] = cert_monthly["Month_Number"].map(
-            lambda month_no: int((first_cert <= month_no).sum())
-        )
-        fig = go.Figure()
-        fig.add_trace(go.Bar(
-            x=cert_monthly["Month"],
-            y=cert_monthly["New_Certifications"],
-            name="New certifications",
-            marker_color=LAVENDER,
-        ))
-        fig.add_trace(go.Scatter(
-            x=cert_monthly["Month"],
-            y=cert_monthly["Cumulative_Certified"],
-            name="Cumulative certified reviewers",
+section_heading(
+    "Individual Reviewer Profiles",
+    "Review an individual's monthly exam history, certification and authority status. "
+    + filter_note,
+)
+
+reviewer_options = sorted(filtered_df["Reviewer"].dropna().unique().tolist())
+
+if reviewer_options:
+    profile_reviewer = st.selectbox(
+        "Select a reviewer profile",
+        reviewer_options,
+    )
+
+    reviewer_all = dashboard_df[
+        dashboard_df["Reviewer"] == profile_reviewer
+    ].sort_values("Month_Number").copy()
+
+    reviewer_selected = filtered_df[
+        filtered_df["Reviewer"] == profile_reviewer
+    ].sort_values("Month_Number").copy()
+
+    latest_profile = reviewer_all.iloc[-1]
+
+    prof1, prof2, prof3, prof4 = st.columns(4)
+    prof1.metric(
+        "Average exam score",
+        format_percent(safe_mean(reviewer_all["Monthly_Exam_Score_Percent"])),
+    )
+    prof2.metric(
+        "Basic certification",
+        latest_profile["Certification_Status"],
+    )
+    prof3.metric(
+        "Current authority",
+        "Active" if latest_profile["Current_Authority_Active"] else "Inactive",
+    )
+    prof4.metric(
+        "Months monitored",
+        f"{reviewer_all['Month'].nunique()}",
+    )
+
+    fig_profile = go.Figure()
+    fig_profile.add_trace(
+        go.Scatter(
+            x=reviewer_all["Month"],
+            y=reviewer_all["Monthly_Exam_Score_Percent"],
             mode="lines+markers",
+            name="Monthly Exam Score",
             line=dict(color=PURPLE, width=3),
-            yaxis="y2",
-        ))
-        fig.update_layout(
-            title="New Basic Certifications and Cumulative Certified Reviewers",
-            xaxis_title="",
-            yaxis=dict(title="New certifications", rangemode="tozero"),
-            yaxis2=dict(title="Cumulative certified reviewers", overlaying="y", side="right", rangemode="tozero"),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            marker=dict(size=8),
         )
-        st.plotly_chart(chart_layout(fig, 420), width="stretch")
-        st.dataframe(cert_monthly, width="stretch", hide_index=True)
-        latest_cert = latest_per_reviewer(cert_source)
-        total_certified = int(latest_cert["Certification_Status"].eq("Certified").sum())
-        add_commentary(
-            "Certification observations",
-            [
-                f"{total_certified} of {len(latest_cert)} reviewers in the selected population have achieved Basic Certification.",
-                "Certification is permanent. A later monthly score below 90% does not remove Basic Certification.",
-                "The monthly bars show first-time certifications only. The line shows the cumulative number of certified reviewers.",
-            ],
-        )
-    else:
-        render_empty("No certification records match the selected filters.")
-
-# ------------------------------------------------------------
-# 06. ACTIVE AUTHORITY RETENTION
-# ------------------------------------------------------------
-
-st.divider()
-st.header("06. Active Authority Retention")
-
-if view_mode == "reviewer":
-    authority_period = (
-        reviewer_selected if selected_month != "All Months" else reviewer_all
     )
-    authority_history = authority_period[
+    fig_profile.add_hline(
+        y=90,
+        line_dash="dash",
+        line_color=AMBER,
+        annotation_text="90% authority retention threshold",
+    )
+    fig_profile.add_hline(
+        y=95,
+        line_dash="dot",
+        line_color=GREEN,
+        annotation_text="95% authority achievement threshold",
+    )
+    fig_profile.update_yaxes(
+        range=[60, 100],
+        title="Monthly Exam Score (%)",
+    )
+    add_month_axis(fig_profile)
+    st.plotly_chart(
+        apply_plotly_theme(fig_profile),
+        width="stretch",
+    )
+
+    st.markdown("#### Monthly reviewer history")
+    profile_history = reviewer_all[
         [
             "Month",
             "Monthly_Exam_Score_Percent",
-            "Initial_Authority_Achieved",
+            "Certification_Status",
+            "Certification_Month",
             "Current_Authority_Active",
             "Authority_Status_Change",
+            "Consecutive_Low_Scores",
+            "PIP_Trigger",
         ]
     ].copy()
-    st.dataframe(authority_history, width="stretch", hide_index=True)
-    add_commentary(
-        "Reviewer authority history",
-        [
-            "A certified reviewer gains or regains authority at 95% or above.",
-            "Once authority is active, a monthly score of 90% or above retains it. A score below 90% removes it immediately.",
-            f"Latest authority status: {'Active' if reviewer_latest['_Current_Authority'] else 'Inactive'}.",
-        ],
+
+    profile_history = profile_history.rename(
+        columns={
+            "Month": "Month",
+            "Monthly_Exam_Score_Percent": "Monthly Exam Score (%)",
+            "Certification_Status": "Basic Certification",
+            "Certification_Month": "Certification Achieved",
+            "Current_Authority_Active": "Active Authority",
+            "Authority_Status_Change": "Authority Status Change",
+            "Consecutive_Low_Scores": "Consecutive Scores Below 90%",
+            "PIP_Trigger": "PIP Triggered",
+        }
     )
-else:
-    authority_view = period_df.copy()
-    if selected_month != "All Months":
-        authority_view = authority_view[
-            authority_view["Month"] == selected_month
+    profile_history["Monthly Exam Score (%)"] = profile_history[
+        "Monthly Exam Score (%)"
+    ].map(lambda x: format_percent(x))
+    profile_history["Active Authority"] = profile_history[
+        "Active Authority"
+    ].map(lambda x: "Active" if x else "Inactive")
+    profile_history["PIP Triggered"] = profile_history[
+        "PIP Triggered"
+    ].map(lambda x: "Yes" if x else "No")
+    st.dataframe(
+        profile_history,
+        hide_index=True,
+        width="stretch",
+    )
+
+    reviewer_pips = filtered_pip_df[
+        filtered_pip_df["Reviewer"] == profile_reviewer
+    ].copy()
+
+    st.markdown("#### PIP history")
+    if reviewer_pips.empty:
+        st.info("No PIP records are available for this reviewer in the selected period.")
+    else:
+        pip_columns = [
+            column for column in [
+                "PIP_ID",
+                "PIP_Start_Month",
+                "Total_Assessment_Attempts",
+                "First_Assessment_Score",
+                "Final_Assessment_Score",
+                "PIP_Status",
+                "Authority_Outcome",
+                "Repeat_PIP",
+            ]
+            if column in reviewer_pips.columns
         ]
-    authority_monthly = (
-        authority_view.groupby(["Month_Number", "Month"], as_index=False)
+        st.dataframe(
+            reviewer_pips[pip_columns],
+            hide_index=True,
+            width="stretch",
+        )
+
+        reviewer_weekly = filtered_weekly_pip_df[
+            filtered_weekly_pip_df["Reviewer"] == profile_reviewer
+        ].copy()
+
+        if not reviewer_weekly.empty:
+            st.markdown("#### Weekly PIP assessments")
+            weekly_columns = [
+                column for column in [
+                    "PIP_ID",
+                    "Assessment_Week",
+                    "Attempt_Number",
+                    "Assessment_Score_Percent",
+                    "Assessment_Outcome",
+                    "PIP_Final_Status",
+                ]
+                if column in reviewer_weekly.columns
+            ]
+            st.dataframe(
+                reviewer_weekly[weekly_columns],
+                hide_index=True,
+                width="stretch",
+            )
+else:
+    st.info("No reviewer profiles match the selected filters.")
+
+st.divider()
+
+# ------------------------------------------------------------
+# SECTION 05: BASIC CERTIFICATION AND AUTHORITY
+# ------------------------------------------------------------
+
+section_heading(
+    "Basic Certification and Authority",
+    "Basic Certification is permanent after the first monthly exam score of at least 90%. "
+    "Authority is separate and can be lost or regained. " + filter_note,
+)
+
+cert_source = filtered_df.copy()
+
+if not cert_source.empty:
+    new_certifications = (
+        cert_source.groupby(["Month_Number", "Month"], as_index=False)
         .agg(
-            Reviewers_Monitored=("Reviewer", "nunique"),
-            Initial_Authority_Achievements=("_Initial_Authority", "sum"),
-            Active_Authority_Reviewers=("_Current_Authority", "sum"),
-            Authority_Losses=(
-                "Authority_Status_Change",
-                lambda x: x.eq("Authority Lost After Monthly Score Below 90%").sum(),
-            ),
-            Monthly_Exam_Regains=(
-                "Authority_Status_Change",
-                lambda x: x.eq("Authority Regained Through Monthly Exam").sum(),
-            ),
+            New_Certifications=("_New_Certification", "sum"),
         )
         .sort_values("Month_Number")
     )
-    authority_monthly["Active_Authority_Rate"] = (
-        authority_monthly["Active_Authority_Reviewers"]
-        / authority_monthly["Reviewers_Monitored"].replace(0, np.nan)
-        * 100
-    )
-    if not authority_monthly.empty:
-        fig = px.line(
-            authority_monthly,
-            x="Month",
-            y="Active_Authority_Rate",
-            markers=True,
-            title="Monthly Active Authority Retention",
-            category_orders={"Month": MONTH_ORDER},
-            color_discrete_sequence=[PURPLE],
-        )
-        fig.add_hline(y=90, line_dash="dash", line_color=AMBER)
-        st.plotly_chart(chart_layout(fig, 400), width="stretch")
-        st.dataframe(authority_monthly.round(2), width="stretch", hide_index=True)
-    add_commentary(
-        "Authority rules",
-        [
-            "A certified reviewer needs 95% or above to gain authority for the first time or regain it after a loss.",
-            "An authority holder retains authority with a monthly score of 90% or above.",
-            "A monthly score below 90% causes immediate authority loss. PIP entry does not cause a second loss event because authority is already inactive.",
-            "Passing a PIP does not automatically restore authority. A subsequent monthly score of 95% or above is required.",
-        ],
+
+    first_cert_month = (
+        dashboard_df[dashboard_df["_New_Certification"]]
+        .groupby("Reviewer")["Month_Number"]
+        .min()
     )
 
-# ------------------------------------------------------------
-# 07. PIP MANAGEMENT
-# ------------------------------------------------------------
+    selected_reviewer_count = cert_source["Reviewer"].nunique()
+    cumulative_certifications = []
+    for month_number in sorted(cert_source["Month_Number"].dropna().unique()):
+        cumulative_certifications.append(
+            {
+                "Month_Number": month_number,
+                "Month": MONTH_ORDER[int(month_number) - 1],
+                "Cumulative_Certified": int(
+                    first_cert_month[
+                        first_cert_month.index.isin(cert_source["Reviewer"].unique())
+                    ].le(month_number).sum()
+                ),
+            }
+        )
+
+    cumulative_cert_df = pd.DataFrame(cumulative_certifications)
+
+    cert_col1, cert_col2 = st.columns(2)
+
+    with cert_col1:
+        fig_new_cert = px.bar(
+            new_certifications,
+            x="Month",
+            y="New_Certifications",
+            title="New Basic Certifications achieved each month",
+            text="New_Certifications",
+            color_discrete_sequence=[PERIWINKLE],
+        )
+        fig_new_cert.update_traces(textposition="outside")
+        fig_new_cert.update_yaxes(title="Number of new certifications")
+        add_month_axis(fig_new_cert)
+        st.plotly_chart(
+            apply_plotly_theme(fig_new_cert),
+            width="stretch",
+        )
+
+    with cert_col2:
+        fig_cumulative_cert = px.line(
+            cumulative_cert_df,
+            x="Month",
+            y="Cumulative_Certified",
+            markers=True,
+            title="Cumulative number of certified reviewers",
+        )
+        fig_cumulative_cert.update_traces(
+            line=dict(color=PURPLE, width=3),
+            marker=dict(size=8),
+        )
+        fig_cumulative_cert.update_yaxes(
+            title="Number of certified reviewers",
+            rangemode="tozero",
+        )
+        add_month_axis(fig_cumulative_cert)
+        st.plotly_chart(
+            apply_plotly_theme(fig_cumulative_cert),
+            width="stretch",
+        )
+
+    authority_monthly = (
+        cert_source.groupby(["Month_Number", "Month"], as_index=False)
+        .agg(
+            Active_Authority_Rate=("Current_Authority_Active", "mean"),
+            Active_Authority_Count=("Current_Authority_Active", "sum"),
+            Reviewer_Count=("Reviewer", "nunique"),
+        )
+        .sort_values("Month_Number")
+    )
+
+    fig_authority = px.line(
+        authority_monthly,
+        x="Month",
+        y="Active_Authority_Rate",
+        markers=True,
+        title="Monthly active authority rate",
+    )
+    fig_authority.update_traces(
+        line=dict(color=GREEN, width=3),
+        marker=dict(size=8),
+    )
+    fig_authority.update_yaxes(
+        tickformat=".0%",
+        range=[0, 1],
+        title="Reviewers with active authority (%)",
+    )
+    add_month_axis(fig_authority)
+    st.plotly_chart(
+        apply_plotly_theme(fig_authority),
+        width="stretch",
+    )
+
+    show_insight(
+        "Certification is achieved once, on the first monthly exam score of at least 90%. "
+        "A later score below 90% does not remove Basic Certification. Initial authority "
+        "requires a score of at least 95% after certification. Once authority is active, "
+        "a monthly score of at least 90% retains it. A score below 90% removes authority. "
+        "After authority is lost, a subsequent score of at least 95% is required to regain it."
+    )
+else:
+    st.info("No certification or authority records match the selected filters.")
 
 st.divider()
-st.header("07. Performance Improvement Plan (PIP) Management")
 
-st.caption(
-    "PIP cases are taken from PIP Analysis. Individual assessment attempts and scores "
-    "are taken from Weekly PIP Assessments. Monthly examination scores are not used as "
-    "substitutes for PIP assessment scores."
+# ------------------------------------------------------------
+# SECTION 06: REVIEWER MANAGEMENT ATTENTION
+# ------------------------------------------------------------
+
+section_heading(
+    "Reviewer Management Attention",
+    "Identify reviewers who may need follow-up based on their latest monthly result, "
+    "current authority and the latest PIP assessment outcome. " + filter_note,
 )
 
-if pip_filtered.empty:
-    render_empty("No PIP cases match the selected filters.")
-else:
-    pip_total = pip_filtered["PIP_ID"].nunique()
-    pip_success = int(pip_filtered["PIP_Status"].eq("Successful").sum())
-    pip_failed = int(pip_filtered["PIP_Status"].eq("Failed").sum())
-    pip_repeat = int(pip_filtered["Repeat_PIP"].sum())
+management_source = filtered_df.sort_values(
+    ["Reviewer", "Month_Number"]
+).copy()
 
-    pending_source = dashboard_df[
-        (dashboard_df["Year"] == selected_year)
-        & dashboard_df["PIP_ID"].notna()
-        & dashboard_df["PIP_ID"].astype(str).str.strip().ne("")
-    ].copy()
-    if selected_specialist != "All Specialists":
-        pending_source = pending_source[
-            pending_source["Enablement_Specialist"] == selected_specialist
-        ]
-    if selected_policy != "All Policy Groups":
-        pending_source = pending_source[
-            pending_source["Policy_Group"] == selected_policy
-        ]
-    if selected_reviewer != "All Reviewers":
-        pending_source = pending_source[
-            pending_source["Reviewer"] == selected_reviewer
-        ]
-    if selected_month != "All Months":
-        pending_month_number = MONTH_ORDER.index(selected_month) + 1
-        pending_source = pending_source[
-            pending_source["Month_Number"] <= pending_month_number
-        ]
+if not management_source.empty:
+    latest_management = management_source.groupby(
+        "Reviewer", as_index=False
+    ).tail(1).copy()
 
-    latest_monthly_pip_state = (
-        pending_source.sort_values("Month_Number")
-        .drop_duplicates("PIP_ID", keep="last")
-        [["PIP_ID", "PIP_Pending"]]
-        .rename(columns={"PIP_Pending": "Latest_Monthly_PIP_Pending_Flag"})
-    )
-    pip_display = pip_filtered.merge(
-        latest_monthly_pip_state, on="PIP_ID", how="left"
-    )
-    pending_flag_cases = int(
-        pip_display["Latest_Monthly_PIP_Pending_Flag"].fillna(False).sum()
-    )
-
-    p1, p2, p3, p4, p5 = st.columns(5)
-    p1.metric("PIP cases", pip_total)
-    p2.metric("Successful PIPs", pip_success, pct(safe_rate(pip_success, pip_total)))
-    p3.metric("Failed PIPs", pip_failed, pct(safe_rate(pip_failed, pip_total)))
-    p4.metric("Repeat PIPs", pip_repeat)
-    p5.metric("Latest monthly pending flag", pending_flag_cases)
-
-    attempt_summary = (
-        weekly_filtered.groupby("Attempt_Number", as_index=False)
-        .agg(
-            Assessment_Records=("PIP_ID", "size"),
-            Successful_Assessments=(
-                "Assessment_Outcome",
-                lambda x: x.eq("Successful").sum(),
-            ),
-            Unsuccessful_Assessments=(
-                "Assessment_Outcome",
-                lambda x: x.eq("Unsuccessful").sum(),
-            ),
-        )
-        .sort_values("Attempt_Number")
-    )
-    if not attempt_summary.empty:
-        attempt_summary["Success_Rate"] = (
-            attempt_summary["Successful_Assessments"]
-            / attempt_summary["Assessment_Records"] * 100
-        )
-        fig = px.bar(
-            attempt_summary,
-            x="Attempt_Number",
-            y=["Successful_Assessments", "Unsuccessful_Assessments"],
-            barmode="stack",
-            title="PIP Assessment Outcomes by Attempt",
-            color_discrete_map={
-                "Successful_Assessments": PURPLE,
-                "Unsuccessful_Assessments": LAVENDER,
-            },
-        )
-        st.plotly_chart(chart_layout(fig, 380), width="stretch")
-        st.dataframe(
-            attempt_summary.round(2),
-            width="stretch",
-            hide_index=True,
-        )
-
-    pip_by_specialist = (
-        pip_filtered.groupby(
-            ["Enablement_Specialist", "Policy_Group"], as_index=False
-        )
-        .agg(
-            PIP_Cases=("PIP_ID", "nunique"),
-            Successful=("PIP_Status", lambda x: x.eq("Successful").sum()),
-            Failed=("PIP_Status", lambda x: x.eq("Failed").sum()),
-        )
-    )
-    if not pip_by_specialist.empty:
-        st.subheader("PIP Outcomes by Enablement Specialist and Policy Group")
-        fig = px.bar(
-            pip_by_specialist,
-            x="Enablement_Specialist",
-            y=["Successful", "Failed"],
-            barmode="stack",
-            color_discrete_map={"Successful": PURPLE, "Failed": RED},
-            hover_data=["Policy_Group", "PIP_Cases"],
-            title="Successful and Failed PIP Cases by Specialist",
-        )
-        st.plotly_chart(chart_layout(fig, 380), width="stretch")
-        st.dataframe(
-            pip_by_specialist,
-            width="stretch",
-            hide_index=True,
-        )
-
-    # PIP pending status is calculated from the first three weekly assessment
-    # attempts and reflected on monthly rows carrying the matching PIP ID.
-    pip_detail = pip_display[
+    latest_management["Management_Flag"] = np.select(
         [
+            latest_management["Monthly_Exam_Score_Percent"] < 90,
+            ~latest_management["Current_Authority_Active"],
+        ],
+        [
+            "Latest monthly score below 90%",
+            "Authority inactive",
+        ],
+        default="No current flag",
+    )
+
+    # For each PIP, use the latest recorded assessment attempt.
+    latest_pip_attempt = (
+        filtered_weekly_pip_df.sort_values(
+            ["PIP_ID", "Attempt_Number", "Assessment_Week"]
+        )
+        .groupby("PIP_ID", as_index=False)
+        .tail(1)
+        .copy()
+    )
+
+    unsuccessful_latest_pips = latest_pip_attempt[
+        latest_pip_attempt["Assessment_Outcome"] == "Unsuccessful"
+    ]["PIP_ID"].unique()
+
+    latest_management["Latest_PIP_Assessment_Unsuccessful"] = (
+        latest_management["PIP_ID"].isin(unsuccessful_latest_pips)
+    )
+
+    latest_management.loc[
+        latest_management["Latest_PIP_Assessment_Unsuccessful"],
+        "Management_Flag",
+    ] = "Latest recorded PIP assessment unsuccessful"
+
+    management_display = latest_management[
+        [
+            "Reviewer",
+            "Enablement_Specialist",
+            "Policy_Group",
+            "Month",
+            "Monthly_Exam_Score_Percent",
+            "Certification_Status",
+            "Current_Authority_Active",
+            "Consecutive_Low_Scores",
+            "PIP_ID",
+            "Management_Flag",
+        ]
+    ].copy()
+
+    management_display = management_display.rename(
+        columns={
+            "Reviewer": "Reviewer",
+            "Enablement_Specialist": "Enablement Specialist",
+            "Policy_Group": "Policy Group",
+            "Month": "Latest Month",
+            "Monthly_Exam_Score_Percent": "Latest Exam Score (%)",
+            "Certification_Status": "Basic Certification",
+            "Current_Authority_Active": "Active Authority",
+            "Consecutive_Low_Scores": "Consecutive Scores Below 90%",
+            "PIP_ID": "PIP ID",
+            "Management_Flag": "Management Flag",
+        }
+    )
+    management_display["Latest Exam Score (%)"] = management_display[
+        "Latest Exam Score (%)"
+    ].map(lambda x: format_percent(x))
+    management_display["Active Authority"] = management_display[
+        "Active Authority"
+    ].map(lambda x: "Active" if x else "Inactive")
+
+    st.dataframe(
+        management_display.sort_values(
+            ["Management Flag", "Latest Exam Score (%)"]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+
+    flag_counts = (
+        latest_management["Management_Flag"]
+        .value_counts()
+        .rename_axis("Management Flag")
+        .reset_index(name="Reviewers")
+    )
+    st.markdown("#### Management flag summary")
+    st.dataframe(
+        flag_counts,
+        hide_index=True,
+        width="stretch",
+    )
+else:
+    st.info("No reviewer records match the selected filters.")
+
+st.divider()
+
+# ------------------------------------------------------------
+# SECTION 07: PIP ANALYSIS
+# ------------------------------------------------------------
+
+section_heading(
+    "Performance Improvement Plan (PIP) Analysis",
+    "Explore PIP outcomes, repeat PIPs and weekly assessment performance. "
+    + filter_note,
+)
+
+if not filtered_pip_df.empty:
+    pip_total = filtered_pip_df["PIP_ID"].nunique()
+    pip_success = (
+        filtered_pip_df["PIP_Status"].astype(str).str.lower().str.contains("success").sum()
+    )
+    pip_failed = (
+        filtered_pip_df["PIP_Status"].astype(str).str.lower().str.contains("fail").sum()
+    )
+    repeat_pips = filtered_pip_df["Repeat_PIP"].sum()
+
+    pip1, pip2, pip3, pip4 = st.columns(4)
+    pip1.metric("PIPs", f"{pip_total:,}")
+    pip2.metric("Successful PIPs", f"{int(pip_success):,}")
+    pip3.metric("Failed PIPs", f"{int(pip_failed):,}")
+    pip4.metric("Repeat PIPs", f"{int(repeat_pips):,}")
+
+    pip_col1, pip_col2 = st.columns(2)
+
+    with pip_col1:
+        pip_status_counts = (
+            filtered_pip_df["PIP_Status"]
+            .fillna("Not recorded")
+            .value_counts()
+            .rename_axis("PIP Status")
+            .reset_index(name="PIPs")
+        )
+        fig_pip_status = px.pie(
+            pip_status_counts,
+            names="PIP Status",
+            values="PIPs",
+            hole=0.55,
+            title="PIP outcomes",
+            color_discrete_sequence=[GREEN, RED, PERIWINKLE, PEACH],
+        )
+        st.plotly_chart(
+            apply_plotly_theme(fig_pip_status),
+            width="stretch",
+        )
+
+    with pip_col2:
+        repeat_counts = (
+            filtered_pip_df["Repeat_PIP"]
+            .map({True: "Repeat PIP", False: "First PIP"})
+            .value_counts()
+            .rename_axis("PIP Type")
+            .reset_index(name="PIPs")
+        )
+        fig_repeat = px.bar(
+            repeat_counts,
+            x="PIP Type",
+            y="PIPs",
+            color="PIP Type",
+            color_discrete_map={
+                "First PIP": PERIWINKLE,
+                "Repeat PIP": PEACH,
+            },
+            title="First versus repeat PIPs",
+            text="PIPs",
+        )
+        fig_repeat.update_traces(textposition="outside")
+        st.plotly_chart(
+            apply_plotly_theme(fig_repeat),
+            width="stretch",
+        )
+
+    st.markdown("#### PIP records")
+    pip_display_columns = [
+        column for column in [
             "PIP_ID",
             "Reviewer",
             "Enablement_Specialist",
             "Policy_Group",
-            "First_Low_Month",
-            "Trigger_Month",
             "PIP_Start_Month",
-            "Repeat_PIP",
             "Total_Assessment_Attempts",
             "First_Assessment_Score",
             "Final_Assessment_Score",
+            "Successful_Assessment_Count",
             "PIP_Status",
-            "Latest_Monthly_PIP_Pending_Flag",
             "Authority_Outcome",
-            "Monthly_Exam_Record_Available",
+            "Repeat_PIP",
         ]
-    ].copy()
-    st.subheader("PIP Case Register")
+        if column in filtered_pip_df.columns
+    ]
     st.dataframe(
-        pip_detail.sort_values(["PIP_Start_Month", "Reviewer"]),
-        width="stretch",
+        filtered_pip_df[pip_display_columns],
         hide_index=True,
+        width="stretch",
     )
 
-    st.subheader("Individual PIP Assessment Records")
-    if not weekly_filtered.empty:
-        assessment_detail = weekly_filtered[
-            [
-                "PIP_ID",
-                "Reviewer",
-                "Enablement_Specialist",
-                "Policy_Group",
-                "Assessment_Week",
-                "Attempt_Number",
-                "Assessment_Score_Percent",
-                "Assessment_Outcome",
-                "PIP_Final_Status",
-            ]
-        ].sort_values(["Reviewer", "PIP_ID", "Attempt_Number"])
-        st.dataframe(
-            assessment_detail,
+    if not filtered_weekly_pip_df.empty:
+        st.markdown("#### Weekly PIP assessment attempts")
+
+        weekly_attempt_summary = (
+            filtered_weekly_pip_df.groupby("Attempt_Number", as_index=False)
+            .agg(
+                Average_Assessment_Score=("Assessment_Score_Percent", "mean"),
+                Assessment_Count=("PIP_ID", "count"),
+            )
+            .sort_values("Attempt_Number")
+        )
+
+        fig_weekly_attempts = px.bar(
+            weekly_attempt_summary,
+            x="Attempt_Number",
+            y="Average_Assessment_Score",
+            text="Average_Assessment_Score",
+            title="Average score by PIP assessment attempt",
+            color_discrete_sequence=[PERIWINKLE],
+        )
+        fig_weekly_attempts.update_traces(
+            texttemplate="%{text:.1f}%",
+            textposition="outside",
+        )
+        fig_weekly_attempts.add_hline(
+            y=95,
+            line_dash="dash",
+            line_color=GREEN,
+            annotation_text="PIP pass threshold: above 95%",
+        )
+        fig_weekly_attempts.update_yaxes(
+            range=[0, 110],
+            title="Average Assessment Score (%)",
+        )
+        st.plotly_chart(
+            apply_plotly_theme(fig_weekly_attempts),
             width="stretch",
-            hide_index=True,
-        )
-    else:
-        render_empty("No individual assessment records match the selected PIP cases.")
-
-    add_commentary(
-        "PIP management observations",
-        [
-            f"{pip_total} PIP cases are included in the selected filter context.",
-            f"{pip_success} cases are recorded as successful and {pip_failed} as failed.",
-            f"{pip_repeat} cases are marked as repeat PIPs.",
-            "A PIP assessment passes only when its score is above 95%. A score of exactly 95% is unsuccessful.",
-            "A reviewer entering a PIP has already lost authority because their monthly live-queue performance has fallen below 90%.",
-            "Passing a PIP does not automatically restore authority. The reviewer must subsequently achieve 95% or above in a monthly exam.",
-        ],
-    )
-
-# ------------------------------------------------------------
-# 08. TRAINING EFFECTIVENESS AND AI COACHING
-# ------------------------------------------------------------
-
-st.divider()
-st.header("08. Training Effectiveness and AI Coaching")
-
-coaching_view = (
-    filtered_df if selected_month != "All Months" else period_df
-).copy()
-coaching_view["Coaching_Group"] = np.where(
-    coaching_view["_AI_Coaching"],
-    "After coaching tool implementation",
-    "Before coaching tool implementation",
-)
-coaching_summary = (
-    coaching_view.groupby("Coaching_Group", as_index=False)
-    .agg(
-        Reviewer_Months=("Reviewer", "size"),
-        Reviewers=("Reviewer", "nunique"),
-        Average_Exam_Score=("Monthly_Exam_Score_Percent", "mean"),
-    )
-)
-
-if not coaching_summary.empty:
-    fig = px.bar(
-        coaching_summary,
-        x="Coaching_Group",
-        y="Average_Exam_Score",
-        text_auto=".2f",
-        color="Coaching_Group",
-        color_discrete_map={
-            "Before coaching tool implementation": LAVENDER,
-            "After coaching tool implementation": PURPLE,
-        },
-        title="Average Examination Score Before and After Coaching Tool Implementation",
-    )
-    fig.update_layout(
-        showlegend=False,
-        yaxis_title="Average exam score (%)",
-        xaxis_title="",
-    )
-    st.plotly_chart(chart_layout(fig, 390), width="stretch")
-    st.dataframe(
-        coaching_summary.round(2),
-        width="stretch",
-        hide_index=True,
-    )
-
-    before = coaching_view.loc[
-        ~coaching_view["_AI_Coaching"], "Monthly_Exam_Score_Percent"
-    ].mean()
-    after = coaching_view.loc[
-        coaching_view["_AI_Coaching"], "Monthly_Exam_Score_Percent"
-    ].mean()
-    if pd.notna(before) and pd.notna(after):
-        change = after - before
-        add_commentary(
-            "Coaching comparison in the selected filters",
-            [
-                f"Average score before implementation: {before:.2f}%.",
-                f"Average score after coaching tool implementation: {after:.2f}%.",
-                f"Observed difference: {change:+.2f} percentage points.",
-                "This filtered descriptive comparison is not, by itself, a causal estimate. Refer to the validated statistical analysis below for inferential findings.",
-            ],
         )
 
-# ------------------------------------------------------------
-# 09. STATISTICAL FINDINGS
-# ------------------------------------------------------------
-
-st.divider()
-st.header("09. Statistical Findings")
-
-st.caption(
-    "The following results are the validated findings recorded in the supplied "
-    "applied-statistics work. They are shown independently of interactive filters."
-)
-
-st.dataframe(
-    pd.DataFrame(VALIDATED_STATISTICS),
-    width="stretch",
-    hide_index=True,
-)
-
-with st.expander("Statistical interpretation and limitations"):
-    st.write(
-        "The paired before-and-after result indicates an average improvement of "
-        "4.63 percentage points among the 64 paired observations, with p < 0.001 "
-        "and a large effect size (d = 1.215). This supports a statistically significant "
-        "difference in the paired sample, but does not by itself establish that the "
-        "coaching tool alone caused the improvement."
-    )
-    st.write(
-        "The Kruskal-Wallis and Mann-Whitney results are not statistically significant "
-        "at the conventional 0.05 level. The Spearman result is statistically significant "
-        "but represents a weak negative association."
-    )
-
-# ------------------------------------------------------------
-# 10. MANAGEMENT INSIGHTS
-# ------------------------------------------------------------
-
-st.divider()
-st.header("10. Management Insights and Commentary")
-
-st.caption(
-    "Flags below are transparent data indicators. They are not automated performance "
-    "decisions and should be interpreted alongside reviewer context."
-)
-
-flag_source = filtered_df if selected_month != "All Months" else period_df
-flag_population = latest_per_reviewer(flag_source).copy()
-if flag_population.empty:
-    render_empty("No reviewer records are available for management insights.")
-else:
-    # Latest recorded monthly score and current authority status in selected period.
-    flag_population["Low_Latest_Exam"] = (
-        flag_population["Monthly_Exam_Score_Percent"] < 90
-    )
-    flag_population["Authority_Inactive"] = (
-        ~flag_population["_Current_Authority"]
-    )
-
-    # For each PIP case, use its latest recorded assessment attempt.
-    if not weekly_filtered.empty:
-        latest_pip_attempt = (
-            weekly_filtered.sort_values(["PIP_ID", "Attempt_Number"])
-            .drop_duplicates("PIP_ID", keep="last")
-        )
-        latest_unsuccessful_reviewers = set(
-            latest_pip_attempt.loc[
-                latest_pip_attempt["Assessment_Outcome"].eq("Unsuccessful"),
-                "Reviewer",
-            ].tolist()
-        )
-    else:
-        latest_unsuccessful_reviewers = set()
-
-    flag_population["Latest_PIP_Attempt_Unsuccessful"] = (
-        flag_population["Reviewer"].isin(latest_unsuccessful_reviewers)
-    )
-
-    flag_population["Management_Indicators"] = flag_population.apply(
-        lambda row: "; ".join(
-            [
-                label
-                for condition, label in [
-                    (row["Low_Latest_Exam"], "Latest exam below 90%"),
-                    (row["Authority_Inactive"], "Authority inactive"),
-                    (
-                        row["Latest_PIP_Attempt_Unsuccessful"],
-                        "Latest PIP assessment unsuccessful",
-                    ),
+        st.dataframe(
+            filtered_weekly_pip_df[
+                [
+                    "PIP_ID",
+                    "Reviewer",
+                    "Assessment_Week",
+                    "Attempt_Number",
+                    "Assessment_Score_Percent",
+                    "Assessment_Outcome",
+                    "PIP_Final_Status",
                 ]
-                if condition
-            ]
-        ),
-        axis=1,
-    )
+            ],
+            hide_index=True,
+            width="stretch",
+        )
+else:
+    st.info("No PIP records match the selected filters.")
 
-    flag_population["Indicator_Count"] = (
-        flag_population[
-            [
-                "Low_Latest_Exam",
-                "Authority_Inactive",
-                "Latest_PIP_Attempt_Unsuccessful",
-            ]
-        ]
-        .sum(axis=1)
-    )
+st.divider()
 
-    flag_population["Management_Status"] = np.select(
-        [
-            flag_population["Indicator_Count"] >= 2,
-            flag_population["Indicator_Count"] == 1,
-        ],
-        ["Medium", "Review"],
-        default="No Flag",
-    )
+# ------------------------------------------------------------
+# SECTION 08: DATA EXPLORATION
+# ------------------------------------------------------------
 
-    # The validated flag logic has no separate High trigger.
-    high_count = 0
-    medium_count = int((flag_population["Indicator_Count"] >= 2).sum())
-    review_count = int((flag_population["Indicator_Count"] == 1).sum())
-    no_flag_count = int((flag_population["Indicator_Count"] == 0).sum())
+section_heading(
+    "Data Exploration",
+    "Explore the underlying monthly reviewer records and the available variables. "
+    + filter_note,
+)
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("High", high_count)
-    m2.metric("Medium", medium_count)
-    m3.metric("Review", review_count)
-    m4.metric("No Flag", no_flag_count)
+explore_tab1, explore_tab2, explore_tab3 = st.tabs(
+    ["Monthly Records", "Reviewer Summary", "Data Dictionary"]
+)
 
-    flag_table = flag_population[
-        [
+with explore_tab1:
+    st.markdown("#### Monthly reviewer records")
+    explore_columns = [
+        column for column in [
+            "Year",
+            "Month",
             "Reviewer",
             "Enablement_Specialist",
             "Policy_Group",
-            "Month",
             "Monthly_Exam_Score_Percent",
+            "AI_Coaching_Active",
+            "Certification_Status",
+            "Certification_Month",
+            "Initial_Authority_Achieved",
             "Current_Authority_Active",
-            "Management_Indicators",
-            "Management_Status",
+            "Consecutive_Low_Scores",
+            "PIP_Trigger",
+            "PIP_ID",
+            "Authority_Status_Change",
         ]
-    ].rename(
-        columns={
-            "Enablement_Specialist": "Enablement Specialist",
-            "Policy_Group": "Policy Group",
-            "Monthly_Exam_Score_Percent": "Latest exam score (%)",
-            "Current_Authority_Active": "Authority active",
-        }
-    )
-
+        if column in filtered_df.columns
+    ]
+    explore_display = filtered_df[explore_columns].copy()
+    if "Monthly_Exam_Score_Percent" in explore_display.columns:
+        explore_display["Monthly_Exam_Score_Percent"] = explore_display[
+            "Monthly_Exam_Score_Percent"
+        ].map(lambda x: format_percent(x))
     st.dataframe(
-        flag_table.sort_values(
-            ["Management_Status", "Reviewer"],
-            ascending=[True, True],
-        ),
-        width="stretch",
+        explore_display,
         hide_index=True,
+        width="stretch",
     )
 
-    add_commentary(
-        "Management interpretation",
-        [
-            f"{medium_count} reviewers have two or more indicators and are classified Medium.",
-            f"{review_count} reviewers have one indicator and are classified Review.",
-            f"{no_flag_count} reviewers have none of the three indicators and are classified No Flag.",
-            "No separate High trigger was defined in the validated flag logic, so the High category is zero.",
-            "The indicators are: latest monthly examination score below 90%, inactive authority, and an unsuccessful latest recorded PIP assessment for a PIP included in the selected filter context.",
-            "A reviewer with no current indicator is not necessarily risk-free. Reviewers should still be assessed using the full performance history and operational context.",
-        ],
+with explore_tab2:
+    st.markdown("#### Reviewer-level summary")
+    st.dataframe(
+        reviewer_summary,
+        hide_index=True,
+        width="stretch",
     )
 
-# ------------------------------------------------------------
-# DATA QUALITY AND DEFINITIONS
-# ------------------------------------------------------------
+with explore_tab3:
+    if "Data Dictionary" in workbook:
+        dictionary_df = workbook["Data Dictionary"].copy()
+        st.dataframe(
+            dictionary_df,
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.info("The workbook does not contain a Data Dictionary worksheet.")
 
 st.divider()
-with st.expander("Data definitions, validation and limitations"):
-    st.markdown(
-        """
-        **Source worksheets**
-        - Monthly reviewer performance: January to December.
-        - PIP case-level status: PIP Analysis.
-        - Individual assessment attempts and scores: Weekly PIP Assessments.
-        - Monthly authority trend: Authority Retention.
-        - Annual and specialist/policy summaries: Annual Overview, Specialist Monthly,
-          Specialist Yearly, Policy Monthly, Policy Yearly and Reviewer Annual Summary.
 
-        **Operational thresholds**
-        - Basic certification threshold: 90% or above, as defined in the project rules.
-        - PIP trigger: two consecutive monthly examination scores below 90%.
-        - PIP assessment pass: strictly above 95%.
-        - Maximum PIP assessment attempts: three.
+# ------------------------------------------------------------
+# SECTION 09: APPLIED STATISTICAL FINDINGS
+# ------------------------------------------------------------
 
-        **Important interpretation**
-        - Monthly examination scores and PIP assessment scores are separate measures.
-        - PIP case identifiers and reviewer assignments come from PIP Analysis. Assessment outcomes are recalculated from Weekly PIP Assessments using the strict above-95% pass rule and three-attempt maximum.
-        - Certification and authority are calculated dynamically from the full chronological monthly examination history. The source workbook and monthly scores are not changed.
-        - Two consecutive monthly examination scores below 90% trigger a PIP. A reviewer entering a PIP has already lost authority through the below-90% performance rule.
-        - A PIP assessment passes only above 95%, with a maximum of three attempts. Passing a PIP does not automatically restore authority.
-        - A reviewer must subsequently achieve 95% or above in a monthly exam to regain authority.
-        - Management indicators are prompts for review, not automatic employment or authority decisions.
-        - The specialist and policy display names use the agreed A–G project mapping.
-        """
-    )
+section_heading(
+    "Applied Statistical Findings",
+    "Interpret the statistical tests used to investigate performance patterns "
+    "in the 2026 synthetic dataset. " + filter_note,
+)
+
+st.markdown("### Paired before-and-after comparison")
+
+st.markdown(
+    """
+    **What are we trying to find out?**
+
+    Did reviewers' average monthly exam scores change between the first and
+    second halves of 2026?
+
+    **Why are we comparing these results?**
+
+    We compare each reviewer's average score from January to June with the
+    same reviewer's average score from July to December. This paired approach
+    accounts for the fact that the two sets of scores come from the same
+    reviewers.
+
+    **What did we find?**
+    """
+)
+
+paired_result = VALIDATED_STATISTICS[0]
+st.metric(
+    "Mean change in exam score",
+    paired_result["Result"].replace("Mean change: ", ""),
+)
+st.write(paired_result["Statistic"])
+show_insight(paired_result["Interpretation"])
+
+st.divider()
+
+st.markdown("### Kruskal-Wallis test")
+
+st.markdown(
+    """
+    **What are we trying to find out?**
+
+    Do average exam scores differ across the seven enablement specialist groups?
+
+    **Why are we comparing these results?**
+
+    The Kruskal-Wallis test compares the score distributions across more than
+    two independent groups. It is a non-parametric alternative to a one-way
+    ANOVA and does not require normally distributed scores.
+    """
+)
+
+kw_result = VALIDATED_STATISTICS[1]
+st.write(f"**Test statistic:** {kw_result['Result']}")
+st.write(f"**P-value:** {kw_result['Statistic']}")
+show_insight(kw_result["Interpretation"])
+
+st.divider()
+
+st.markdown("### Spearman rank correlation")
+
+st.markdown(
+    """
+    **What are we trying to find out?**
+
+    Do reviewers who have been monitored for longer tend to achieve higher
+    or lower average exam scores than reviewers with shorter monitoring histories?
+
+    **Why are we comparing these results?**
+
+    We compare the number of months each reviewer was monitored in the 2026
+    dataset with their average monthly exam score. This helps us understand
+    whether longer monitoring history is associated with better or worse
+    performance. Monitoring duration here refers to the number of observed
+    months in this dataset. It does not represent a confirmed employment
+    start date, job grade or formal seniority level.
+    """
+)
+
+spearman_result = VALIDATED_STATISTICS[2]
+st.write(f"**Spearman correlation:** {spearman_result['Result']}")
+st.write(f"**P-value:** {spearman_result['Statistic']}")
+show_insight(spearman_result["Interpretation"])
+
+st.divider()
+
+st.markdown("### Mann-Whitney U test")
+
+st.markdown(
+    """
+    **What are we trying to find out?**
+
+    Do reviewers who already held authority before the analysis period have
+    different average exam scores from reviewers who did not?
+
+    **Why are we comparing these results?**
+
+    The Mann-Whitney U test compares the score distributions of two independent
+    groups. It is a non-parametric alternative to the independent-samples
+    t-test and is suitable when the assumptions for a parametric comparison
+    are not met.
+    """
+)
+
+mw_result = VALIDATED_STATISTICS[3]
+st.write(f"**P-value:** {mw_result['Statistic']}")
+show_insight(mw_result["Interpretation"])
+
+with st.expander("Authority cohort performance comparison"):
+    if not reviewer_summary.empty:
+        cohort_source = reviewer_summary.copy()
+        cohort_source["Authority Cohort"] = np.where(
+            cohort_source["Pre_Existing_Authority"],
+            "Pre-existing authority",
+            "No pre-existing authority",
+        )
+
+        cohort_summary = (
+            cohort_source.groupby("Authority Cohort", as_index=False)
+            .agg(
+                Reviewers=("Reviewer", "nunique"),
+                Average_Exam_Score=("Mean_Score", "mean"),
+                Median_Exam_Score=("Mean_Score", "median"),
+            )
+        )
+        cohort_summary["Average_Exam_Score"] = cohort_summary[
+            "Average_Exam_Score"
+        ].map(lambda x: format_percent(x))
+        cohort_summary["Median_Exam_Score"] = cohort_summary[
+            "Median_Exam_Score"
+        ].map(lambda x: format_percent(x))
+        cohort_summary = cohort_summary.rename(
+            columns={
+                "Authority Cohort": "Authority Cohort",
+                "Reviewers": "Reviewers",
+                "Average_Exam_Score": "Average Exam Score",
+                "Median_Exam_Score": "Median Exam Score",
+            }
+        )
+        st.dataframe(
+            cohort_summary,
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.info("No reviewer cohort data is available for the selected filters.")
+
+st.divider()
+
+st.markdown("### Statistical findings summary")
+
+summary_df = pd.DataFrame(
+    [
+        {
+            "Analysis": item["Analysis"],
+            "Result": item["Result"],
+            "Statistic": item["Statistic"],
+            "Interpretation": item["Interpretation"],
+        }
+        for item in VALIDATED_STATISTICS
+    ]
+)
+
+st.dataframe(
+    summary_df,
+    hide_index=True,
+    width="stretch",
+)
 
 st.caption(
-    "2026 Training Effectiveness Dashboard | Source: 2026 Training Effectiveness Excel workbook | Portfolio project"
+    "The statistical results shown above are the validated results from the "
+    "applied-statistics analysis. Interactive dashboard filters change the "
+    "descriptive views, not these pre-calculated test results."
+)
+
+st.divider()
+
+# ------------------------------------------------------------
+# FOOTER
+# ------------------------------------------------------------
+
+st.caption(
+    "2026 Training Effectiveness Dashboard | Synthetic data | "
+    "Certification, authority and PIP rules are calculated from the monthly "
+    "reviewer history. The original Excel workbook remains unchanged."
 )
