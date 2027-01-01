@@ -402,6 +402,17 @@ dashboard_df = (
     .apply(calculate_reviewer_states)
     .reset_index(drop=True)
 )
+required_sort_columns = ["Year", "Month_Number", "Reviewer"]
+
+missing_sort_columns = [
+    column for column in required_sort_columns
+    if column not in dashboard_df.columns
+]
+
+if missing_sort_columns:
+    st.error(f"Missing columns: {missing_sort_columns}")
+    st.write("Available columns:", dashboard_df.columns.tolist())
+    st.stop()
 dashboard_df = dashboard_df.sort_values(
     ["Year", "Month_Number", "Reviewer"]
 ).reset_index(drop=True)
